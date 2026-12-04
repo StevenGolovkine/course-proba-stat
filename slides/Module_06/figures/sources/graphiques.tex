@@ -1,0 +1,43 @@
+% Version à projeter, avec les apparitions successives du module.
+\documentclass[11pt,aspectratio=169]{beamer}
+\input{preambule}
+
+\setbeamertemplate{footline}{}
+\begin{document}
+\graphicspath{{assets/}}
+\input{figures}
+\newcommand{\fig}[2]{\includegraphics[width=#1\linewidth]{#2}}
+\newcommand{\mot}[1]{\textcolor{sourcered}{#1}}
+\newcommand{\Pp}{\mathrm{P}}
+\newcommand{\eiq}{\mathrm{EIQ}}
+\newcommand{\binf}{b_{\mathrm{inf}}}
+\newcommand{\bsup}{b_{\mathrm{sup}}}
+\newcommand{\deuxfig}[4]{\begin{center}\begin{tabular}{@{}cc@{}}
+\resizebox{.38\linewidth}{!}{#1}&\resizebox{.38\linewidth}{!}{#3}\\
+\mot{#2}&\mot{#4}\end{tabular}\end{center}}
+
+\begin{frame}[plain]
+\deuxfig{\pointsUn}{$\bar x=4$}{\pointsMoyenne}{$\bar x=46{,}25$}
+\end{frame}
+\begin{frame}[plain]
+\deuxfig{\pointsUn}{$\tilde x=3{,}5$}{\pointsMediane}{$\tilde x=40$}
+\end{frame}
+\begin{frame}[plain]
+\pointsExemple
+\end{frame}
+\begin{frame}[plain]
+\deuxfig{\peuDisperse}{$\bar x=20$, peu dispersé}{\tresDisperse}{$\bar x=20$, très dispersé}
+\end{frame}
+\begin{frame}[plain]
+\histoFrequences
+\end{frame}
+\begin{frame}[plain]
+\histoEffectifs
+\end{frame}
+\begin{frame}[plain]
+\histoDensite
+\end{frame}
+\begin{frame}[plain]
+\boitePhosphates{4.0}{6.8}{7.8}{9.4}{12.3}
+\end{frame}
+\end{document}

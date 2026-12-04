@@ -1,0 +1,43 @@
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[french]{babel}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,mathrsfs}
+\usepackage{graphicx}
+\usepackage{tikz}
+\usetikzlibrary{patterns,calc}
+\usefonttheme{serif}
+\setbeamertemplate{navigation symbols}{}
+\setbeamertemplate{itemize items}[circle]
+\setbeamertemplate{enumerate items}[default]
+\definecolor{sourceblue}{RGB}{122,194,225}
+\definecolor{sourcepale}{RGB}{228,242,249}
+\definecolor{sourcered}{RGB}{255,103,64}
+\definecolor{sourcepeach}{RGB}{252,231,220}
+\definecolor{inkpurple}{RGB}{170,0,240}
+\setbeamercolor{normal text}{fg=black,bg=white}
+\setbeamercolor{frametitle}{fg=black}
+\setbeamercolor{structure}{fg=black}
+\setbeamercolor{block title}{fg=black,bg=sourceblue}
+\setbeamercolor{block body}{fg=black,bg=sourcepale}
+\setbeamercolor{sourcebox}{fg=black,bg=sourcepale!50!white}
+\setbeamercolor{theorembox}{fg=black,bg=sourcepeach}
+\setbeamerfont{frametitle}{size=\large,series=\bfseries}
+\setbeamerfont{block title}{size=\normalsize,series=\bfseries}
+\setbeamerfont{block body}{size=\normalsize}
+\setbeamersize{text margin left=1cm,text margin right=1cm}
+\setbeamertemplate{footline}{\hfill{\tiny\insertframenumber\,/\,\inserttotalframenumber}\hspace{.7em}\vspace{.6em}}
+\setbeamertemplate{note page}[plain]
+\newcommand{\U}{\mathscr U}
+\newcommand{\E}{\mathscr E}
+\renewcommand{\P}{\operatorname{P}}
+\newcommand{\indep}{\perp}
+\newcommand{\Prn}[2]{\mathrm{P}^{#1}_{#2}}
+\newcommand{\Crn}[2]{\mathrm{C}^{#1}_{#2}}
+\newcommand{\sourcepage}[2]{\note{\small\textbf{Repère dans le PDF d'origine : #1.}\par\medskip #2}}
+\newenvironment{sourcebox}{\begin{beamercolorbox}[sep=.7em,wd=\linewidth]{sourcebox}}{\end{beamercolorbox}}
+\newenvironment{theorembox}{\begin{beamercolorbox}[sep=.8em,wd=\linewidth]{theorembox}}{\end{beamercolorbox}}
+\newcommand{\sectionframe}[1]{\begin{frame}\vfill
+\begin{beamercolorbox}[center,sep=.8em,wd=\textwidth]{block title}
+{\large\bfseries\color{white}#1}\end{beamercolorbox}\vfill\end{frame}}
+\newcommand{\quiztitle}{\par{\centering\color{sourcered}\Large\bfseries QUIZ!\par}\vspace{.3em}}

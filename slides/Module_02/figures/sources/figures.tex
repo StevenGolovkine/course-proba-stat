@@ -1,0 +1,81 @@
+% Figures reconstruites. Les coordonnées du croquis de W (p. 25)
+% conservent les marquages d'extrémité visibles sur l'original.
+\newcommand{\gainCDF}{%
+\begin{tikzpicture}[x=1.8cm,y=2.7cm,font=\small]
+ \draw[->] (-1.9,0)--(2.15,0) node[right] {$y$};
+ \draw[->] (0,0)--(0,1.35) node[above] {$F(y)$};
+ \foreach \x in {-1,1}{\draw (\x,.025)--(\x,-.025) node[below] {$\x$};}
+ \foreach \y/\s in {.5/{1/2},1/1}{\node[left] at (0,\y+.06){$\s$};}
+ \draw[red,thick] (-1.85,0)--(-1,0) (-1,.5)--(1,.5) (1,1)--(2,1);
+ \foreach \x/\y in {-1/0,1/.5}{\draw[red,fill=white] (\x,\y) circle(2pt);}
+ \foreach \x/\y in {-1/.5,1/1}{\fill[red] (\x,\y) circle(2pt);}
+\end{tikzpicture}}
+% Courbes de l'exemple de la pluie. Argument 1 : F ou f.
+\newcommand{\pluie}[1]{%
+\def\mode{#1}\def\cdf{F}
+ \ifx\mode\cdf\def\ymax{1.2}\def\ticks{0,.2,.4,.6,.8,1,1.2}\def\yscale{2.05cm}
+ \else\def\ymax{.8}\def\ticks{0,.2,.4,.6,.8}\def\yscale{3.075cm}\fi
+ \begin{tikzpicture}[x=.26cm,y=\yscale,font=\tiny]
+ \draw[gray] (-1.5,0) rectangle (18.5,\ymax);
+ \foreach \x in {0,5,10,15}{\draw (\x,0)--++(0,-.03) node[below] {$\x$};}
+ \foreach \y in \ticks{\draw (-1.5,\y)--++(-.2,0) node[left] {\pgfmathprintnumber[use comma]{\y}};}
+ \node[below] at (8.5,-.17){$x={}$Précipitations (mm)};
+ \ifx\mode\cdf
+   \node[rotate=90] at (-4,.60){Fonction de répartition $F(x)$};
+   \foreach \l/\c in {1/black,.333333/green!70!black,.1/red}{\draw[\c] plot[domain=0:18.45,samples=70](\x,{1-exp(-\l*\x)});}
+   \def\ly{.33}
+ \else
+   \node[rotate=90] at (-4,.40){Fonction de densité $f(x)$};
+   \begin{scope}\clip (0,0) rectangle (18.45,.8);
+   \foreach \l/\c in {1/black,.333333/green!70!black,.1/red}{\draw[\c] plot[domain=0:18.45,samples=80](\x,{\l*exp(-\l*\x)});}
+   \end{scope}
+   \def\ly{.79}
+ \fi
+ \draw[red] (-1.48,0)--(0,0);
+ \begin{scope}[shift={(12,\ly)}]
+   \filldraw[fill=white,draw=gray] (0,0) rectangle (6.4,-.32);
+   \foreach \z/\c/\v in {-.055/black/1,-.16/green!70!black/{1/3},-.265/red/{1/10}}{
+      \draw[\c] (.18,\z)--(1.2,\z); \node[right,inner sep=.3pt] at (1.45,\z){$\lambda=\v$};}
+ \end{scope}
+\end{tikzpicture}}
+\newcommand{\figW}{%
+\begin{tikzpicture}[x=.095cm,y=2.05cm,font=\scriptsize]
+ \draw[->] (-2,0)--(36,0) node[right] {$w$};
+ \draw[->] (0,0)--(0,.68) node[above] {$p_W(w)$};
+ \foreach \x/\h/\lab in {10/.5/{1/2},20/.33333/{1/3},30/.16667/{1/6}}{
+   \draw[red,dashed] (0,\h)--(\x,\h);
+   \draw[draw=red,pattern=north east lines,pattern color=red] (\x-.7,0) rectangle (\x+.7,\h);
+   \node[left] at (0,\h){$\lab$}; \node[below] at (\x,0){$\x$};}
+\end{tikzpicture}\hspace{.8cm}%
+\begin{tikzpicture}[x=.095cm,y=1.65cm,font=\scriptsize]
+ \draw[->] (-3,0)--(38,0) node[right] {$w$};
+ \draw[->] (0,0)--(0,1.15) node[above] {$F_W(w)$};
+ \foreach \x in {10,20,30}{\node[below] at (\x,0){$\x$};}
+ \foreach \h/\lab in {.5/{1/2},.83333/{5/6},1/1}{\node[left] at (0,\h){$\lab$};}
+ \draw[red,thick] (-3,0)--(10,0) (10,.5)--(20,.5) (20,.83333)--(30,.83333) (30,1)--(37,1);
+ \foreach \x/\h in {10/0,10/.5,20/.83333,30/1}{\fill[red] (\x,\h) circle(1.5pt);}
+ \foreach \x/\h in {20/.5,30/.83333}{\draw[red,fill=white] (\x,\h) circle(1.5pt);}
+\end{tikzpicture}}
+% Rectangles de l'exemple 4. Les arguments indiquent la partie à hachurer.
+\newcommand{\rectangles}[3][]{%
+\begin{tikzpicture}[x=.12cm,y=.49cm,font=\tiny]
+ \draw[->] (-4,0)--(23,0) node[right] {$x$};
+ \draw[->] (0,0)--(0,3) node[above] {$f_X(x)$};
+ \fill[orange!35] (0,0) rectangle (10,1);
+ \fill[green!28] (10,0) rectangle (20,2);
+ \begin{scope}\clip (#2,0) rectangle (#3,2.1);
+   \fill[pattern=north east lines,pattern color=black!75] (0,0) rectangle (10,1);
+   \fill[pattern=north east lines,pattern color=black!75] (10,0) rectangle (20,2);
+ \end{scope}
+ \draw[orange!90!black,thick] (-3,0)--(0,0)--(0,1)--(10,1)--(10,2)--(20,2)--(20,0)--(22,0);
+ \node[left] at (0,1){$1/30$};\node[left] at (0,2){$1/15$};
+ \node[below] at (10,0){$10$};\node[below] at (20,0){$20$}; #1
+\end{tikzpicture}}
+\newcommand{\repartRect}{%
+\begin{tikzpicture}[x=.14cm,y=1.6cm,font=\tiny]
+ \draw[->] (-3,0)--(23,0) node[right]{$x$};\draw[->] (0,0)--(0,1.15) node[above]{$F_X(x)$};
+ \draw[dashed] (0,.333)--(10,.333) (0,1)--(20,1);
+ \draw[red,thick] (-3,0)--(0,0)--(10,.333)--(20,1)--(22.5,1);
+ \node[left] at (0,.333){$1/3$};\node[left] at (0,1){$1$};
+ \node[below] at (10,0){$10$};\node[below] at (20,0){$20$};
+\end{tikzpicture}}

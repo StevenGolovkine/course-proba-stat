@@ -1,0 +1,51 @@
+% Transcription du PDF fourni, sans correction de fond.
+% Compilation : latexmk -pdf module1.tex
+\documentclass[12pt,aspectratio=169]{beamer}
+\input{preambule}
+\input{figures}
+
+\setbeamertemplate{footline}{}
+\begin{document}
+
+\begin{frame}[plain]
+\setoperations
+\end{frame}
+\begin{frame}[plain]
+\vennstudent
+\end{frame}
+\begin{frame}[plain]
+\begin{tikzpicture}[scale=1.1,every node/.style={font=\small}]
+\fill[green!35] (0,0) rectangle (2.5,3);
+\draw (0,0) rectangle (5,3);\draw (2.5,0)--(2.5,3);
+\begin{scope}\clip (2.5,1.5) ellipse (1.5 and .8);
+\fill[orange!35] (0,0) rectangle (2.5,3);
+\fill[cyan!40] (2.5,0) rectangle (5,3);\end{scope}
+\draw[inkpurple,thick] (2.5,1.5) ellipse (1.5 and .8);
+\node at (.3,2.7) {$A$};\node at (2.8,2.7) {$B$};\node at (5.2,3) {$\U$};
+\node at (1,2.3) {$0{,}6$};\node at (4,2.3) {$0{,}15$};
+\node at (1.9,1.5) {$0{,}1$};\node at (3.2,1.5) {$0{,}15$};\node at (4,1.1) {$D$};
+\end{tikzpicture}
+\end{frame}
+\begin{frame}[plain]
+\vennindep
+\end{frame}
+\begin{frame}[plain]
+\vennpairwise
+\end{frame}
+\begin{frame}[plain]
+\partitiondiagram{0}
+\end{frame}
+\begin{frame}[plain]
+\partitiondiagram{1}
+\end{frame}
+\begin{frame}[plain]
+\begin{tikzpicture}[scale=1.2,every node/.style={font=\small}]
+\draw (0,0) rectangle (4,3);\draw (2,0)--(2,3);
+\begin{scope}\clip (2,1.5) ellipse (1.5 and .8);
+\fill[green!35] (0,0) rectangle (2,3);\fill[orange!45] (2,0) rectangle (4,3);\end{scope}
+\draw[inkpurple] (2,1.5) ellipse (1.5 and .8);
+\node at (.3,2.7) {$B$};\node at (2.3,2.7) {$\overline B$};
+\node at (4.2,3) {$\U$};\node at (.8,2.2) {$A$};
+\end{tikzpicture}
+\end{frame}
+\end{document}

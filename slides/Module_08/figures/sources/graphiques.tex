@@ -1,0 +1,33 @@
+% Version à projeter, avec apparitions successives.
+\documentclass[11pt,aspectratio=169]{beamer}
+\input{preambule}
+
+\setbeamertemplate{footline}{}
+\begin{document}
+\graphicspath{{assets/}}
+\newcommand{\N}{\mathcal N}
+\newcommand{\Prob}{\mathrm P}
+\newcommand{\XB}{\overline X}
+\newcommand{\phat}{\widehat p}
+\newcommand{\zcrit}{z_{\alpha/2}}
+\newcommand{\tcrit}{t_{\alpha/2;\,n-1}}
+\newcommand{\qhaut}{\chi^2_{\alpha/2;\,n-1}}
+\newcommand{\qbas}{\chi^2_{1-\alpha/2;\,n-1}}
+\newcommand{\zstat}{\frac{\XB-\mu}{\sigma/\sqrt n}}
+\newcommand{\tstat}{\frac{\XB-\mu}{S/\sqrt n}}
+\newcommand{\ustat}{\frac{(n-1)S^2}{\sigma^2}}
+\newcommand{\marge}[2]{#1\frac{#2}{\sqrt n}}
+\newcommand{\ep}[1]{\sqrt{\frac{#1(1-#1)}{n}}}
+\newcommand{\mot}[1]{\textcolor{sourcered}{#1}}
+\input{figures}
+
+\begin{frame}[plain]
+\intervallesRepetes
+\end{frame}
+\begin{frame}[plain]
+\moyenneFuture
+\end{frame}
+\begin{frame}[plain]
+\khiExempleQuatre
+\end{frame}
+\end{document}

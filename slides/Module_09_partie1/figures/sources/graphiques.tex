@@ -1,0 +1,79 @@
+\documentclass[11pt,aspectratio=169]{beamer}
+\input{preambule}
+\setbeameroption{hide notes}
+
+\setbeamertemplate{footline}{}
+\begin{document}
+\graphicspath{{assets/}}
+\newcommand{\N}{\mathcal N}
+\newcommand{\Pp}{\mathrm P}
+\newcommand{\XB}{\overline X}
+\newcommand{\xb}{\overline x}
+\newcommand{\zstat}{\frac{\XB-\mu_0}{\sigma/\sqrt n}}
+\newcommand{\tstat}{\frac{\XB-\mu_0}{S/\sqrt n}}
+\newcommand{\ustat}{\frac{(n-1)S^2}{\sigma_0^2}}
+\newcommand{\ps}{\alpha^{*}}
+\newcommand{\mot}[1]{\textcolor{sourcered}{#1}}
+\newcommand{\stepgap}{\par\medskip}
+\input{figures}
+
+\begin{frame}[plain]
+\begin{tikzpicture}[x=.75cm,y=.83cm]\axe\courbe{-.9}{.48}{courbeA}\repere{-.9}{80}{black}\repere{.05}{K}{red}\repere{1}{81{,}6}{courbeB}\end{tikzpicture}
+\end{frame}
+\begin{frame}[plain]
+\begin{tikzpicture}[x=.75cm,y=.83cm]\axe\courbe{-.9}{1.25}{courbeB}\repere{-.9}{80}{black}\repere{1}{81{,}6}{courbeB}\repere{1.9}{K}{red}\end{tikzpicture}
+\end{frame}
+\begin{frame}[plain]
+\begin{tikzpicture}[x=.9cm,y=1.7cm]
+\axe\aire{-.6}{1}{.98}{3.55}{courbeB}\aire{-.6}{1}{2.56}{3.55}{blue}\courbe{-.6}{1}{courbeB}
+\repere{-.6}{0{,}1}{black}\repere{.98}{0{,}11}{courbeB}\repere{2.56}{0{,}12}{blue}
+\node at (1.6,.55) {$\alpha_1$};\node at (3,.26) {$\alpha_2$};
+\end{tikzpicture}
+\end{frame}
+\begin{frame}[plain]
+\begin{tikzpicture}[x=1.15cm,y=1.3cm]
+\axe\aire{.6}{1}{-3.55}{.6}{blue}\aire{.6}{1}{-3.55}{-.98}{courbeB}\courbe{.6}{1}{courbeA}
+\repere{-.98}{0{,}11}{courbeB}\repere{.6}{0{,}12}{courbeA}\node at (-1.5,.35) {$\beta_1$};\node at (-.1,1.1) {$\beta_2$};
+\end{tikzpicture}
+\end{frame}
+\begin{frame}[plain]
+\queuedroite{1.96}{z_{\alpha/2}}
+\end{frame}
+\begin{frame}[plain]
+\begin{tikzpicture}[x=1.45cm,y=1.6cm]
+\axe\aire{0}{1}{.86}{3.55}{courbeB}\aire{0}{1}{1.645}{3.55}{red}\aire{0}{1}{2.32}{3.55}{blue}
+\courbe{0}{1}{courbeA}\repere{.86}{z_0^{(1)}}{courbeB}\repere{1.645}{z_{0{,}05}}{red}\repere{2.32}{z_0^{(2)}}{blue}
+\node[courbeB] at (1.05,1) {$\alpha_1^*>5\,\%$};\node[red] at (2.2,.70) {$5\,\%$};\node[blue] at (2.99,.38) {$\alpha_2^*<5\,\%$};
+\end{tikzpicture}
+\end{frame}
+\begin{frame}[plain]
+\begin{tikzpicture}[x=.9cm,y=1.15cm]\axe
+\aire{.4}{1}{-3.55}{-.94}{courbeA}\aire{-.4}{1}{-3.55}{-.94}{courbeB}
+\courbe{.4}{1}{courbeA}\courbe{-.4}{1}{courbeB}
+\repere{-.94}{\xb}{black}\repere{-.4}{4}{courbeB}\repere{.4}{5}{courbeA}\end{tikzpicture}
+\end{frame}
+\begin{frame}[plain]
+\begin{tikzpicture}[x=.9cm,y=1.15cm]\axe
+\aire{.4}{1}{-3.55}{-.94}{courbeA}\aire{1.2}{1}{-3.55}{-.94}{courbeB}
+\courbe{.4}{1}{courbeA}\courbe{1.2}{1}{courbeB}
+\repere{-.94}{\xb}{black}\repere{.4}{5}{courbeA}\repere{1.2}{6}{courbeB}\end{tikzpicture}
+\end{frame}
+\begin{frame}[plain]
+\begin{tikzpicture}[x=1.5cm,y=1.55cm]
+\axe\aire{0}{1.05}{-3.55}{-1.408}{courbeA}\aire{0}{.743}{-3.55}{-1.408}{courbeB}
+\courbe{0}{1.05}{courbeA}\courbe{0}{.743}{courbeB}
+\repere{-1.408}{\xb}{black}\repere{0}{5}{black}
+\node[courbeA] at (2.2,1.5) {$\N(5,\sigma^2/20)$};\node[courbeB] at (2.2,1.1) {$\N(5,\sigma^2/40)$};
+\node[courbeA] at (-2.6,.6) {$0{,}09$};\node[courbeB] at (-1.6,1) {$\ps<0{,}09$};
+\end{tikzpicture}
+\end{frame}
+\begin{frame}[plain]
+\begin{tikzpicture}[x=.8cm,y=1.5cm]\axe\aire{.5}{1}{1.28}{3.55}{courbeB}\courbe{0}{1}{courbeA}\courbe{.5}{1}{courbeB}
+\repere{0}{10}{courbeA}\repere{.5}{11}{courbeB}\repere{1.28}{12{,}56}{red}
+\node[courbeA] at (-1.55,.9) {$H_0$};\node[courbeB] at (2.05,.93) {$H_1$};\node[courbeB] at (2.4,.46) {$1-\beta$};
+\end{tikzpicture}
+\end{frame}
+\begin{frame}[plain]
+\begin{tikzpicture}[x=.56cm,y=1cm]\axe\aire{0}{1}{-.84}{3.55}{red}\courbe{0}{1}{red}\repere{-.84}{1{,}28-\sqrt n/8}{black}\node at (.7,.45) {$0{,}8$};\end{tikzpicture}
+\end{frame}
+\end{document}

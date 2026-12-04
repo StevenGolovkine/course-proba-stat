@@ -1,0 +1,54 @@
+\documentclass[11pt,aspectratio=169]{beamer}
+\input{preambule}
+\setbeameroption{hide notes}
+
+\setbeamertemplate{footline}{}
+\begin{document}
+\graphicspath{{assets/}}
+\pgfplotsset{compat=1.17}
+\newcommand{\SX}{S_{XX}}
+\newcommand{\SY}{S_{YY}}
+\newcommand{\SXY}{S_{XY}}
+\newcommand{\SSE}{\mathrm{SS}_{E}}
+\newcommand{\SSR}{\mathrm{SS}_{R}}
+\newcommand{\SST}{\mathrm{SS}_{T}}
+\newcommand{\MSE}{\mathrm{MS}_{E}}
+\newcommand{\bz}{\widehat\beta_0}
+\newcommand{\bu}{\widehat\beta_1}
+\newcommand{\yh}{\widehat Y}
+\newcommand{\xb}{\overline X}
+\newcommand{\yb}{\overline Y}
+\newcommand{\VO}{\mathrm{VO}_2\mathit{max}}
+\newcommand{\critval}{t_{\alpha/2;\,n-2}}
+\newcommand{\hx}{\frac{1}{n}+\frac{(x_0-\xb)^2}{\SX}}
+\newcommand{\ho}{\frac{1}{n}+\frac{\xb^2}{\SX}}
+\newcommand{\indep}{\ \text{indép.}}
+\newcommand{\mot}[1]{\textcolor{sourcered!80!black}{#1}}
+\newcommand{\grandgraphe}[1]{\begin{center}\includegraphics[height=.70\textheight,width=.88\textwidth,keepaspectratio]{#1}\end{center}}
+\newcommand{\petitgraphe}[2]{\begin{minipage}{.47\linewidth}\centering\small #1\par\includegraphics[width=.94\linewidth,height=.30\textheight,keepaspectratio]{#2}\end{minipage}}
+\DeclareGraphicsExtensions{.pdf,.png,.jpeg,.jpg}
+
+\begin{frame}[plain]
+\begin{tikzpicture}[x=.99cm,y=.81cm,>=stealth,thick]
+\draw[->,blue!65!black] (0,0)--(8,0) node[right]{$x$};
+\draw[->,blue!65!black] (0,0)--(0,6.4) node[above]{$y$};
+\draw[red!75!black] (.3,.60)--(6.9,4.8) node[above right]{$\widehat\beta_0+\widehat\beta_1 x$};
+\foreach \x/\y in {.9/1.5,1.6/.6,2.5/2.25,3.55/1.3,4.25/3.22,4.45/2,5.15/3.05,5.9/4.1,6.8/2.15}
+ \fill[purple] (\x,\y) circle (1.8pt);
+\draw[orange!90!black,dashed] (0,3.24) node[left]{$\widehat y_i$}--(4.45,3.24)--(4.45,0) node[below]{$x_i$};
+\draw[orange!90!black,dashed] (0,2) node[left]{$y_i$}--(4.45,2);
+\draw[<->,orange!90!black] (4.6,2)--(4.6,3.24) node[midway,right]{$e_i=y_i-\widehat y_i$};
+\node[orange!90!black] at (6.45,1.45) {estimateur de $E_i$};
+\end{tikzpicture}
+\end{frame}
+\begin{frame}[plain]
+\begin{tikzpicture}[>=stealth,x=.90cm,y=.81cm,thick]
+\draw[->] (0,0)--(5.7,0);\draw[->] (0,0)--(0,4.4);
+\draw[blue!70!black] (.2,.60)--(5.4,3.60);
+\draw[orange!90!black,domain=.2:5.4,samples=35,smooth] plot(\x,{.6+.577*(\x-.2)+sqrt(.045+.038*(\x-2.8)^2)});
+\draw[orange!90!black,domain=.2:5.4,samples=35,smooth] plot(\x,{.6+.577*(\x-.2)-sqrt(.045+.038*(\x-2.8)^2)});
+\draw[dashed,green!45!black] (2.8,0) node[below]{$\bar x$}--(2.8,1.85);
+\node[orange!90!black] at (5.1,4.28){IC};
+\end{tikzpicture}
+\end{frame}
+\end{document}

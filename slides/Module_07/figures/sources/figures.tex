@@ -1,0 +1,59 @@
+% Figures dont les étiquettes ou les paramètres sont disponibles dans le PDF.
+\pgfplotsset{compat=1.18}
+\newcommand{\modeleInference}{%
+\begin{tikzpicture}[x=1cm,y=1cm,font=\scriptsize\sffamily\bfseries]
+\foreach \j/\fond/\encre/\texte in {
+0/blue!43!black/white/{Population},
+1/blue!57!cyan!70!black/white/{Modèle probabiliste\\(paramètres inconnus)},
+2/blue!34!white/black!75/{Échantillon\\aléatoire},
+3/blue!18!white/black!75/{Paramètres\\estimés}}{
+\begin{scope}[xshift={\j*2.8cm}]
+\path[fill=\fond,draw=white,line width=1.2pt] (0,0)--(2.8,0)--(3.25,.67)--(2.8,1.34)--(0,1.34)
+  \ifnum\j>0 --(.44,.67)\fi --cycle;
+\node[align=center,text=\encre] at (1.62,.67) {\texte};
+\end{scope}}
+\end{tikzpicture}}
+\newcommand{\normaleCamions}{%
+\begin{tikzpicture}
+\begin{axis}[width=6.1cm,height=4.9cm,xmin=-1,xmax=31,ymin=0,ymax=.11,
+axis lines=left,axis line style={-},xlabel={},ylabel={Densité},
+xtick={0,5,...,30},ytick={0,.02,...,.10},yticklabel style={/pgf/number format/fixed,/pgf/number format/fixed zerofill,/pgf/number format/precision=2},
+title={Masse$\sim$N(15,16)},font=\scriptsize\sffamily,tick align=outside]
+\addplot[domain=-1:31,samples=100,black,thick]{exp(-(x-15)^2/(2*16))/(4*sqrt(2*pi))};
+\addplot[red,thick] coordinates {(15,0)(15,.0997356)};
+\end{axis}\end{tikzpicture}}
+\newcommand{\densitesKhi}{%
+\begin{tikzpicture}
+\begin{axis}[width=7.6cm,height=4.6cm,xmin=-.8,xmax=23,ymin=0,ymax=.25,
+axis lines=left,axis line style={-},xtick={0,5,10,15,20},ytick={0,.05,...,.25},
+yticklabel style={/pgf/number format/fixed,/pgf/number format/fixed zerofill,/pgf/number format/precision=2},
+title={Loi du khi-carré},font=\scriptsize\sffamily,tick align=outside,legend cell align=left,
+legend style={font=\tiny,at={(.98,.99)},anchor=north east},
+domain=.001:23,samples=140,no marks]
+\addplot[black,thick]{sqrt(x)*exp(-x/2)/sqrt(2*pi)};\addlegendentry{$\nu=3$}
+\addplot[red,thick]{x^2*exp(-x/2)/16};\addlegendentry{$\nu=6$}
+\addplot[green!70!black,thick]{x^5*exp(-x/2)/7680};\addlegendentry{$\nu=12$}
+\end{axis}\end{tikzpicture}}
+\newcommand{\tableQuantiles}[3]{%
+\begin{columns}[T,onlytextwidth]
+\begin{column}{.24\textwidth}\vspace{.4cm}\includegraphics[width=\linewidth]{#1}\end{column}
+\begin{column}{.74\textwidth}
+{\small\bfseries #2\par}\smallskip
+\begingroup\setlength{\tabcolsep}{5.5pt}\renewcommand{\arraystretch}{.94}
+\resizebox*{!}{.73\textheight}{\input{#3}}\endgroup
+\end{column}\end{columns}}
+
+\newcommand{\tableNormale}{%
+\resizebox*{!}{.82\textheight}{%
+\begin{minipage}{17cm}\centering
+\textbf{Table II\quad Les valeurs de la fonction de répartition de la loi normale centrée réduite*}\par
+\smallskip $\displaystyle\Phi(z)=\int_{-\infty}^{z}\frac{1}{\sqrt{2\pi}}e^{-u^2/2}\,du$\par\smallskip
+{\setlength{\tabcolsep}{3.7pt}\renewcommand{\arraystretch}{.85}\input{table_normale}\par}
+\smallskip
+\begin{minipage}{.21\linewidth}\includegraphics[width=\linewidth]{aire-normale.pdf}\end{minipage}\hfill
+\begin{minipage}{.75\linewidth}\scriptsize
+*Les valeurs figurant dans cette table sont celles de
+$\Phi(z)=\int_{-\infty}^z(1/\sqrt{2\pi})e^{-u^2/2}\,du$, où $Z\sim\N(0,1)$.
+La première décimale de $z$ est indiquée dans la $1^{\mathrm{re}}$ colonne, et sa deuxième décimale est indiquée sur la $1^{\mathrm{re}}$ ligne. Par exemple, $\Phi(1{,}23)=0{,}890\,65$.
+\end{minipage}
+\end{minipage}}}

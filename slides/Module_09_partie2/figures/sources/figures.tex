@@ -1,0 +1,24 @@
+% Croquis éditables des régions critiques. Pour chaque zone : borne gauche, borne droite.
+\definecolor{courbe}{RGB}{32,117,85}
+\definecolor{queue}{RGB}{175,36,39}
+\newcommand{\axesnormaux}{\draw[->] (-3.35,0)--(3.45,0);
+  \draw[thick,courbe,smooth,domain=-3.25:3.25,samples=70] plot (\x,{1.55*exp(-.5*\x*\x)});
+  \draw (0,.05)--(0,-.05) node[below] {$0$};}
+\newcommand{\queuecritique}[4]{%
+  \path[preaction={fill=queue!14},pattern=north east lines,pattern color=queue!85] (#1,0) -- plot[domain=#1:#2,samples=40] (\x,{1.55*exp(-.5*\x*\x)}) -- (#2,0) -- cycle;
+  \draw[queue] (#3,0) -- (#3,{1.55*exp(-.5*(#3)*(#3))});
+  \node[below,text=queue] at (#3,-.04) {$#4$};}
+\newcommand{\regionscritiques}{\begin{center}
+\begin{tabular}{ccc}
+$H_1:\mu_1\ne\mu_2$ & $H_1:\mu_1>\mu_2$ & $H_1:\mu_1<\mu_2$\\[2pt]
+\begin{tikzpicture}[x=.59cm,y=.83cm,font=\scriptsize]
+ \queuecritique{-3.25}{-1.7}{-1.7}{-z_{\alpha/2}}\queuecritique{1.7}{3.25}{1.7}{z_{\alpha/2}}\axesnormaux
+ \node[queue] at (-2.5,.48) {$\alpha/2$};\node[queue] at (2.5,.48) {$\alpha/2$};
+\end{tikzpicture}&
+\begin{tikzpicture}[x=.59cm,y=.83cm,font=\scriptsize]
+ \queuecritique{1.45}{3.25}{1.45}{z_\alpha}\axesnormaux\node[queue] at (2.24,.58) {$\alpha$};
+\end{tikzpicture}&
+\begin{tikzpicture}[x=.59cm,y=.83cm,font=\scriptsize]
+ \queuecritique{-3.25}{-1.45}{-1.45}{-z_\alpha}\axesnormaux\node[queue] at (-2.24,.58) {$\alpha$};
+\end{tikzpicture}
+\end{tabular}\end{center}}

@@ -1,0 +1,45 @@
+% Série d'intervalles de la diapo 7. Les abscisses servent au dessin et n'ont pas d'unités.
+\newcommand{\intervallesRepetes}{%
+\begin{tikzpicture}[x=.73cm,y=.49cm,font=\scriptsize]
+\draw[red!80!black,thick] (3.12,-.2)--(3.12,8.45);
+\foreach \g/\d/\h/\id in {1.47/3.90/7.8/1,2.76/4.34/7.2/2,1.17/4.81/6.5/3,.11/3.00/5.8/4,
+1.86/4.13/2.9/k,2.99/4.79/2.15/k+1,2.45/3.74/1.4/k+2,3.25/5.03/.55/k+3}{
+ \draw[black,thick] (\g,\h)--(\d,\h);
+ \node[anchor=west] at (5.12,\h){Échantillon $\id$};}
+\node at (5.9,4.4){\Large$\vdots$};
+\node[below] at (3.12,-.22){vraie valeur de $\theta$};
+\end{tikzpicture}}
+
+% Deux dessins figurant sur les pages manuscrites intercalées dans l'original.
+\newcommand{\moyenneFuture}{%
+\begin{tikzpicture}[x=.83cm,y=.88cm,font=\scriptsize]
+\def\courbe{1.7*exp(-\x*\x/2)}
+\fill[magenta!32] (-3.5,0)--plot[domain=-3.5:.5,samples=58] (\x,{\courbe})--(.5,0)--cycle;
+\foreach \g/\d in {-3.9/-1.96,1.96/3.9}{
+ \path[pattern=north east lines,pattern color=green!50!black] (\g,0)--plot[domain=\g:\d,samples=30] (\x,{\courbe})--(\d,0)--cycle;}
+\draw[inkpurple,thick] plot[domain=-4:4,samples=90] (\x,{\courbe});
+\draw[->] (-4.2,0)--(4.3,0);
+\foreach \pos/\lab in {-1.96/{\mu-0{,}0196},0/{\mu},1.96/{\mu+0{,}0196}}{
+ \draw (\pos,.05)--(\pos,-.05) node[below,text=green!45!black]{$\lab$};}
+\foreach \pos/\lab in {-3.5/{12{,}03},-1.5/{12{,}05},.5/{12{,}07}}{
+ \draw[red!75!black] (\pos,.07)--(\pos,-.09);
+ \node[below,text=red!75!black] at (\pos,-.38){$\lab$};}
+\node[green!45!black] at (.76,.69){95\,\%};
+\node[green!45!black] at (-3.2,.38){2,5\,\%};
+\node[green!45!black] at (3.1,.38){2,5\,\%};
+\end{tikzpicture}}
+\newcommand{\khiExempleQuatre}{%
+\begin{tikzpicture}[x=.145cm,y=1.5cm,font=\scriptsize]
+% Densité du khi-carré à 24 degrés de liberté, exprimée relativement à son maximum.
+\def\courbeKhi{exp(11*ln(\x/22)-(\x-22)/2)}
+\foreach \g/\d in {.2/12.401,39.364/57}{
+ \path[pattern=north east lines,pattern color=red!75!black] (\g,0)--plot[domain=\g:\d,samples=48] (\x,{\courbeKhi})--(\d,0)--cycle;}
+\draw[inkpurple,thick] plot[domain=.2:57,samples=130] (\x,{\courbeKhi});
+\draw[->] (0,0)--(58,0);
+\foreach \pos/\lab in {12.401/{12{,}401},39.364/{39{,}364}}{
+ \draw (\pos,.04)--(\pos,-.03) node[below]{$\lab$};}
+\node at (24,.46){95\,\%};
+\node[red!75!black] at (8,.23){2,5\,\%};
+\node[red!75!black] at (46,.23){2,5\,\%};
+\node at (40,.76){$U\sim\chi^2_{24}$};
+\end{tikzpicture}}

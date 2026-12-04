@@ -1,0 +1,56 @@
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{pgfplots}
+\usepackage[french]{babel}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,mathrsfs}
+\usepackage{graphicx,colortbl}
+\usepackage{tikz}
+\usetikzlibrary{patterns,calc}
+\usefonttheme{serif}
+\setbeamertemplate{navigation symbols}{}
+\setbeamertemplate{itemize items}[circle]
+\setbeamertemplate{enumerate items}[default]
+\definecolor{sourceblue}{RGB}{122,194,225}
+\definecolor{sourcepale}{RGB}{228,242,249}
+\definecolor{sourcered}{RGB}{255,103,64}
+\definecolor{sourcepeach}{RGB}{252,231,220}
+\definecolor{inkpurple}{RGB}{170,0,240}
+\setbeamercolor{normal text}{fg=black,bg=white}
+\setbeamercolor{frametitle}{fg=black}
+\setbeamercolor{structure}{fg=black}
+\setbeamercolor{block title}{fg=black,bg=sourceblue}
+\setbeamercolor{block body}{fg=black,bg=sourcepale}
+\setbeamercolor{sourcebox}{fg=black,bg=sourcepale!50!white}
+\setbeamercolor{theorembox}{fg=black,bg=sourcepeach}
+\setbeamerfont{frametitle}{size=\large,series=\bfseries}
+\setbeamerfont{block title}{size=\normalsize,series=\bfseries}
+\setbeamerfont{block body}{size=\normalsize}
+\setbeamersize{text margin left=1cm,text margin right=1cm}
+\setbeamertemplate{footline}{\hfill{\tiny\insertframenumber\,/\,\inserttotalframenumber}\hspace{.7em}\vspace{.6em}}
+\setbeamertemplate{note page}[plain]
+\newcommand{\sourcepage}[2]{\note{\small\textbf{Repère dans le PDF d'origine : #1.}\par\medskip #2}}
+\newenvironment{sourcebox}{\begin{beamercolorbox}[sep=.7em,wd=\linewidth]{sourcebox}}{\end{beamercolorbox}}
+\newenvironment{theorembox}{\begin{beamercolorbox}[sep=.8em,wd=\linewidth]{theorembox}}{\end{beamercolorbox}}
+\newcommand{\sectionframe}[1]{\begin{frame}\vfill
+\begin{beamercolorbox}[center,sep=.8em,wd=\textwidth]{block title}
+{\large\bfseries\color{white}#1}\end{beamercolorbox}\vfill\end{frame}}
+\newcommand{\quiztitle}{\par{\centering\color{sourcered}\Large\bfseries QUIZ!\par}\vspace{.3em}}
+
+% Les figures éditables sont utilisées par défaut. Passer à
+% \visuelsoriginauxtrue pour afficher les figures extraites du PDF.
+\newif\ifvisuelsoriginaux
+\visuelsoriginauxfalse
+\newcommand{\visuelcours}[3]{%
+  \ifvisuelsoriginaux
+    \includegraphics[height=#1]{assets/#2.#3}%
+  \else
+    \resizebox*{!}{#1}{\input{figures/#2}}%
+  \fi}
+\pgfplotsset{compat=1.18,cours/.style={
+  width=7.6cm,height=7.0cm,axis line style={thin,black!60},
+  tick align=outside,tick style={black!65},tick label style={font=\scriptsize},
+  label style={font=\scriptsize},title style={font=\small\bfseries,align=center},
+  legend style={font=\scriptsize,draw=none,fill=none,cells={anchor=west}},
+  every axis plot/.append style={line width=.85pt},no markers,samples=70,xlabel={$x$},ylabel={$f(x)$},
+  scaled ticks=false, /pgf/number format/use comma}}

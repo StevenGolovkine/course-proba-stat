@@ -1,0 +1,39 @@
+# STT-1000 · Probabilités et statistique
+
+Le cours comprend dix modules. Le module 9 est réparti en deux parties. La version de projection conserve les apparitions successives. La version avec notes rassemble les étapes de chaque diapositive avant son commentaire. Les relevés renvoient aux pages du PDF original annoté, fourni dans le dossier `reference/` du module.
+
+| Module | Sujet | Projection | Notes | Points à revoir |
+| --- | --- | --- | --- | --- |
+| 01 | Introduction aux probabilités | [87 pages](Module_01/module1.pdf) | [135 pages](Module_01/module1_notes.pdf) | [Relevé](Module_01/revue_erreurs.md) |
+| 02 | Variables aléatoires à une dimension | [67 pages](Module_02/module2.pdf) | [102 pages](Module_02/module2_notes.pdf) | [Relevé](Module_02/revue_erreurs.pdf) |
+| 03 | Quelques lois de probabilité discrètes | [45 pages](Module_03/module3.pdf) | [79 pages](Module_03/module3_notes.pdf) | [Relevé](Module_03/revue_erreurs.pdf) |
+| 04 | Quelques lois de probabilité continues et théorème central limite | [68 pages](Module_04/module4.pdf) | [112 pages](Module_04/module4_notes.pdf) | [Relevé](Module_04/revue_erreurs.pdf) |
+| 05 | Lois conjointes pour variables discrètes | [47 pages](Module_05/module5.pdf) | [74 pages](Module_05/module5_notes.pdf) | [Relevé](Module_05/revue_erreurs.pdf) |
+| 06 | Statistiques descriptives | [54 pages](Module_06/module6.pdf) | [76 pages](Module_06/module6_notes.pdf) | [Relevé](Module_06/revue_erreurs.pdf) |
+| 07 | Estimation ponctuelle et lois échantillonnales | [52 pages](Module_07/module7.pdf) | [62 pages](Module_07/module7_notes.pdf) | [Relevé](Module_07/revue_erreurs.pdf) |
+| 08 | Estimation par intervalles de confiance | [46 pages](Module_08/module8.pdf) | [63 pages](Module_08/module8_notes.pdf) | [Relevé](Module_08/revue_erreurs.pdf) |
+| 09 · partie 1 | Tests d’hypothèses, partie 1 | [81 pages](Module_09_partie1/module9_partie1.pdf) | [122 pages](Module_09_partie1/module9_partie1_notes.pdf) | [Relevé](Module_09_partie1/revue_module9_partie1.pdf) |
+| 09 · partie 2 | Tests d’hypothèses, partie 2 | [44 pages](Module_09_partie2/module9_partie2.pdf) | [55 pages](Module_09_partie2/module9_partie2_notes.pdf) | [Relevé](Module_09_partie2/revue_module9_partie2.pdf) |
+| 10 | Régression linéaire simple | [61 pages](Module_10/module10.pdf) | [98 pages](Module_10/module10_notes.pdf) | [Relevé](Module_10/revue_module10.pdf) |
+
+
+## Modifier les diapositives
+
+Dans chaque dossier, `cours.typ` donne le titre, le pied de page et l’ordre des sections. Les autres fichiers de section contiennent le texte, les formules, les tableaux et les appels aux figures. Le fichier `correspondance_pages.csv` indique la section Typst à ouvrir pour une page donnée, ainsi que la page correspondante de la version avec notes.
+
+Les deux versions utilisent les mêmes fichiers de section. Un bloc `#course-page` définit une diapositive. Un bloc `#if not notes` contient une étape intermédiaire de projection. Pour modifier du texte répété sur plusieurs étapes, modifier chacune de ses occurrences. Un bloc `#teacher-note`, placé dans `#if notes`, contient les commentaires de la version enseignant.
+
+Le fichier [theme.typ](theme.typ) contient le gabarit Metropolis commun aux modules. Il règle le format 16:9, la police Libertinus Serif, les listes, le pied de page, le nom de l'auteur, l’établissement et la session. La taille de base est de 20 pt. Sur les pages chargées, le contenu est ajusté pour tenir sur une seule diapositive.
+
+Les illustrations se trouvent dans `figures/`. Les diagrammes et les tables de référence issus de TikZ ou de PGFPlots sont fournis en SVG. Leurs sources de dessin et leurs données sont regroupées dans `figures/sources/` pour les retoucher. Le fichier `graphiques.tex` de chaque dossier de sources produit ces figures dans l’ordre de numérotation des fichiers `figure-01.svg`, `figure-02.svg`, etc. Les images extraites des supports d’origine conservent leur format matriciel ou vectoriel. Dans le module 10, le tableau sur l’absorption d’oxygène lit directement les 24 observations de `figures/vo2.csv`.
+
+## Compiler un module
+
+Depuis la racine de l’archive décompressée, les commandes suivantes produisent les deux PDF du module 1.
+
+```sh
+typst compile --root . Module_01/module1.typ
+typst compile --root . Module_01/module1_notes.typ
+```
+
+Remplacer le chemin par celui du module souhaité. Le projet a été compilé avec Typst 0.15.1 et Touying 0.7.4. Typst récupère les paquets à la première compilation s’ils sont absents de son cache. Dans l’éditeur web Typst, importer le projet complet, puis choisir le fichier principal du module.

@@ -1,0 +1,24 @@
+\documentclass[11pt,aspectratio=169]{beamer}
+\input{preambule}
+\setbeameroption{hide notes}
+
+\setbeamertemplate{footline}{}
+\begin{document}
+\graphicspath{{assets/}}
+\newcommand{\N}{\mathcal N}
+\newcommand{\Pp}{\mathrm P}
+\newcommand{\Xdiff}{\overline X_1-\overline X_2}
+\newcommand{\xdiff}{\overline x_1-\overline x_2}
+\newcommand{\seconnue}{\sqrt{\frac{\sigma_1^2}{n_1}+\frac{\sigma_2^2}{n_2}}}
+\newcommand{\secommune}{\sqrt{S_p^2\left(\frac{1}{n_1}+\frac{1}{n_2}\right)}}
+\newcommand{\sewelch}{\sqrt{\frac{S_1^2}{n_1}+\frac{S_2^2}{n_2}}}
+\newcommand{\moypool}{\frac{(n_1-1)S_1^2+(n_2-1)S_2^2}{n_1+n_2-2}}
+\newcommand{\iid}{\overset{\mathrm{i.i.d.}}{\sim}}
+\newcommand{\mot}[1]{\textcolor{sourcered}{#1}}
+\newcommand{\stepgap}{\par\medskip}
+\input{figures}
+
+\begin{frame}[plain]
+\regionscritiques
+\end{frame}
+\end{document}

@@ -1,0 +1,20 @@
+% Reprise du schéma manuscrit de la diapositive 21, en unités de temps.
+\begin{tikzpicture}[x=1.98cm,y=0.75cm,font=\scriptsize]
+  \draw[->] (-.2,0) -- (5.95,0) node[right] {$t$};
+  \foreach \t in {0,1,...,5} {
+    \draw (\t,.10) -- (\t,-.10) node[below] {$\t$};
+  }
+  \foreach \t in {.35,.75,1.19,1.38,1.74,2.20,2.45,2.65,3.40,3.86,4.10,4.35,4.60,4.95,5.40,5.66} {
+    \node[red] at (\t,0) {$\times$};
+  }
+  \draw[orange!80!black,|-|] (0,.55) -- (5,.55)
+       node[midway,above] {Nombre d'événements sur 5 unités de temps $\sim\mathrm{Poisson}(5\lambda)$};
+  \draw[green!45!black,dashed] (2.65,-.13) -- (2.65,-.85) (3.40,-.13) -- (3.40,-.85);
+  \draw[green!45!black,|-|] (2.65,-.85) -- (3.40,-.85);
+  \node[green!40!black,align=center,anchor=north east] at (3.4,-.95)
+    {Temps avant le prochain événement\\$\sim\mathrm{Exp}(\lambda)$};
+  \draw[teal!70!black,dashed] (3.69,-.13) -- (3.69,-.85) (4.95,-.13) -- (4.95,-.85);
+  \draw[teal!70!black,|-|] (3.69,-.85) -- (4.95,-.85);
+  \node[teal!70!black,align=center,anchor=north west] at (3.47,-.95)
+    {Temps avant le 5\textsuperscript{e} événement\\$\sim\mathrm{Gamma}(5,\lambda)$};
+\end{tikzpicture}

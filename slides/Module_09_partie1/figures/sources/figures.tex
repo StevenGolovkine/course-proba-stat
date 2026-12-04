@@ -1,0 +1,17 @@
+% Schémas de densité. Les coordonnées sont schématiques, comme dans les notes du PDF.
+\definecolor{courbeA}{RGB}{146,36,179}
+\definecolor{courbeB}{RGB}{29,123,82}
+\newcommand{\axe}{\draw[->,gray!85] (-3.65,0)--(3.72,0);}
+% Moyenne, écart-type, couleur
+\newcommand{\courbe}[3]{\draw[#3,thick,smooth,domain=-3.55:3.55,samples=65]
+ plot (\x,{1.18/(#2)*exp(-0.5*((\x-(#1))/(#2))^2)});}
+% Moyenne, écart-type, borne gauche, borne droite, couleur
+\newcommand{\aire}[5]{\fill[#5,opacity=.29] (#3,0) --
+ plot[domain=#3:#4,samples=42] (\x,{1.18/(#2)*exp(-0.5*((\x-(#1))/(#2))^2)}) -- (#4,0)--cycle;}
+\newcommand{\repere}[3]{\draw[#3] (#1,-.05)--(#1,.08) node[below=3pt,font=\scriptsize,text=#3] {$#2$};}
+\newcommand{\seuilpoint}[3]{\draw[dashed,#3] (#1,0)--(#1,#2);}
+% Un test à droite, sous la loi normale centrée réduite.
+\newcommand{\queuedroite}[2]{\begin{tikzpicture}[x=.74cm,y=1cm]
+ \axe\aire{0}{1}{#1}{3.52}{courbeA}\courbe{0}{1}{courbeA}
+ \repere{0}{0}{black}\repere{#1}{#2}{courbeA}
+\end{tikzpicture}}

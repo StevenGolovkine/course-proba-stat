@@ -1,0 +1,36 @@
+% Version à projeter avec apparitions successives.
+\documentclass[11pt,aspectratio=169]{beamer}
+\input{preambule}
+
+\setbeamertemplate{footline}{}
+\begin{document}
+\graphicspath{{assets/}}
+\newcommand{\N}{\mathcal N}
+\newcommand{\EX}{\mathrm E}
+\newcommand{\Var}{\mathrm V}
+\newcommand{\Prob}{\mathrm P}
+\newcommand{\XB}{\overline X}
+\newcommand{\mot}[1]{\textcolor{sourcered}{#1}}
+\newcommand{\Tstat}{\frac{\XB-\mu}{S/\sqrt n}}
+\newcommand{\Zstat}{\frac{\XB-\mu}{\sigma/\sqrt n}}
+\input{figures}
+
+\begin{frame}[plain]
+\modeleInference
+\end{frame}
+\begin{frame}[plain]
+\normaleCamions
+\end{frame}
+\begin{frame}[plain]
+\tableNormale
+\end{frame}
+\begin{frame}[plain]
+\densitesKhi
+\end{frame}
+\begin{frame}[plain]
+\tableQuantiles{queue-khi}{Table III\quad Les quantiles de la loi du khi-carré*}{table_khi}
+\end{frame}
+\begin{frame}[plain]
+\tableQuantiles{queue-student}{Table IV\quad Les quantiles de la loi $t$ de Student*}{table_student}
+\end{frame}
+\end{document}

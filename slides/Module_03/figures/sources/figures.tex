@@ -1,0 +1,24 @@
+% Graphiques éditables. Les huit tables de masses sont livrées dans assets/.
+\pgfplotsset{compat=1.18}
+% PGFPlots termine ses tracés par un point-virgule de catégorie ordinaire.
+\begingroup\catcode59=12\relax
+\gdef\grapheMasse#1#2#3{%
+\begingroup\catcode59=12\relax
+\begin{tikzpicture}
+\begin{axis}[
+  width=5.00cm,height=4.05cm,scale only axis=false,
+  axis lines=box,axis line style={gray!70,thin},tick align=outside,xtick pos=bottom,ytick pos=left,
+  tick style={black!70,thin},ticklabel style={font=\tiny},
+  xlabel={$x$},xlabel style={font=\tiny},xlabel near ticks,
+  scaled ticks=false, ymin=-.005,
+  /pgf/number format/.cd,fixed,fixed zerofill,precision=2,/pgfplots/.cd,
+  xticklabel={\pgfmathprintnumber[fixed,precision=0]{\tick}},#2]
+\addplot+[ycomb,draw=gray,thin,mark=*,mark size=.7pt,
+  mark options={fill=black,draw=black}] table[x=x,y=probabilite] {assets/#1.dat};
+\end{axis}
+\end{tikzpicture}\endgroup\par\vspace{-.3em}{\small #3}\par}
+\endgroup
+\newcommand{\paireGraphes}[2]{\begin{columns}[onlytextwidth,c]
+\column{.49\textwidth}\centering #1
+\column{.49\textwidth}\centering #2
+\end{columns}\vspace{.4em}}

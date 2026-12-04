@@ -1,0 +1,46 @@
+% Présentation, avec les apparitions progressives du document d'origine.
+\documentclass[12pt,aspectratio=169]{beamer}
+\input{preambule}
+\input{figures}
+
+\setbeamertemplate{footline}{}
+\begin{document}
+% Les numéros PDF dans les commentaires renvoient aux pages physiques du document fourni.
+% Les explications manuscrites sur les diapositives imprimées sont dans \sourcepage.
+\newcommand{\RX}{\mathbb R_X}
+\newcommand{\RY}{\mathbb R_Y}
+\newcommand{\RW}{\mathbb R_W}
+\newcommand{\Esp}{\operatorname{E}}
+\newcommand{\Var}{\operatorname{V}}
+
+\begin{frame}[plain]
+\gainCDF
+\end{frame}
+\begin{frame}[plain]
+\pluie{F}
+\end{frame}
+\begin{frame}[plain]
+\figW
+\end{frame}
+\begin{frame}[plain]
+\rectangles[{\node[above] at (5,1){$1/3$};\node[above] at (15,2){$2/3$};}]{0}{0}
+\end{frame}
+\begin{frame}[plain]
+\rectangles[{\node[below] at (-3,0){$x$};}]{0}{0}
+\end{frame}
+\begin{frame}[plain]
+\rectangles[{\node[below] at (6,0){$x$};}]{0}{6}
+\end{frame}
+\begin{frame}[plain]
+\rectangles[{\node[below] at (15,0){$x$};}]{0}{15}
+\end{frame}
+\begin{frame}[plain]
+\repartRect
+\end{frame}
+\begin{frame}[plain]
+\rectangles{5}{12}
+\end{frame}
+\begin{frame}[plain]
+\pluie{f}
+\end{frame}
+\end{document}

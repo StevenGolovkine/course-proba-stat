@@ -1,0 +1,39 @@
+% Version à projeter. Compiler avec latexmk -pdf module3.tex.
+\documentclass[12pt,aspectratio=169]{beamer}
+\input{preambule}
+\input{figures}
+
+\setbeamertemplate{footline}{}
+\begin{document}
+% Les numéros en commentaire sont ceux du PDF fourni.
+% Les indications manuscrites se trouvent exclusivement dans \sourcepage.
+\newcommand{\Esp}{\operatorname{E}}
+\newcommand{\Var}{\operatorname{V}}
+\newcommand{\Prob}{\operatorname{P}}
+\newcommand{\Bern}{\operatorname{Bernoulli}}
+\newcommand{\Bin}{\operatorname{Binomiale}}
+\newcommand{\Geom}{\operatorname{G\acute{e}om\acute{e}trique}}
+\newcommand{\NB}{\operatorname{NB}}
+\newcommand{\Pois}{\operatorname{Poisson}}
+
+\begin{frame}[plain]
+\paireGraphes
+{\grapheMasse{bin_05}{xmin=-.4,xmax=10.4,ymax=.26,xtick={0,2,...,10},ytick={0,.05,...,.25}}{Binomiale(n=10,p=0.5)}}
+{\grapheMasse{bin_08}{xmin=-.4,xmax=10.4,ymax=.315,xtick={0,2,...,10},ytick={0,.05,...,.30}}{Binomiale(n=10,p=0.8)}}
+\end{frame}
+\begin{frame}[plain]
+\paireGraphes
+{\grapheMasse{geo_05}{xmin=.45,xmax=15.55,ymin=-.02,ymax=.52,xtick={2,4,...,14},ytick={0,.1,...,.5},yticklabel={\pgfmathprintnumber[fixed,precision=1]{\tick}}}{Géométrique(p=0.5)}}
+{\grapheMasse{geo_01}{xmin=.45,xmax=15.55,ymin=.0195,ymax=.103,xtick={2,4,...,14},ytick={.02,.04,...,.10}}{Géométrique(p=0.1)}}
+\end{frame}
+\begin{frame}[plain]
+\paireGraphes
+{\grapheMasse{pascal_07}{xmin=5.2,xmax=25.8,ymax=.23,xtick={10,15,20,25},ytick={0,.05,...,.20}}{Pascal(r=6,p=0.7)}}
+{\grapheMasse{pascal_03}{xmin=5.2,xmax=25.8,ymin=-.0015,ymax=.065,xtick={10,15,20,25},ytick={0,.01,...,.06}}{Pascal(r=6,p=0.3)}}
+\end{frame}
+\begin{frame}[plain]
+\paireGraphes
+{\grapheMasse{poisson_5}{xmin=-1,xmax=26,ymax=.183,xtick={0,5,...,25},ytick={0,.05,...,.15}}{Poisson($\mu=5$)}}
+{\grapheMasse{poisson_10}{xmin=-1,xmax=26,ymax=.131,xtick={0,5,...,25},ytick={0,.02,...,.12}}{Poisson($\mu=10$)}}
+\end{frame}
+\end{document}
