@@ -8,6 +8,8 @@
 
 Ces notes de cours s'appuient sur les diapositives de Julien Miron pour le cours STT-1000. Elles même sont basées sur les diapositives d'Anne-Sophie Charest pour le cours STT-1000 et de celles de Thierry Duchesne et d'Emmanuelle Reny-Nolin pour le cours STT-1900.
 
+ChatGPT a été utilisé comme assistant pour la rédaction et la révision. Le contenu est donc susceptible de contenir des erreurs. N'hésitez pas à me signaler toute erreur ou omission.
+
 #v(1.6em)
 #main-outline()
 

@@ -109,87 +109,170 @@ sont plausibles sous les hypothèses du modèle.
 ] <def-evenement>
 
 #example(title: [Représenter des événements par des ensembles])[
-  Reprenons les quatre expériences (@ex-espaces-echantillonnaux). Quels
-  ensembles représentent l'obtention d'un nombre pair, le tirage d'un roi
-  noir, le passage de moins de 100 véhicules et une pluie de plus de 150 mm?
+  Reprenons les quatre expériences de @ex-espaces-echantillonnaux. Pour
+  chacune, donnez l'ensemble des issues qui réalisent l'événement indiqué.
 
-  *Réponse.*
+  + On lance un dé à six faces. L'événement est « obtenir un nombre pair ».
 
-  - Obtenir un nombre pair correspond à ${2, 4, 6}$.
-  - Tirer un roi noir correspond à ${R suit.spade.filled, R suit.club.filled}$.
-  - Compter moins de 100 véhicules correspond à ${0, 1, dots.h, 99}$.
-  - Recevoir plus de 150 mm de pluie correspond à $]150, +oo[$.
+    *Réponse.* ${2, 4, 6}$.
+
+  + On tire une carte parmi les quatre rois. L'événement est « tirer un roi
+    noir ».
+
+    *Réponse.* ${R suit.spade.filled, R suit.club.filled}$.
+
+  + On compte les véhicules qui traversent un pont pendant une heure.
+    L'événement est « compter moins de 100 véhicules ».
+
+    *Réponse.* ${0, 1, dots.h, 99}$.
+
+  + On mesure la quantité de pluie reçue par une station météo en automne.
+    L'événement est « recevoir plus de 150~mm de pluie ».
+
+    *Réponse.* $]150, +oo[$.
 ]
 
 #definition(title: [Opérations et inclusion])[
-  Le *complément* $A^c$, aussi noté $overline(A)$, regroupe les issues où
-  $A$ ne se réalise pas. L'*intersection* $A inter B$ regroupe les issues
-  communes à $A$ et $B$. L'*union* $A union B$ regroupe les issues d'au
-  moins un des deux événements. L'*inclusion* $B subset.eq A$ signifie que
-  toute issue de $B$ appartient à $A$.
+  Soient $A$ et $B$ deux événements. 
+  
+  + Le *complément* $A^c$, aussi noté $overline(A)$, regroupe les issues où $A$ ne se réalise pas.
+  
+  + L'*inclusion* $B subset.eq A$ signifie que toute issue de $B$ appartient à $A$.
+  
+  + L'*intersection* $A inter B$ regroupe les issues communes à $A$ et $B$.
+  
+  + L'*union* $A union B$ regroupe les issues d'au moins un des deux événements.
 ] <def-operations-evenements>
 
-#align(center)[#illustration(image("../slides/Module_01/figures/figure-01.svg"), h: 195pt)]
+#block(breakable: true)[
+  Dans chaque diagramme, le rectangle représente l'espace échantillonnal
+  $cal(U)$. La région bleue représente l'événement indiqué dans la légende
+  ou, dans le cas de l'inclusion, l'événement $B$.
 
-Dans l'expérience du pont, l'ensemble ${0}$ contient une issue, le passage
-de zéro véhicule. L'ensemble vide $emptyset$ ne contient aucune issue.
+  #show figure.caption: set align(center)
+  #grid(
+    columns: (1fr, 1fr),
+    column-gutter: 1em,
+    row-gutter: 0.7em,
+    figure(
+      image("../figures/chapitre-01/complement.svg", width: 156pt,
+        alt: "Toute la région du rectangle située à l'extérieur du cercle A est bleue."),
+      caption: [Complément $A^c$.],
+    ),
+    figure(
+      image("../figures/chapitre-01/inclusion.svg", width: 156pt,
+        alt: "Le cercle B, coloré en bleu, est entièrement à l'intérieur du cercle A."),
+      caption: [Inclusion $B subset.eq A$.],
+    ),
+    figure(
+      image("../figures/chapitre-01/intersection.svg", width: 156pt,
+        alt: "La région commune aux deux cercles A et B est bleue."),
+      caption: [Intersection $A inter B$.],
+    ),
+    figure(
+      image("../figures/chapitre-01/union.svg", width: 156pt,
+        alt: "Les deux cercles A et B sont entièrement bleus, y compris leur partie commune."),
+      caption: [Union $A union B$.],
+    ),
+  )
+]
+
+Dans l'exemple où l'on compte le nombre de véhicules traversant un pont, l'ensemble ${0}$ contient une issue possible, le passage de zéro véhicule. L'ensemble vide $emptyset$ ne contient aucune issue possible.
 
 #property(title: [Inclusion et égalité])[
-  Pour tout événement $A$, on a $emptyset subset.eq A subset.eq cal(U)$.
-  Si $A subset.eq B$ et $B subset.eq C$, alors $A subset.eq C$.
-  Deux ensembles sont égaux si chacun est inclus dans l'autre, quel que
-  soit l'ordre dans lequel on énumère leurs éléments.
+  Soient $A$, $B$ et $C$, trois événements. 
+
+  + $emptyset subset.eq A subset.eq cal(U)$.
+
+  + Si $A subset.eq B$ et $B subset.eq C$, alors $A subset.eq C$.
+
+  + Deux événements sont égaux si et seulement si chacun est inclus dans l'autre, $A subset.eq B$ et $B subset.eq A$, quel que soit l'ordre dans lequel on énumère leurs éléments.
 ] <prop-inclusion>
 
-#property(title: [Identités, associativité et distributivité])[
-  L'espace échantillonnal et l'ensemble vide donnent les identités
-  suivantes.
+#property(title: [Identités])[
+  Pour tout événement $A$, on a les identités suivantes avec l'espace
+  échantillonnal et l'ensemble vide :
   $
   A union emptyset &= A, & A union cal(U) &= cal(U), \
   A inter emptyset &= emptyset, & A inter cal(U) &= A.
   $
-  L'union et l'intersection sont associatives. Chacune est distributive
-  par rapport à l'autre.
+] <prop-identites-ensembles>
+
+#property(title: [Associativité])[
+  Pour tous événements $A$, $B$ et $C$, l'union et l'intersection sont
+  associatives : 
   $
   A union (B union C) &= (A union B) union C, \
-  A inter (B inter C) &= (A inter B) inter C, \
+  A inter (B inter C) &= (A inter B) inter C.
+  $
+] <prop-associativite-ensembles>
+
+#property(title: [Distributivité])[
+  Pour tous événements $A$, $B$ et $C$, l'union est distributive par rapport
+  à l'intersection, et l'intersection par rapport à l'union : 
+  $
   A union (B inter C) &= (A union B) inter (A union C), \
   A inter (B union C) &= (A inter B) union (A inter C).
   $
-] <prop-identites-ensembles>
+] <prop-distributivite-ensembles>
 
 #property(title: [Lois de De Morgan])[
-  « Ni l'un ni l'autre » signifie que les deux compléments se réalisent.
-  « Au moins un des deux est absent » signifie qu'au moins un complément
-  se réalise.
-  $
-  (A union B)^c &= A^c inter B^c, & (A inter B)^c &= A^c union B^c.
-  $
+  Soient $A$ et $B$ deux événements du même espace échantillonnal.
+
+  + *Complément de l'union.* L'union $A union B$ se réalise si au moins
+    un des deux événements se réalise. Son complément se réalise si
+    aucun des deux ne se réalise. Il faut donc que $A^c$ et $B^c$ se
+    réalisent tous les deux.
+    $
+    (A union B)^c = A^c inter B^c.
+    $
+
+  + *Complément de l'intersection.* L'intersection $A inter B$ se réalise
+    si les deux événements se réalisent. Son complément se réalise si
+    au moins un des deux événements ne se réalise pas. Cela correspond
+    à la réalisation de $A^c$ ou de $B^c$, ou des deux.
+    $
+    (A inter B)^c = A^c union B^c.
+    $
 ] <prop-de-morgan>
 
 #definition(title: [Événements mutuellement exclusifs])[
-  Deux événements $A$ et $B$ sont *disjoints* si $A inter B = emptyset$.
-  Les événements $A_1, dots.h, A_k$ sont *mutuellement exclusifs* si
-  $A_i inter A_j = emptyset$ pour tous les indices $i eq.not j$. Au plus
-  un d'entre eux peut alors se réaliser. Pour trois événements,
-  l'intersection triple peut être vide même si deux d'entre eux se recoupent.
+  Deux événements $A$ et $B$ sont *disjoints* s'ils n'ont aucune issue
+  en commun, i.e. si $A inter B = emptyset$.
+
+  Des événements $A_1, dots.h, A_k$ sont *mutuellement exclusifs* si chaque
+  paire d'événements distincts est disjointe. On dit qu'ils sont
+  *disjoints deux à deux*.
+  $
+  A_i inter A_j = emptyset quad "pour tous" 1 <= i < j <= k.
+  $
+  Pour une issue donnée, au plus un de ces événements se réalise.
 ] <def-evenements-mutuellement-exclusifs>
 
-#block(breakable: false)[
-  *Quiz sur les événements mutuellement exclusifs*
+#figure(
+  image(
+    "../figures/chapitre-01/evenements-mutuellement-exclusifs.svg",
+    width: 340pt,
+    alt: "À gauche, les trois cercles sont séparés. À droite, les cercles A et B se recoupent dans une région bleue, et le cercle C est à part.",
+  ),
+  caption: [
+    À gauche, $A$, $B$ et $C$ sont mutuellement exclusifs. À droite, la
+    région bleue représente les issues communes à $A$ et $B$, et
+    $A inter B inter C = emptyset$.
+  ],
+)
 
-  + Lors d'un lancer de dé, les événements « obtenir un nombre pair »,
-    « obtenir 5 » et « obtenir 1 » sont-ils mutuellement exclusifs?
+#example(title: [Événements lors d'un lancer de dé])[
+  On lance un dé à six faces. Les événements « obtenir un nombre pair »,
+  « obtenir 5 » et « obtenir 1 » sont-ils mutuellement exclusifs?
 
-    *Réponse.* Oui. Les ensembles ${2, 4, 6}$, ${5}$ et ${1}$ sont disjoints
-    deux à deux.
+  *Réponse.* Les ensembles d'issues ${2, 4, 6}$, ${5}$ et ${1}$ sont disjoints deux à deux, donc ils sont mutuellement exclusifs.
+]
 
-  + Pour la quantité de pluie, on considère $A$ « plus de 150 mm », $B$
-    « moins de 175 mm » et $C$ « entre 200 et 300 mm ». Sont-ils mutuellement
-    exclusifs?
+#example(title: [Événements liés à la quantité de pluie])[
+  On mesure la quantité de pluie. On considère les événements $A$ : « recevoir plus de 150~mm », $B$ : « recevoir moins de 175~mm » et $C$ : « recevoir entre 200 et 300~mm ».
 
-    *Réponse.* Non. Par exemple, 160 mm appartient à $A inter B$.
-    De plus, $A inter C = C$. Seuls $B$ et $C$ sont disjoints.
+  *Réponse.* Une quantité de 160~mm réalise à la fois $A$ et $B$, donc leur intersection est non vide. De plus, $C$ est inclus dans $A$, de sorte que $A inter C = C$. Seule l'intersection $B inter C$ est vide. Ils ne sont donc pas mutuellement exclusifs.
 ]
 
 == Axiomes et calcul des probabilités
@@ -200,33 +283,54 @@ des conditions de l'expérience et des hypothèses du modèle. Elles obéissent
 aux mêmes axiomes dans chaque cas.
 
 #definition(title: [Probabilité])[
-  Une probabilité $prob$ attribue un nombre à chaque événement de
-  $cal(U)$ et vérifie les propriétés suivantes.
+  Soit $cal(U)$ l'espace échantillonnal d'une expérience aléatoire $cal(E)$. Une
+  *probabilité* $prob$ associe à chaque événement $A$, un nombre $prob(A)$,
+  appelé probabilité de $A$. La fonction $prob$ satisfait les trois
+  axiomes suivants @ross2014initiation :
 
-  + $0 <= prob(A) <= 1$ pour tout événement $A$.
-  + $prob(cal(U)) = 1$.
-  + Pour des événements $A_1, dots.h, A_k$ mutuellement exclusifs,
-    $ prob(A_1 union dots.h union A_k) = sum_(i=1)^k prob(A_i). $
-  + Cette additivité s'étend aux suites infinies d'événements
-    mutuellement exclusifs.
+  + *Bornes.* Pour tout événement $A$, on a $0 <= prob(A) <= 1$.
+  + *Normalisation.* L'événement certain a une probabilité de 1,
+    soit $prob(cal(U)) = 1$.
+  + *Additivité dénombrable.* Pour toute suite $A_1, A_2, dots.h$
+    d'événements mutuellement exclusifs, on a
     $ prob(union.big_(i=1)^oo A_i) = sum_(i=1)^oo prob(A_i). $
 ] <definition-module-01-11>
 
 // Partie 2, p. 22–27.
-#property(title: [Événement impossible, complément et monotonie])[
-  Pour des événements $A$ et $B$, les axiomes donnent
-  $
-  prob(emptyset) = 0, quad
-  prob(A^c) = 1 - prob(A), quad
-  A subset.eq B quad => quad prob(A) <= prob(B).
-  $
+#property(title: [Conséquences des axiomes])[
+  Soit $prob$ une probabilité sur un espace échantillonnal $cal(U)$.
+
+  + *Événement impossible.* L'ensemble vide a une probabilité nulle,
+    $prob(emptyset) = 0$.
+  + *Additivité finie.* Pour des événements $A_1, dots.h, A_k$ mutuellement
+    exclusifs, on a
+    $ prob(A_1 union dots.h union A_k) = sum_(i=1)^k prob(A_i). $
+  + *Complément.* Pour tout événement $A$, on a $prob(A^c) = 1 - prob(A)$.
+  + *Monotonie.* Si l'événement $A$ est inclus dans $B$, alors
+    $prob(A) <= prob(B)$.
 ] <prop-consequences-axiomes>
 
-Pour la première égalité, on applique l'additivité à $cal(U)$ et à
-$emptyset$. Pour la deuxième, on l'applique à $A$ et à $A^c$, dont l'union
-est $cal(U)$. Si $A subset.eq B$, les événements $A$ et $B inter A^c$ sont
-disjoints et leur union est $B$. On obtient
-$prob(B) = prob(A) + prob(B inter A^c) >= prob(A)$.
+#proof[
+  *Événement impossible.* La suite $cal(U), emptyset, emptyset, dots.h$
+  est disjointe deux à deux et son union est $cal(U)$. Par additivité
+  dénombrable, $prob(cal(U)) = prob(cal(U)) + sum_(i=2)^oo prob(emptyset)$.
+  La série est donc nulle et ses termes sont non négatifs, d'où $prob(emptyset) = 0$.
+
+  *Additivité finie.* On prolonge la liste $A_1, dots.h, A_k$ par des
+  ensembles vides. La suite obtenue est toujours disjointe deux à deux
+  et son union est celle des $k$ premiers événements. L'additivité
+  dénombrable donne la formule annoncée, puisque $prob(emptyset) = 0$.
+
+  *Complément.* Les événements $A$ et $A^c$ sont disjoints et leur union
+  est $cal(U)$. Par additivité finie,
+  $ prob(A) + prob(A^c) = prob(cal(U)) = 1. $
+  On en déduit $prob(A^c) = 1 - prob(A)$.
+
+  *Monotonie.* Si $A subset.eq B$, alors $B$ est l'union des événements
+  disjoints $A$ et $B inter A^c$. Par additivité finie et puisque
+  $prob(B inter A^c) >= 0$, on obtient
+  $ prob(B) = prob(A) + prob(B inter A^c) >= prob(A). $
+]
 
 #property(title: [Calcul avec des issues équiprobables])[
   Si les issues d'un espace échantillonnal fini $cal(U)$ ont toutes la
@@ -245,64 +349,75 @@ $prob(B) = prob(A) + prob(B inter A^c) >= prob(A)$.
 ]
 
 #theorem(title: [Principe d'inclusion-exclusion])[
-  Pour deux ou trois événements, la probabilité de leur union est
-  $
-  prob(A union B) &= prob(A) + prob(B) - prob(A inter B), \
-  prob(A union B union C) &= prob(A) + prob(B) + prob(C) \
-    & quad - prob(A inter B) - prob(A inter C) - prob(B inter C) \
-    & quad + prob(A inter B inter C).
-  $
-  Pour $k >= 1$ événements, on additionne les probabilités individuelles,
-  on soustrait celles des intersections de deux événements, puis on
-  alterne les signes jusqu'à l'intersection des $k$ événements.
+  Soient $k >= 1$ un entier et $A_1, dots.h, A_k$ des événements d'un même
+  espace échantillonnal $cal(U)$. La probabilité de leur union est donnée par
   $
   prob(union.big_(i=1)^k A_i)
   = sum_(m=1)^k (-1)^(m-1)
-    sum_(1 <= i_1 < dots.h.c < i_m <= k) prob(A_(i_1) inter dots.h.c inter A_(i_m)).
+  sum_(1 <= i_1 < dots.h.c < i_m <= k) prob(A_(i_1) inter dots.h.c inter A_(i_m)).
   $
 ] <thm-inclusion-exclusion>
 
+Pour chaque $m$, la somme intérieure parcourt tous les choix de $m$ indices distincts. On additionne les probabilités des événements pris seuls, on soustrait celles des intersections deux à deux, puis on alterne les signes jusqu'à l'intersection des $k$ événements.
+
+
+*Cas $k = 2$.* Pour deux événements $A$ et $B$, on obtient
+$
+prob(A union B) = prob(A) + prob(B) - prob(A inter B).
+$
 Dans la somme $prob(A) + prob(B)$, les issues communes à $A$ et à $B$
-sont comptées deux fois. Pour trois événements, les issues de
-l'intersection triple sont ajoutées trois fois, puis soustraites trois
-fois en retirant les intersections deux à deux. On les rajoute une fois.
+sont comptées deux fois. On soustrait donc la probabilité de leur
+intersection une fois.
+
+*Cas $k = 3$.* Pour trois événements $A$, $B$ et $C$, on obtient
+$
+prob(A union B union C) &= prob(A) + prob(B) + prob(C) \
+  & quad - prob(A inter B) - prob(A inter C) - prob(B inter C) \
+  & quad + prob(A inter B inter C).
+$
+Les issues communes aux trois événements sont ajoutées trois fois dans
+les probabilités individuelles, puis soustraites trois fois dans les
+intersections deux à deux. On ajoute donc la probabilité de
+l'intersection triple pour les compter une fois.
+
+#figure(
+  image(
+    "../figures/chapitre-01/inclusion-exclusion.svg",
+    width: 420pt,
+    alt: "Dans les deux diagrammes, une région qui appartient à un seul événement porte 1, et une région commune à exactement deux événements porte 2 moins 1. Dans le diagramme à trois événements, l'intersection triple porte 3 moins 3 plus 1.",
+  ),
+  caption: [
+    Décompte des régions pour $k = 2$ à gauche et $k = 3$ à droite. Chaque
+    calcul indique les ajouts et les retraits de la formule. Toute issue
+    de l'union est finalement comptée une fois.
+  ],
+)
 
 // Partie 2, p. 28–29 et corrigés p. 83 et 86.
-#block(breakable: false)[
-  *Quiz sur les défauts d'un téléphone*
+#example(title: [Défauts d'un téléphone])[
+  On considère les événements $A$ : « la caméra est défectueuse » et $B$ : « la batterie a une autonomie insuffisante ». Chez Apple, on a
+  $prob(A) = 0.05$, $prob(B) = 0.20$ et $prob(A union B) = 0.23$.
 
-  Soit $A$ l'événement « la carte SIM est défectueuse » et $B$ l'événement
-  « la batterie a une autonomie insuffisante ». Chez ce fournisseur,
-  $prob(A) = 0\,05$, $prob(B) = 0\,20$ et $prob(A union B) = 0\,23$.
+  + Quelle est la probabilité que la batterie ait une autonomie suffisante ?
 
-  + Quelle est la probabilité que la batterie dure suffisamment longtemps?
-
-    *Réponse.* $prob(B^c) = 1 - 0\,20 = 0\,80$.
+    *Réponse.* $prob(B^c) = 1 - 0.20 = 0.80$.
 
   + Quelle est la probabilité que les deux problèmes soient présents?
 
-    *Réponse.* En isolant l'intersection dans le @thm-inclusion-exclusion,
-    on obtient $prob(A inter B) = 0\,05 + 0\,20 - 0\,23 = 0\,02$.
+    *Réponse.* $prob(A inter B) = 0.05 + 0.20 - 0.23 = 0.02$.
 
   + Quelle est la probabilité qu'aucun des deux problèmes ne survienne?
 
-    *Réponse.* Par la loi de De Morgan, « aucun des deux » correspond à
-    $(A union B)^c$. Sa probabilité est $1 - 0\,23 = 0\,77$. Dans un
-    diagramme de Venn, les quatre régions ont pour probabilités $0\,03$ pour
-    $A$ seul, $0\,02$ pour les deux défauts, $0\,18$ pour $B$ seul et
-    $0\,77$ hors de l'union.
+    *Réponse.*  L'événement « aucun des deux » correspond à $A^c inter B^c$. Par la loi de De Morgan,  $A^c inter B^c = (A union B)^c$. Sa probabilité est donc $1 - 0.23 = 0.77$.
 ]
 
 // Partie 2, p. 30–32 et corrigé p. 83.
 #example(title: [Lunettes, portable et satisfaction], breakable: true)[
-  À l'Université ABC, 55 % des étudiants portent des lunettes, 70 %
-  possèdent un portable et 75 % sont satisfaits de leurs études.
-  On note $L$, $O$ et $S$ ces trois événements pour un étudiant choisi
-  au hasard.
+  À l'Université, 55 % des étudiants portent des lunettes, 70 % possèdent un laptop et 75 % sont satisfaits de leurs études. On note $L$, $O$ et $S$ ces trois événements pour un étudiant choisi au hasard.
 
   + Quelle est la probabilité que l'étudiant ne porte pas de lunettes?
 
-    *Réponse.* $prob(L^c) = 1 - 0\,55 = 0\,45$.
+    *Réponse.* $prob(L^c) = 1 - 0.55 = 0.45$.
 
   + Peut-on calculer la probabilité qu'il porte des lunettes et soit
     satisfait de ses études?
@@ -310,27 +425,46 @@ fois en retirant les intersections deux à deux. On les rajoute une fois.
     *Réponse.* Les proportions données laissent $prob(L inter S)$
     indéterminée. Il faut une information sur le recoupement de $L$ et $S$.
 
-  On apprend que 35 % des étudiants portent des lunettes et possèdent un
-  portable, que 30 % cumulent les trois caractéristiques et que 5 %
-  portent des lunettes, sont insatisfaits et n'ont pas de portable.
+  On apprend, de plus, que 35 % des étudiants portent des lunettes et possèdent un
+  laptop, que 30 % cumulent les trois caractéristiques et que 5 %
+  portent des lunettes, sont insatisfaits et n'ont pas de laptop.
 
-  #align(center)[#illustration(image("../slides/Module_01/figures/figure-02.svg"), h: 115pt)]
+  #figure(
+    grid(
+      columns: (auto, auto),
+      column-gutter: 1.2em,
+      align: horizon,
+      image(
+        "../figures/chapitre-01/lunettes-portable-satisfaction.svg",
+        width: 165pt,
+        alt: "Diagramme de Venn des événements L, O et S. Les 5 % sont dans L seul. Les 30 % sont à l'intersection des trois cercles. La région bleue couvre toute l'intersection de L et O, y compris ces 30 %.",
+      ),
+      align(left, stack(
+        spacing: 0.45em,
+        [$prob(L) = 55 thin %$],
+        [$prob(O) = 70 thin %$],
+        [$prob(S) = 75 thin %$],
+        [$prob(L inter O) = 35 thin %$ (zone bleue)],
+      )),
+    ),
+    caption: [
+      Données de l'énoncé. Les 35~% de la zone bleue comprennent les 30~%
+      de l'intersection des trois événements.
+    ],
+  )
 
   #enum(start: 3,
     [
       Quelle est maintenant la probabilité que l'étudiant porte des lunettes
       et soit satisfait de ses études?
 
-      *Réponse.* Les étudiants de $L$ qui possèdent un portable et sont
-      satisfaits comptent pour $0\,30$. Ceux de $L$ qui sont satisfaits
-      sans portable comptent pour $0\,55 - 0\,35 - 0\,05 = 0\,15$.
-      Donc $prob(L inter S) = 0\,30 + 0\,15 = 0\,45$.
+      *Réponse.* Les étudiants portant des lunettes qui possèdent un laptop et sont satisfaits comptent pour $prob(L inter O inter S) = 0.30$. Ceux portant des lunettes qui sont satisfaits sans laptop comptent pour $prob(L inter O^c inter S) = prob(L) - prob(L inter O) - prob(L inter O^c inter S^c) = 0.55 - 0.35 - 0.05 = 0.15$. Donc $prob(L inter S) = prob(L inter O inter S) + prob(L inter O^c inter S) = 0.30 + 0.15 = 0.45$.
     ],
     [
       Quelle est la probabilité qu'il soit satisfait et sans lunettes?
 
       *Réponse.* $prob(L^c inter S) = prob(S) - prob(L inter S) =
-      0\,75 - 0\,45 = 0\,30$.
+      0.75 - 0.45 = 0.30$.
     ],
     [
       #block(breakable: false)[
@@ -340,20 +474,20 @@ fois en retirant les intersections deux à deux. On les rajoute une fois.
         *Réponse.* Appelons $x$ la probabilité de cette région. Le diagramme
         permet de compléter les autres régions.
         $
-        prob(L inter O inter S^c) &= 0\,35 - 0\,30 = 0\,05, \
-        prob(L^c inter O inter S^c) &= 0\,35 - x, \
-        prob(L^c inter O^c inter S) &= 0\,30 - x, \
-        prob(L^c inter O^c inter S^c) &= x - 0\,20.
+        prob(L inter O inter S^c) &= prob(L inter O) - prob(L inter O inter S) = 0.35 - 0.30 = 0.05, \
+        prob(L^c inter O inter S^c) &= prob(L inter O) - prob(L^c inter O inter S) = 0.35 - x, \
+        prob(L^c inter O^c inter S) &= prob(S) - prob(L inter O^c inter S) - prob(L inter O inter S) - prob(L^c inter O inter S) = 0.30 - x, \
+        prob(L^c inter O^c inter S^c) &= prob(cal(U)) - prob(L union O union S) = x - 0.20.
         $
         La non-négativité de ces probabilités impose
-        $0\,20 <= x <= 0\,30$. Les données permettent donc plusieurs valeurs
+        $0.20 <= x <= 0.30$. Les données permettent donc plusieurs valeurs
         de $x$.
       ]
     ],
     [
       Quelle est la probabilité qu'il soit satisfait ou porte des lunettes?
 
-      *Réponse.* $prob(L union S) = 0\,55 + 0\,75 - 0\,45 = 0\,85$.
+      *Réponse.* $prob(L union S) = prob(L) + prob(S) - prob(L inter S) = 0.55 + 0.75 - 0.45 = 0.85$.
     ],
   )
 ]
@@ -361,12 +495,26 @@ fois en retirant les intersections deux à deux. On les rajoute une fois.
 == Probabilités conditionnelles
 
 // Partie 2, p. 35–37.
-#definition(title: [Probabilité conditionnelle])[
-  Si $prob(B) > 0$, la probabilité de $A$ sachant que $B$ s'est réalisé est
-  $ prob(A divides B) = frac(prob(A inter B), prob(B)). $
-  On restreint les issues possibles à celles de $B$ et on ramène leur
-  probabilité totale à 1.
-] <def-probabilite-conditionnelle>
+
+  #definition(title: [Probabilité conditionnelle])[
+    Soit $A$ et $B$ deux événements dans $cal(U)$ tels que $prob(B) > 0$. La probabilité de $A$ sachant que $B$ s'est réalisé est $ prob(A divides B) = frac(prob(A inter B), prob(B)). $
+    On appelle cette probabilité, la probabilité conditionnelle de $A$ sachant $B$.
+    On peut l'interpréter comme la probabilité de $A$ dans l'univers restreint à $B$.
+  ] <def-probabilite-conditionnelle>
+
+  #figure(
+    image(
+      "../figures/chapitre-01/probabilite-conditionnelle.svg",
+      width: 170pt,
+      alt: "Deux cercles A et B se recoupent. Le cercle B est entièrement coloré en bleu et sa partie commune avec A est en bleu foncé. Le contour de A est en pointillés à l'extérieur de B.",
+    ),
+    caption: [
+      Lorsqu'on sait que $B$ s'est réalisé, le cercle bleu $B$ entier sert
+      d'univers de référence. On divise la probabilité de la zone foncée
+      $A inter B$ par celle de $B$.
+    ],
+  )
+
 
 #property(title: [Axiomes après conditionnement])[
   Pour $B$ fixé avec $prob(B) > 0$, l'application $prob(dot.c divides B)$
@@ -379,7 +527,7 @@ fois en retirant les intersections deux à deux. On les rajoute une fois.
 ] <prop-axiomes-conditionnement>
 
 #property(title: [Règle de multiplication des probabilités])[
-  Si $prob(B) > 0$, on déduit de la @def-probabilite-conditionnelle
+  Si $prob(B) > 0$, on déduit de @def-probabilite-conditionnelle
   $ prob(A inter B) = prob(A divides B) prob(B). $
   Si $prob(A) > 0$, on peut aussi écrire
   $ prob(A inter B) = prob(B divides A) prob(A). $

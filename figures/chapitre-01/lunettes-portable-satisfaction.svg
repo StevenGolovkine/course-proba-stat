@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 272 208">
+  <defs>
+    <clipPath id="lunettes">
+      <circle cx="103" cy="79" r="60"/>
+    </clipPath>
+  </defs>
+  <rect x="4" y="4" width="264" height="200" rx="2" fill="#fff" stroke="#657a85" stroke-width="1.5"/>
+  <circle cx="169" cy="79" r="60" fill="#c8dfef" clip-path="url(#lunettes)"/>
+  <g fill="none" stroke="#2d4c5e" stroke-width="2">
+    <circle cx="103" cy="79" r="60"/>
+    <circle cx="169" cy="79" r="60"/>
+    <circle cx="136" cy="137" r="60"/>
+  </g>
+  <text x="14" y="25" fill="#24313a" font-family="STIX Two Math" font-size="18">𝒰</text>
+  <g text-anchor="middle" fill="#24313a" font-family="Palatino">
+    <g font-size="20" font-style="italic">
+      <text x="75" y="55">L</text>
+      <text x="197" y="55">O</text>
+      <text x="136" y="176">S</text>
+    </g>
+    <g font-size="18">
+      <text x="75" y="87">5 %</text>
+      <text x="136" y="104">30 %</text>
+    </g>
+  </g>
+</svg>
