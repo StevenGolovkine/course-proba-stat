@@ -490,7 +490,7 @@ l'intersection triple pour les compter une fois.
       *Réponse.* $prob(L union S) = prob(L) + prob(S) - prob(L inter S) = 0.55 + 0.75 - 0.45 = 0.85$.
     ],
   )
-]
+] <ex-lunettes-portable-satisfaction>
 
 == Probabilités conditionnelles
 
@@ -527,78 +527,144 @@ l'intersection triple pour les compter une fois.
 ] <prop-axiomes-conditionnement>
 
 #property(title: [Règle de multiplication des probabilités])[
-  Si $prob(B) > 0$, on déduit de @def-probabilite-conditionnelle
+  Si $prob(B) > 0$, on déduit de @def-probabilite-conditionnelle que
   $ prob(A inter B) = prob(A divides B) prob(B). $
-  Si $prob(A) > 0$, on peut aussi écrire
+  Si $prob(A) > 0$, on peut aussi écrire que
   $ prob(A inter B) = prob(B divides A) prob(A). $
 ] <prop-regle-multiplication>
 
 #example(title: [Restreindre l'univers])[
-  Dans un diagramme de Venn, les probabilités sont $0\,10$ pour $A$ seul,
-  $0\,20$ pour $A inter B$, $0\,30$ pour $B$ seul et $0\,40$ hors de l'union.
+  Dans un diagramme de Venn, les probabilités sont $0.10$ pour $A$ seul,
+  $0.20$ pour $A inter B$, $0.30$ pour $B$ seul et $0.40$ hors de l'union.
+
+  #figure(
+    image(
+      "../figures/chapitre-01/restreindre-univers.svg",
+      width: 130pt,
+      alt: "Les quatre régions du diagramme portent les probabilités 0.10 pour A seul, 0.20 pour l'intersection, 0.30 pour B seul et 0.40 à l'extérieur des deux cercles. Les deux régions de B sont en bleu.",
+    ),
+    caption: [Sachant $B$, on retient les deux régions bleues, de probabilités $0.20$ et $0.30$.],
+  )
+
   Quelle est la probabilité de $A$ sachant $B$?
 
-  *Réponse.* $prob(A divides B) = frac(0\,20, 0\,20 + 0\,30) = 0\,40$.
-  Avant de savoir que $B$ s'est réalisé, $prob(A) = 0\,30$.
+  *Réponse.* Avant de savoir que $B$ s'est réalisé, $prob(A) = 0.30$. Et,
+  $ prob(A divides B) = frac(0.20, 0.20 + 0.30) = 0.40. $
 ]
 
 // Partie 2, p. 33 et corrigé p. 83.
 #example(title: [Retour sur les lunettes et le portable])[
-  Dans l'exemple de l'Université ABC, on a obtenu
-  $prob(L inter S) = 0\,45$ et $prob(L inter O) = 0\,35$.
+  Dans @ex-lunettes-portable-satisfaction, on a obtenu
+  $prob(L inter S) = 0.45$ et $prob(L inter O) = 0.35$.
 
   + Sachant que l'étudiant est satisfait de ses études, quelle est la
     probabilité qu'il porte des lunettes?
 
-    *Réponse.* $prob(L divides S) = frac(0\,45, 0\,75) = 0\,60$.
+    *Réponse.* $ prob(L divides S) = frac(prob(L inter S), prob(S)) = frac(0.45, 0.75) = 0.60. $
 
   + Sachant qu'il porte des lunettes, quelle est la probabilité qu'il
     possède un portable?
 
-    *Réponse.* $prob(O divides L) = frac(0\,35, 0\,55) approx 0\,636$.
+    *Réponse.* $ prob(O divides L) = frac(prob(L inter O), prob(L)) = frac(0.35, 0.55) approx 0.636. $
 ]
 
 // Partie 2, p. 38–39 et corrigé p. 83.
-#example(title: [Pièces électroniques et usines])[
-  Une entreprise reçoit 70 % de ses pièces de l'usine A et le reste de
-  l'usine B. Parmi toutes les pièces, 25 % sont défectueuses et 10 %
-  viennent de l'usine A et sont défectueuses. Pour une pièce choisie au
-  hasard, on note $A$ et $B$ les événements relatifs à l'origine de la
-  pièce et $D$ l'événement « la pièce est défectueuse ».
+#example(title: [Pièces électroniques et usines], breakable: true)[
+  Une entreprise reçoit 70 % de ses pièces de l'usine A et le reste de l'usine B. Parmi toutes les pièces, 25 % sont défectueuses et 10 % viennent de l'usine A et sont défectueuses. Pour une pièce choisie au hasard, on note $A$, l'événement « la pièce vient de l'usine A » et $B$ l'événement « la pièce vient de l'usine B » et $D$ l'événement « la pièce est défectueuse ».
 
   + Sachant que la pièce vient de l'usine A, quelle est la probabilité
     qu'elle soit défectueuse?
 
-    *Réponse.* $prob(D divides A) = frac(0\,10, 0\,70) = 1/7 approx 0\,143$.
+    *Réponse.* $ prob(D divides A) = frac(prob(D inter A), prob(A)) = frac(0.10, 0.70) = 1/7. $
 
   + Sachant que la pièce est défectueuse, quelle est la probabilité
     qu'elle provienne de l'usine B?
 
     *Réponse.* Les pièces défectueuses se répartissent entre les deux
-    usines. On obtient $prob(B inter D) = 0\,25 - 0\,10 = 0\,15$, puis
-    $prob(B divides D) = frac(0\,15, 0\,25) = 0\,60$.
+    usines. On obtient $prob(B inter D) = prob(D) - prob(D inter A) = 0.25 - 0.10 = 0.15$, puis
+    $ prob(B divides D) = frac(prob(B inter D), prob(D)) = frac(0.15, 0.25) = 0.60. $
 
-  #align(center)[#illustration(image("../slides/Module_01/figures/figure-03.svg"), h: 120pt)]
+  #align(center)[#illustration(image("../figures/chapitre-01/pieces-usines.svg",
+    alt: "Deux moitiés représentent les usines A et B. Dans l'ellipse D, les régions portent 0.10 pour A et 0.15 pour B. Hors de D, elles portent 0.60 pour A et 0.15 pour B."),
+    h: 120pt)]
 ]
+
 
 // Partie 2, p. 40 et corrigé p. 86.
 #block(breakable: false)[
-  *Quiz sur les cas limites du conditionnement*
+  #property(title: [Conditionnement lorsque $B subset.eq A$])[
+    Si $B subset.eq A$ et $prob(B) > 0$, alors $prob(A divides B) = 1$.
+  ]
 
-  Supposons $prob(B) > 0$.
+  #grid(
+    columns: (1fr, 166pt),
+    column-gutter: 1.2em,
+    align: horizon,
+    proof[
+      Comme $B subset.eq A$, l'intersection $A inter B$ est égale à $B$.
+      Par définition,
+      $ prob(A divides B) = frac(prob(B), prob(B)) = 1. $
+    ],
+    figure(
+      image(
+        "../figures/chapitre-01/conditionnement-b-inclus-a.svg",
+        width: 100pt,
+        alt: "Le cercle B est entièrement en bleu foncé à l'intérieur du cercle A. Toute issue de B appartient à A.",
+      ),
+      caption: [Tout $B$ est favorable.],
+    ),
+  )
+]
 
-  + Que vaut $prob(A divides B)$ si $B subset.eq A$?
+#block(breakable: false)[
+  #property(title: [Conditionnement lorsque $A subset.eq B$])[
+    Si $A subset.eq B$ et $prob(B) > 0$, alors
+    $ prob(A divides B) = frac(prob(A), prob(B)) >= prob(A). $
+  ]
 
-    *Réponse.* $A inter B = B$, donc $prob(A divides B) = 1$.
+  #grid(
+    columns: (1fr, 166pt),
+    column-gutter: 1.2em,
+    align: horizon,
+    proof[
+      Comme $A subset.eq B$, on a $A inter B = A$. La définition donne
+      $prob(A divides B) = prob(A) / prob(B)$. Puisque $0 < prob(B) <= 1$,
+      le quotient est supérieur ou égal à $prob(A)$.
+    ],
+    figure(
+      image(
+        "../figures/chapitre-01/conditionnement-a-inclus-b.svg",
+        width: 100pt,
+        alt: "Le cercle A, en bleu foncé, est entièrement à l'intérieur du cercle B, en bleu clair.",
+      ),
+      caption: [La zone foncée est $A$.],
+    ),
+  )
+]
 
-  + Que vaut $prob(A divides B)$ si $A subset.eq B$?
+#block(breakable: false)[
+  #property(title: [Conditionnement lorsque $A$ et $B$ sont disjoints])[
+    Si $A inter B = emptyset$ et $prob(B) > 0$, alors $prob(A divides B) = 0$.
+  ]
 
-    *Réponse.* $A inter B = A$, donc $prob(A divides B) =
-    prob(A) / prob(B) >= prob(A)$.
-
-  + Que vaut $prob(A divides B)$ si $A$ et $B$ sont mutuellement exclusifs?
-
-    *Réponse.* $A inter B = emptyset$, donc $prob(A divides B) = 0$.
+  #grid(
+    columns: (1fr, 166pt),
+    column-gutter: 1.2em,
+    align: horizon,
+    proof[
+      Les événements sont disjoints, donc
+      $prob(A inter B) = prob(emptyset) = 0$. Par définition,
+      $ prob(A divides B) = frac(0, prob(B)) = 0. $
+    ],
+    figure(
+      image(
+        "../figures/chapitre-01/conditionnement-evenements-disjoints.svg",
+        width: 100pt,
+        alt: "Le cercle B, en bleu clair, ne recoupe pas le cercle A.",
+      ),
+      caption: [L'intersection est vide.],
+    ),
+  )
 ]
 
 == Indépendance
@@ -611,11 +677,7 @@ l'intersection triple pour les compter une fois.
 ] <def-independance>
 
 #property(title: [Indépendance et conditionnement])[
-  Lorsque $prob(B) > 0$, les événements $A$ et $B$ sont indépendants si
-  et seulement si $prob(A divides B) = prob(A)$. On obtient cette
-  équivalence en divisant l'égalité de la @def-independance par $prob(B)$.
-  Lorsque $prob(A) > 0$, on a de même que l'indépendance équivaut à
-  $prob(B divides A) = prob(B)$.
+  Lorsque $prob(B) > 0$, les événements $A$ et $B$ sont indépendants si et seulement si $prob(A divides B) = prob(A)$.  Lorsque $prob(A) > 0$, on a de même que l'indépendance équivaut à $prob(B divides A) = prob(B)$.
 ] <prop-independance-conditionnement>
 
 #example(title: [Un dé et une pièce])[
@@ -623,69 +685,115 @@ l'intersection triple pour les compter une fois.
   où les douze couples d'issues sont équiprobables. Obtenir 6 au dé et
   obtenir face à la pièce sont-ils des événements indépendants?
 
-  *Réponse.* Oui. Leur intersection a une probabilité de $1/12$, égale au
-  produit de leurs probabilités $1/6 times 1/2$.
+  *Réponse.* Leur intersection a une probabilité de $prob(A inter B) = 1/12$ car les événements sont équiprobables, égale au produit de leurs probabilités $prob(A) prob(B) = 1/6 times 1/2$. Les événements sont donc indépendants.
 ]
 
 #block(breakable: false)[
-  *Quiz sur l'indépendance, la disjonction et l'inclusion*
+  #property(title: [Disjonction et indépendance])[
+    Deux événements disjoints $A$ et $B$ de probabilités strictement
+    positives sont dépendants.
+  ]
 
-  + Deux événements mutuellement exclusifs peuvent-ils être indépendants
-    si chacun a une probabilité strictement positive?
-
-    *Réponse.* Non. Leur intersection a une probabilité nulle, tandis que
-    le produit de leurs probabilités est strictement positif.
-
-  + Si $A subset.eq B$, avec $prob(A) > 0$ et $prob(B) < 1$, les
-    événements sont-ils indépendants?
-
-    *Réponse.* Non. $prob(A divides B) = prob(A) / prob(B) > prob(A)$.
+  #proof[
+    Puisque $A inter B = emptyset$, on a $prob(A inter B) = 0$. Or
+    $prob(A) prob(B) > 0$. L'égalité de la @def-independance n'est donc
+    pas satisfaite.
+  ]
 ]
 
-#definition(title: [Indépendance mutuelle])[
-  Des événements $A_1, dots.h, A_k$ sont *mutuellement indépendants*
-  si, pour tout groupe d'au moins deux d'entre eux, la probabilité de leur
-  intersection est égale au produit de leurs probabilités. Pour trois
-  événements, il faut donc vérifier quatre égalités.
+#block(breakable: false)[
+  #property(title: [Inclusion et indépendance])[
+    Si $A subset.eq B$, $prob(A) > 0$ et $prob(B) < 1$, alors $A$ et $B$
+    sont dépendants.
+  ]
+
+  #proof[
+    L'inclusion implique $prob(B) >= prob(A) > 0$ et $A inter B = A$.
+    Puisque $prob(B) < 1$, on obtient
+    $ prob(A divides B) = frac(prob(A), prob(B)) > prob(A). $
+  ]
+]
+
+
+#block(breakable: false)[
+  #definition(title: [Indépendance mutuelle])[
+    Les événements $A_1, dots.h, A_k$ sont *mutuellement indépendants* (ou *totalement indépendants*, selon Ross @ross2014initiation) si, pour tout groupe de $m$ événements de la famille ($2 <= m <= k$), la probabilité de leur intersection est égale au produit de leurs probabilités.
+    $
+    prob(inter.big_(j=1)^m A_(i_j)) = product_(j=1)^m prob(A_(i_j))
+    quad "pour" 1 <= i_1 < dots.h.c < i_m <= k.
+    $
+  ] <definition-module-01-30>
+
+  *Cas de trois événements.* Pour vérifier l'indépendance mutuelle de
+  $A$, $B$ et $C$, on applique la définition à chacune des trois paires
+  et à l'intersection des trois événements.
   $
   prob(A inter B) &= prob(A) prob(B), \
   prob(A inter C) &= prob(A) prob(C), \
   prob(B inter C) &= prob(B) prob(C), \
   prob(A inter B inter C) &= prob(A) prob(B) prob(C).
   $
-] <definition-module-01-30>
+]
+
 
 // Partie 3, p. 45–46 et corrigé p. 83.
 #example(title: [Vérifier l'indépendance dans un diagramme de Venn])[
-  #align(center)[#illustration(image("../slides/Module_01/figures/figure-04.svg"), h: 120pt)]
+  #grid(
+    columns: (1fr, 140pt),
+    column-gutter: 1.2em,
+    align: horizon,
+    [
+      Les événements $A$ et $B$ du diagramme sont-ils indépendants?
 
-  Les événements $A$ et $B$ du diagramme sont-ils indépendants?
-
-  *Réponse.* Oui. On lit $prob(A inter B) = 0\,21$. En additionnant les
-  régions, on obtient $prob(A) = 0\,09 + 0\,21 = 0\,30$ et
-  $prob(B) = 0\,49 + 0\,21 = 0\,70$. Leur produit vaut bien $0\,21$.
+      *Réponse.* On lit $prob(A inter B) = 0.21$. En additionnant les
+      régions, on obtient $prob(A) = 0.09 + 0.21 = 0.30$ et
+      $prob(B) = 0.49 + 0.21 = 0.70$. Leur produit vaut $0.21$. Donc $A$ et $B$ sont indépendants.
+    ],
+    image(
+      "../figures/chapitre-01/independance.svg",
+      width: 100%,
+      alt: "Les probabilités sont 0.09 dans A seul, 0.21 à l'intersection, 0.49 dans B seul et 0.21 hors de l'union.",
+    ),
+  )
 ]
 
 #example(title: [Indépendance deux à deux])[
-  #align(center)[#illustration(image("../slides/Module_01/figures/figure-05.svg"), h: 125pt)]
+  #grid(
+    columns: (1fr, 140pt),
+    column-gutter: 1.2em,
+    align: horizon,
+    [
+      Que peut-on conclure sur l'indépendance deux à deux et l'indépendance
+      mutuelle des événements $A$, $B$ et $C$ du diagramme?
 
-  Que peut-on conclure sur l'indépendance deux à deux et l'indépendance
-  mutuelle des événements $A$, $B$ et $C$ du diagramme?
-
-  *Réponse.* Chaque événement a une probabilité de $0\,50$ et chaque
-  intersection de deux événements a une probabilité de $0\,25$, égale à
-  $0\,50 times 0\,50$. Les événements sont indépendants deux à deux.
-  L'intersection triple a une probabilité de $0\,25$, alors que le produit
-  des trois probabilités vaut $0\,125$. L'indépendance mutuelle échoue.
+      *Réponse.* Chaque événement a une probabilité de $0.50$ et chaque
+      intersection de deux événements a une probabilité de $0.25$, égale à
+      $0.50 times 0.50$. Les événements sont indépendants deux à deux.
+      L'intersection triple a une probabilité de $0.25$, alors que le produit
+      des trois probabilités vaut $0.125$. L'indépendance mutuelle échoue.
+    ],
+    image(
+      "../figures/chapitre-01/independance-deux-a-deux.svg",
+      width: 100%,
+      alt: "Les régions à un seul événement et l'intersection triple ont chacune une probabilité de 0.25. Les régions à exactement deux événements et la région hors de l'union ont une probabilité de 0.",
+    ),
+  )
 ]
 
 == Partitions, probabilités totales et théorème de Bayes
 
 // Partie 3, p. 47–52.
 #definition(title: [Partition de l'espace échantillonnal])[
-  Des sous-ensembles non vides $B_1, dots.h, B_k$ forment une *partition*
-  de $cal(U)$ s'ils sont disjoints deux à deux et si leur union est
-  $cal(U)$. Chaque issue appartient à exactement un $B_i$.
+  Des événements non vides $B_1, dots.h, B_k$ forment une *partition* de
+  l'espace échantillonnal $cal(U)$ si les deux conditions suivantes sont
+  satisfaites.
+
+  + Ils sont disjoints deux à deux :
+    $ B_i inter B_j = emptyset quad "pour tout" 1 <= i < j <= k. $
+  + Leur union couvre l'espace échantillonnal entier :
+    $ union.big_(i=1)^k B_i = cal(U). $
+
+  Chaque issue appartient à exactement un $B_i$.
 ] <def-partition>
 
 #theorem(title: [Décomposition d'un événement selon une partition])[
@@ -700,60 +808,54 @@ l'intersection triple pour les compter une fois.
 ] <thm-decomposition-partition>
 
 #example(title: [Découper un événement selon une partition])[
-  #grid(
-    columns: (1fr, 1fr),
-    gutter: 10pt,
-    align(center, illustration(image("../slides/Module_01/figures/figure-06.svg"), w: 100%, h: 105pt)),
-    align(center, illustration(image("../slides/Module_01/figures/figure-07.svg"), w: 100%, h: 105pt)),
+  Les bandes $B_1, dots.h, B_5$ forment une partition de $cal(U)$ et le
+  contour violet délimite $A$. Décomposez $A$ selon cette partition. Quelles
+  probabilités faut-il additionner pour obtenir $prob(A)$?
+
+  #align(center,
+    image(
+      "../figures/chapitre-01/decomposition-partition.svg",
+      width: 310pt,
+      alt: "Le rectangle de l'espace échantillonnal est divisé en cinq bandes. L'ovale A traverse seulement les bandes B2, B3 et B4. Ses trois intersections sont en vert, bleu et orange.",
+    ),
   )
 
-  Dans le diagramme de droite, quelles parties de la partition contribuent
-  à la probabilité de $A$?
-
-  *Réponse.* Les régions colorées correspondent à $A inter B_2$,
-  $A inter B_3$ et $A inter B_4$. On additionne leurs probabilités.
-  $A inter B_1$ et $A inter B_5$ sont vides.
+  *Réponse.* $A inter B_1$ et $A inter B_5$ sont vides. Les trois morceaux
+  colorés occupent des bandes disjointes. Leurs probabilités s'additionnent.
+  $
+  A &= (A inter B_2) union (A inter B_3) union (A inter B_4), \
+  prob(A) &= prob(A inter B_2) + prob(A inter B_3) + prob(A inter B_4).
+  $
 ]
 
 #theorem(title: [Loi des probabilités totales])[
   Soit $B_1, dots.h, B_k$ une partition de $cal(U)$ telle que $prob(B_i) > 0$
   pour tout $i$. Pour tout événement $A$,
   $ prob(A) = sum_(i=1)^k prob(B_i) prob(A divides B_i). $
-
-  Cette égalité découle de la règle de multiplication appliquée à chaque
-  terme de la somme du @thm-decomposition-partition. Pour la partition
-  formée de $B$ et $B^c$, avec $0 < prob(B) < 1$, cela donne
-  $ prob(A) = prob(B) prob(A divides B) + prob(B^c) prob(A divides B^c). $
 ] <theorem-module-01-38>
 
-#example(title: [Appliquer les probabilités totales à deux cas])[
-  #align(center)[#illustration(image("../slides/Module_01/figures/figure-08.svg"), h: 115pt)]
 
-  Dans le diagramme, quelles probabilités faut-il additionner pour
-  obtenir $prob(A)$?
+L'égalité du @theorem-module-01-38 découle de la règle de multiplication appliquée à chaque terme de la somme du @thm-decomposition-partition. Pour la partition formée de $B$ et $B^c$, avec $0 < prob(B) < 1$, cela donne
+$ prob(A) = prob(B) prob(A divides B) + prob(B^c) prob(A divides B^c). $
 
-  *Réponse.* La région verte représente $A inter B$ et la région orange,
-  $A inter B^c$. On additionne $prob(A inter B)$ et $prob(A inter B^c)$.
-  Si $prob(B) > 0$, la contribution de la région verte s'écrit
-  $prob(B) prob(A divides B)$.
-]
 
 // Partie 3, p. 53–54 et corrigé p. 84.
 #example(title: [Humeur et enseignement])[
   Une personne enseigne bien 90 % du temps lorsqu'elle est de bonne humeur
   et 20 % du temps autrement. Elle est de bonne humeur 75 % du temps.
-  Notons $H$ « être de bonne humeur » et $E$ « bien enseigner ».
+  Notons $H$, l'événement « être de bonne humeur » et $E$, l'événement « bien enseigner ».
 
   + Quelle est la probabilité qu'elle soit de mauvaise humeur et enseigne mal?
 
-    *Réponse.* $prob(H^c inter E^c) = 0\,25 times (1 - 0\,20) = 0\,20$.
+    *Réponse.* 
+    $ prob(H^c inter E^c) = prob(H^c) times (1 - prob(E divides H^c)) = 0.25 times (1 - 0.20) = 0.20. $
 
   + Quelle est la probabilité qu'elle enseigne bien?
 
     *Réponse.* En appliquant la loi des probabilités totales à $H$ et à
-    $H^c$, on obtient $prob(E) = 0\,75 times 0\,90 + 0\,25 times 0\,20 =
-    0\,725$.
-]
+    $H^c$, on obtient
+    $ prob(E) = prob(H) prob(E divides H) + prob(H^c) prob(E divides H^c) = 0.75 times 0.90 + 0.25 times 0.20 = 0.725. $
+] <ex-humeur-enseignement>
 
 // Partie 3, p. 55–57 et corrigé p. 84.
 #example(title: [Durée de vie des viaducs], breakable: true)[
@@ -764,23 +866,35 @@ l'intersection triple pour les compter une fois.
   trois catégories et $R$ l'événement « résister plus de dix ans sans
   travaux majeurs ».
 
-  + Comment représenter cette situation par un arbre et un diagramme de Venn?
+  + #block(breakable: false)[
+      Comment représenter cette situation par un arbre et un diagramme de Venn?
 
-    *Réponse.* L'arbre part des trois matériaux, de probabilités $0\,50$,
-    $0\,30$ et $0\,20$. Chaque branche se divise selon $R$ et $R^c$,
-    avec les probabilités conditionnelles $(0\,90 ; 0\,10)$,
-    $(0\,80 ; 0\,20)$ et $(0\,70 ; 0\,30)$. Dans le diagramme de Venn,
-    l'univers se divise en trois bandes $A$, $B$ et $C$ traversées par
-    $R$. Le tableau donne la probabilité de chaque région.
+      *Réponse.* L'arbre distingue d'abord les matériaux, puis leur résistance.
+      On multiplie les probabilités le long de chaque chemin pour obtenir
+      la probabilité de la région correspondante du diagramme. Par exemple,
+      $prob(A inter R) = 0.50 times 0.90 = 0.45$.
 
-    #align(center)[
-      #table(
-        columns: (auto, auto, auto),
-        align: (left, center, center),
-        table.header([Matériau], [Dans $R$], [Dans $R^c$]),
-        [$A$], [$0\,45$], [$0\,05$],
-        [$B$], [$0\,24$], [$0\,06$],
-        [$C$], [$0\,14$], [$0\,06$],
+      #show figure.caption: set align(center)
+      #grid(
+        columns: (1.3fr, 1fr),
+        column-gutter: 1em,
+        align: horizon,
+        figure(
+          image(
+            "../figures/chapitre-01/viaducs-arbre.svg",
+            width: 100%,
+            alt: "L'arbre se divise en A, B et C de probabilités 0.50, 0.30 et 0.20. Pour A, les branches R et R complément portent 0.90 et 0.10, avec des feuilles à 0.45 et 0.05. Pour B, les branches portent 0.80 et 0.20, avec des feuilles à 0.24 et 0.06. Pour C, les branches portent 0.70 et 0.30, avec des feuilles à 0.14 et 0.06.",
+          ),
+          caption: [Arbre de probabilités.],
+        ),
+        figure(
+          image(
+            "../figures/chapitre-01/viaducs-venn.svg",
+            width: 100%,
+            alt: "Le rectangle est divisé en trois bandes A, B et C. L'ovale bleu R contient 0.45, 0.24 et 0.14. Hors de l'ovale, les intersections de ces bandes avec le complément de R valent 0.05, 0.06 et 0.06.",
+          ),
+          caption: [Diagramme de Venn. L'ovale bleu représente $R$.],
+        ),
       )
     ]
 
@@ -789,10 +903,11 @@ l'intersection triple pour les compter une fois.
 
     *Réponse.* On additionne les probabilités des trois régions de $R$.
     $
-    prob(R) &= 0\,50 times 0\,90 + 0\,30 times 0\,80 + 0\,20 times 0\,70 \
-            &= 0\,45 + 0\,24 + 0\,14 = 0\,83.
+    prob(R) &= prob(A inter R) + prob(B inter R) + prob(C inter R) \
+            &= 0.50 times 0.90 + 0.30 times 0.80 + 0.20 times 0.70 \
+            &= 0.45 + 0.24 + 0.14 = 0.83.
     $
-]
+] <ex-viaducs>
 
 === Inverser le conditionnement avec le théorème de Bayes
 
@@ -809,6 +924,7 @@ sachant le résultat.
   pour tout $i$. Alors, pour $j = 1, dots.h, k$,
   $
   prob(B_j divides A)
+  = frac(prob(A inter B_j), prob(A))
   = frac(prob(A divides B_j) prob(B_j), sum_(i=1)^k prob(A divides B_i) prob(B_i)).
   $
 ] <theorem-module-01-45>
@@ -818,35 +934,38 @@ numérateur $prob(A inter B_j)$. La loi des probabilités totales
 (@theorem-module-01-38) donne le dénominateur $prob(A)$.
 
 #example(title: [Bonne humeur après un cours réussi])[
-  Dans l'exemple précédent sur l'humeur, quelle est la probabilité que la
-  personne soit de bonne humeur, sachant qu'elle enseigne bien?
+  Dans l'@ex-humeur-enseignement sur l'humeur, quelle est la probabilité que la personne soit de bonne humeur, sachant qu'elle enseigne bien?
 
   *Réponse.* Parmi les situations où elle enseigne bien, on calcule la part
   où elle est de bonne humeur.
   $
-  prob(H divides E) = frac(0\,75 times 0\,90, 0\,725) = 27/29 approx 0\,931.
+  prob(H divides E) = frac(prob(E divides H)prob(H), prob(E divides H)prob(H) + prob(E divides H^c)prob(H^c)) = frac(0.75 times 0.90, 0.725) = 27/29 approx 0.931.
   $
   L'observation fait passer la probabilité de bonne humeur de 75 %
   à environ 93 %.
 ]
 
-#block(breakable: false)[
-  *Quiz sur le matériau d'un viaduc*
+#example(title: [Matériau d'un viaduc])[
+  Reprenons les données de l'@ex-viaducs.
 
-  + Un pan de viaduc s'est effondré huit ans après sa construction.
-    Peut-on déterminer la probabilité que le viaduc soit en béton de type B?
+  + Sachant qu'un viaduc a résisté plus de dix ans sans travaux majeurs,
+    quelle est la probabilité qu'il soit en béton de type B?
 
-    *Réponse.* Les données donnent, pour chaque matériau, la probabilité de
-    résister plus de dix ans sans travaux majeurs. Pour conditionner sur un
-    effondrement à huit ans, il faudrait connaître la fréquence de cet
-    événement selon le matériau.
+    *Réponse.* Cette information correspond à $R$. Par Bayes,
+    $
+    prob(B divides R)
+      = frac(prob(R divides B) prob(B), prob(R))
+      = frac(0.80 times 0.30, 0.83) = 24/83 approx 0.289.
+    $
 
   + Quelle est la probabilité qu'il soit en béton de type B si l'on sait
     qu'il n'a pas résisté plus de dix ans sans travaux majeurs?
 
     *Réponse.* Cette information correspond à $R^c$. Par Bayes,
     $
-    prob(B divides R^c) = frac(0\,30 times 0\,20, 1 - 0\,83) = 6/17 approx 0\,353.
+    prob(B divides R^c)
+      = frac(prob(R^c divides B) prob(B), prob(R^c))
+      = frac(0.20 times 0.30, 1 - 0.83) = 6/17 approx 0.353.
     $
 ]
 
@@ -856,19 +975,24 @@ numérateur $prob(A inter B_j)$. La loi des probabilités totales
 
 // Partie 4, p. 63–70 et corrigé p. 84.
 #property(title: [Principe de multiplication des choix])[
-  Si une sélection se fait en $k$ étapes et qu'il y a $n_i$ possibilités
-  à l'étape $i$ pour chaque suite de choix précédents, alors le nombre de
-  sélections complètes est $n_1 times dots.h.c times n_k$.
+  Une sélection complète consiste à faire un choix à chacune des $k$
+  étapes successives. Supposons qu'à l'étape $i$, il y ait exactement
+  $n_i$ choix possibles, quels que soient les choix effectués aux étapes
+  précédentes. Le nombre de sélections complètes est alors $n_1 times n_2 times dots.h.c times n_k.$
 ] <prop-multiplication-choix>
 
-#example(title: [Codes fictifs])[
-  Combien peut-on former de codes qui alternent trois lettres et trois
-  chiffres, en commençant par une lettre, avec 26 lettres ou 10 chiffres
-  possibles à chaque position?
+#example(title: [Codes postaux canadiens])[
+  Un code postal canadien suit le format « ANA NAN », où A désigne une
+  lettre majuscule et N un chiffre de 0 à 9. Les lettres D, F, I, O, Q et U
+  sont exclues à toutes les positions. Les lettres W et Z sont aussi
+  exclues de la première position @statcan2020codespostaux.
+  Combien de combinaisons respectent ces règles de format?
 
-  *Réponse.* $26 times 10 times 26 times 10 times 26 times 10 =
-  17 thin 576 thin 000$. Les codes postaux canadiens imposent des
-  restrictions supplémentaires sur les lettres.
+  *Réponse.* La première position admet $26 - 8 = 18$ lettres et chacune
+  des deux autres positions alphabétiques admet $26 - 6 = 20$ lettres.
+  Chaque position numérique offre 10 choix. Le principe de
+  multiplication donne
+  $ 18 times 10 times 20 times 10 times 20 times 10 = 7 thin 200 thin 000. $
 ]
 
 #definition(title: [Permutation])[
@@ -876,16 +1000,20 @@ numérateur $prob(A inter B_j)$. La loi des probabilités totales
   $r$ objets distincts, choisis parmi les $n$ objets disponibles.
 ] <definition-module-01-49>
 
-#property(title: [Nombre de permutations])[
-  Pour $1 <= r <= n$, on a $n$ choix à la première position, $n - 1$
-  à la deuxième et $n - r + 1$ à la dernière. Le nombre de permutations
-  est donc
-  $
-  upright(P)_r^n = n (n - 1) dots.h.c (n - r + 1) = frac(n!, (n-r)!).
-  $
-  Lorsque $r = n$, ce nombre vaut $n!$. Il y a une seule façon de ne
-  rien choisir, et le quotient donne aussi 1 si $r = 0$, puisque $0! = 1$.
-] <prop-nombre-permutations>
+#block(breakable: false)[
+  #definition(title: [Nombre de permutations])[
+    Pour des entiers $n$ et $r$ tels que $0 <= r <= n$, on note
+    $upright(P)_r^n$, le *nombre de permutations de $r$ objets parmi $n$*.
+    Il compte les listes ordonnées de $r$ objets distincts et vaut
+    $ upright(P)_r^n = frac(n!, (n-r)!). $
+    Lorsque $r = n$, on obtient $n!$. Lorsque $r = 0$, on obtient $1$,
+    car il existe une seule liste vide.
+  ] <prop-nombre-permutations>
+
+  Pour $r >= 1$, il reste $n - i + 1$ choix à la position $i$ après les
+  $i - 1$ premiers choix. Le principe de multiplication donne ainsi
+  $upright(P)_r^n = n (n - 1) dots.h.c (n - r + 1)$.
+]
 
 #example(title: [Attribuer des gâteaux])[
   Il reste trois gâteaux de saveurs différentes, chocolat, vanille et
@@ -893,9 +1021,7 @@ numérateur $prob(A inter B_j)$. La loi des probabilités totales
   personnes?
 
   *Réponse.* $upright(P)_2^3 = 3 times 2 = 6$. En notant $C$, $V$ et
-  $K$ les saveurs, on obtient $(C,V)$, $(C,K)$, $(V,C)$, $(V,K)$, $(K,C)$
-  et $(K,V)$. Les couples $(C,V)$ et $(V,C)$ représentent des attributions
-  différentes.
+  $K$ les différentes saveurs, on obtient $(C,V)$, $(C,K)$, $(V,C)$, $(V,K)$, $(K,C)$ et $(K,V)$. Les couples $(C,V)$ et $(V,C)$ représentent des attributions différentes.
 ]
 
 #example(title: [Affecter les pilotes et les équipages])[
@@ -923,17 +1049,19 @@ numérateur $prob(A inter B_j)$. La loi des probabilités totales
   est sans importance.
 ] <definition-module-01-52>
 
-#property(title: [Nombre de combinaisons])[
-  Pour des entiers $0 <= r <= n$, le nombre de façons de choisir $r$
-  objets parmi $n$ est
-  $ binom(n, r) = upright(C)_r^n = frac(n!, r! (n-r)!). $
-  Une fois le groupe choisi, ses $r$ objets peuvent être rangés de $r!$
-  façons. Chaque groupe correspond donc à $r!$ permutations, ce qui
-  donne $binom(n, r) = upright(P)_r^n / r!$.
-] <prop-nombre-combinaisons>
+#block(breakable: false)[
+  #definition(title: [Nombre de combinaisons])[
+    Pour des entiers $n$ et $r$ tels que $0 <= r <= n$, on note
+    $binom(n, r)$ ou $upright(C)_r^n$, le *nombre de combinaisons de $r$
+    objets parmi $n$*. Il est donné par
+    $ binom(n, r) = upright(C)_r^n = frac(n!, r! (n-r)!). $
+  ] <prop-nombre-combinaisons>
 
-Sur certaines calculatrices, les notations $zws_n P_r$ et $zws_n C_r$ désignent
-respectivement les nombres de permutations et de combinaisons.
+  Chaque combinaison donne $r!$ permutations, une pour chaque ordre
+  possible de ses $r$ objets. On divise donc le nombre de permutations
+  par $r!$ pour obtenir 
+  $ binom(n, r) = upright(P)_r^n / r!. $
+]
 
 #example(title: [Choisir deux personnes])[
   Parmi trois amis, de combien de façons peut-on en inviter deux à un
@@ -950,7 +1078,7 @@ respectivement les nombres de permutations et de combinaisons.
 
   *Réponse.* Le nombre de grilles est $binom(49, 6) = 13 thin 983 thin 816$.
   Si les tirages sont équiprobables, une seule combinaison correspond à la
-  grille donnée. Sa probabilité est $1 / (13 thin 983 thin 816)$.
+  grille donnée. Sa probabilité est $frac(1, 13 thin 983 thin 816, style: "horizontal")$.
 ]
 
 #example(title: [Mains de poker], breakable: true)[
@@ -966,10 +1094,10 @@ respectivement les nombres de permutations et de combinaisons.
     deux couleurs parmi les quatre. On choisit trois valeurs distinctes
     parmi les douze restantes et une couleur pour chacune.
     $
-    13 times binom(4, 2) times binom(12, 3) times 4^3 = 1 thin 098 thin 240.
+    binom(13, 1) times binom(4, 2) times binom(12, 3) times binom(4, 1)^3 = 1 thin 098 thin 240.
     $
     Les mains étant équiprobables, la probabilité vaut
-    $(1 thin 098 thin 240) / (2 thin 598 thin 960) approx 0\,423$.
+    $(1 thin 098 thin 240) / (2 thin 598 thin 960) approx 0.423$.
 ]
 
 #example(title: [Former un comité], breakable: true)[
@@ -982,14 +1110,13 @@ respectivement les nombres de permutations et de combinaisons.
   + Et si les postes sont président, vice-président, trésorier et secrétaire?
 
     *Réponse.* Attribuer les quatre postes revient à ordonner les quatre
-    personnes. On obtient $upright(P)_4^30 = 657 thin 720$.
+    personnes. On obtient $upright(P)_4^30 = 30 times 29 times 28 times 27 = 657 thin 720$.
 
   + Et si le comité a un président et trois autres membres sans rôle distinct?
 
     *Réponse.* On choisit le président parmi les trente personnes et les
     trois membres parmi les vingt-neuf restantes, ce qui donne
-    $30 times binom(29, 3) = 109 thin 620$. On peut aussi choisir les
-    quatre membres, puis le président, ce qui donne $4 times binom(30, 4)$.
+    $upright(P)_1^30 times binom(29, 3) = 109 thin 620$. On peut aussi choisir les quatre membres, puis le président, ce qui donne $binom(30, 4) times upright(P)_1^4$.
 ]
 
 === Théorème du binôme et identité de Pascal

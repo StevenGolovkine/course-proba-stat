@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 340 236">
+  <g fill="none" stroke-width="1.6">
+    <path d="M30 123 111 47 M30 123H111 M30 123 111 199" stroke="#657a85"/>
+    <path d="M138 47 232 28 M138 123 232 104 M138 199 232 180" stroke="#2d4c5e"/>
+    <path d="M138 47 232 66 M138 123 232 142 M138 199 232 218" stroke="#657a85"/>
+  </g>
+  <text x="10" y="129" fill="#24313a" font-family="STIX Two Math" font-size="19">𝒰</text>
+  <g text-anchor="middle" fill="#24313a" font-family="Palatino">
+    <g font-size="20" font-style="italic">
+      <text x="124" y="53">A</text>
+      <text x="124" y="129">B</text>
+      <text x="124" y="205">C</text>
+      <text x="248" y="34">R</text>
+      <text x="248" y="72">R<tspan dy="-7" font-size="13">c</tspan></text>
+      <text x="248" y="110">R</text>
+      <text x="248" y="148">R<tspan dy="-7" font-size="13">c</tspan></text>
+      <text x="248" y="186">R</text>
+      <text x="248" y="224">R<tspan dy="-7" font-size="13">c</tspan></text>
+    </g>
+    <g font-size="17">
+      <text x="66" y="72">0.50</text>
+      <text x="66" y="115">0.30</text>
+      <text x="66" y="183">0.20</text>
+      <text x="181" y="30">0.90</text>
+      <text x="181" y="73">0.10</text>
+      <text x="181" y="106">0.80</text>
+      <text x="181" y="149">0.20</text>
+      <text x="181" y="182">0.70</text>
+      <text x="181" y="225">0.30</text>
+    </g>
+    <text x="302" y="17" font-size="14" fill="#5f6f7a">Probabilité</text>
+    <g font-size="17">
+      <text x="302" y="34">0.45</text>
+      <text x="302" y="72">0.05</text>
+      <text x="302" y="110">0.24</text>
+      <text x="302" y="148">0.06</text>
+      <text x="302" y="186">0.14</text>
+      <text x="302" y="224">0.06</text>
+    </g>
+  </g>
+</svg>

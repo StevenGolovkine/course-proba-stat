@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 496 126">
+  <rect x="4" y="4" width="232" height="118" rx="2" fill="#fff" stroke="#657a85" stroke-width="1.5"/>
+  <circle cx="77" cy="65" r="34" fill="none" stroke="#657a85" stroke-width="2" stroke-dasharray="4 3"/>
+  <circle cx="163" cy="65" r="34" fill="#dcecf5" stroke="#2d4c5e" stroke-width="2"/>
+  <text x="14" y="25" fill="#24313a" font-family="STIX Two Math" font-size="18">𝒰</text>
+  <g text-anchor="middle" fill="#24313a" font-family="Palatino">
+    <g font-size="20" font-style="italic">
+      <text x="77" y="60">A</text>
+      <text x="163" y="60">B</text>
+    </g>
+    <g font-size="17">
+      <text x="77" y="82">0.20</text>
+      <text x="163" y="82">0.50</text>
+      <text x="211" y="25">0.30</text>
+    </g>
+  </g>
+
+  <g transform="translate(256 0)">
+    <rect x="4" y="4" width="232" height="118" rx="2" fill="#fff" stroke="#657a85" stroke-width="1.5"/>
+    <circle cx="120" cy="65" r="45" fill="#dcecf5" stroke="#2d4c5e" stroke-width="2"/>
+    <circle cx="137" cy="72" r="23" fill="#9cbfd7" stroke="#2d4c5e" stroke-width="2"/>
+    <text x="14" y="25" fill="#24313a" font-family="STIX Two Math" font-size="18">𝒰</text>
+    <g text-anchor="middle" fill="#24313a" font-family="Palatino">
+      <g font-size="20" font-style="italic">
+        <text x="94" y="60">B</text>
+        <text x="137" y="68">A</text>
+      </g>
+      <g font-size="17">
+        <text x="94" y="82">0.30</text>
+        <text x="137" y="88">0.20</text>
+        <text x="211" y="25">0.50</text>
+      </g>
+    </g>
+  </g>
+</svg>

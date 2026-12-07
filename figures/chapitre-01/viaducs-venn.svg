@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 270 174">
+  <rect x="16" y="35" width="246" height="132" fill="#fff"/>
+  <ellipse cx="139" cy="87" rx="111" ry="38" fill="#dcecf5"/>
+  <g fill="none" stroke="#657a85" stroke-width="1.5">
+    <rect x="16" y="35" width="246" height="132"/>
+    <path d="M98 35v132 M180 35v132"/>
+  </g>
+  <ellipse cx="139" cy="87" rx="111" ry="38" fill="none" stroke="#2d4c5e" stroke-width="2"/>
+  <text x="19" y="26" fill="#24313a" font-family="STIX Two Math" font-size="19">𝒰</text>
+  <g text-anchor="middle" fill="#24313a" font-family="Palatino">
+    <g font-size="20" font-style="italic">
+      <text x="57" y="27">A</text>
+      <text x="139" y="27">B</text>
+      <text x="221" y="27">C</text>
+      <text x="139" y="73">R</text>
+    </g>
+    <g font-size="19">
+      <text x="64" y="96">0.45</text>
+      <text x="139" y="96">0.24</text>
+      <text x="214" y="96">0.14</text>
+      <text x="57" y="148">0.05</text>
+      <text x="139" y="148">0.06</text>
+      <text x="221" y="148">0.06</text>
+    </g>
+  </g>
+</svg>
