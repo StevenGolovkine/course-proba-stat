@@ -7,7 +7,7 @@
 #show heading.where(level: 2): block.with(sticky: true)
 #show heading.where(level: 3): block.with(sticky: true)
 
-= Introduction
+= Généralités sur les probabilités
 
 == Probabilités et statistique
 
@@ -1116,12 +1116,51 @@ numérateur $prob(A inter B_j)$. La loi des probabilités totales
 
     *Réponse.* On choisit le président parmi les trente personnes et les
     trois membres parmi les vingt-neuf restantes, ce qui donne
-    $upright(P)_1^30 times binom(29, 3) = 109 thin 620$. On peut aussi choisir les quatre membres, puis le président, ce qui donne $binom(30, 4) times upright(P)_1^4$.
+    $upright(P)_1^30 times binom(29, 3) = 109 thin 620$. On peut aussi choisir les quatre membres, puis le président, ce qui donne $binom(30, 4) times upright(P)_1^4 = 109 thin 620$.
 ]
 
 === Théorème du binôme et identité de Pascal
 
 // Partie 4, p. 80. Partie 5, p. 81.
+#block(breakable: false)[
+  #property(title: [Symétrie des coefficients binomiaux])[
+    Pour des entiers $n$ et $r$ tels que $0 <= r <= n$,
+    $ binom(n, r) = binom(n, n-r). $
+  ] <prop-identites-binomiales>
+
+  #proof[
+    Puisque $0 <= r <= n$, on a aussi $0 <= n-r <= n$. La formule
+    factorielle donne
+    $
+    binom(n, n-r)
+      = frac(n!, (n-r)! (n-(n-r))!)
+      = frac(n!, (n-r)! r!)
+      = frac(n!, r! (n-r)!)
+      = binom(n, r).
+    $
+  ]
+]
+
+#block(breakable: false)[
+  #property(title: [Identité de Pascal])[
+    Pour des entiers $n$ et $r$ tels que $1 <= r < n$,
+    $ binom(n, r) = binom(n-1, r-1) + binom(n-1, r). $
+  ] <prop-identite-pascal>
+
+  #proof[
+    La formule factorielle permet de mettre les deux termes au même
+    dénominateur $r! (n-r)!$.
+    $
+    binom(n-1, r-1) + binom(n-1, r)
+      &= frac((n-1)!, (r-1)! (n-r)!)
+        + frac((n-1)!, r! (n-r-1)!) \
+      &= frac(r (n-1)! + (n-r) (n-1)!, r! (n-r)!) \
+      &= frac(n (n-1)!, r! (n-r)!) \
+      &= frac(n!, r! (n-r)!) = binom(n, r).
+    $
+  ]
+]
+
 #block(sticky: true)[
   #theorem(title: [Théorème du binôme])[
     Pour deux réels $x$ et $y$ et tout entier $n >= 0$,
@@ -1129,34 +1168,40 @@ numérateur $prob(A inter B_j)$. La loi des probabilités totales
   ] <theorem-module-01-58>
 ]
 
-Le coefficient de $x^r y^(n-r)$ compte les façons de prendre $x$ dans
-exactement $r$ des $n$ facteurs $(x + y)$.
-
-#example(title: [Développer le carré d'une somme])[
-  Que donne le théorème du binôme pour $n = 2$?
-
-  *Réponse.* Les coefficients $binom(2, 0)$, $binom(2, 1)$ et $binom(2, 2)$
-  valent respectivement 1, 2 et 1. On obtient
-  $ (x + y)^2 = y^2 + 2 x y + x^2. $
+#proof[
+  Pour $n = 0$, les deux membres valent $1$, puisque $binom(0, 0) = 1$.
+  Supposons la formule vraie au rang $n$. On multiplie par $x+y$,
+  puis on réindexe la somme provenant de la multiplication par $x$.
+  $
+  (x+y)^(n+1)
+    &= (x+y) sum_(r=0)^n binom(n, r) x^r y^(n-r) \
+    &= sum_(r=1)^(n+1) binom(n, r-1) x^r y^(n+1-r)
+      + sum_(r=0)^n binom(n, r) x^r y^(n+1-r) \
+    &= y^(n+1) + sum_(r=1)^n (binom(n, r-1) + binom(n, r))
+      x^r y^(n+1-r) + x^(n+1) \
+    &= sum_(r=0)^(n+1) binom(n+1, r) x^r y^(n+1-r).
+  $
+  La dernière égalité utilise l'identité de Pascal
+  (@prop-identite-pascal) pour $1 <= r <= n$ et les coefficients
+  $binom(n+1, 0) = binom(n+1, n+1) = 1$ aux extrémités.
 ]
 
-#property(title: [Identités des coefficients binomiaux])[
-  - *Symétrie.* Pour $0 <= r <= n$, on a $binom(n, r) = binom(n, n-r)$.
-    Choisir les $r$ objets qu'on prend revient à choisir les $n-r$ objets
-    qu'on laisse.
-  - *Identité de Pascal.* On fixe un objet. Si on le choisit, il reste
-    $r-1$ objets à prendre parmi $n-1$. Sinon, il en reste $r$ parmi $n-1$.
-    Pour $1 <= r < n$,
-    $ binom(n, r) = binom(n-1, r-1) + binom(n-1, r). $
-  - *Nombre de sous-ensembles.* Un ensemble de $n$ éléments a
-    $sum_(r=0)^n binom(n, r) = 2^n$ sous-ensembles. L'égalité s'obtient en
-    prenant $x = y = 1$ dans le théorème du binôme.
-] <prop-identites-binomiales>
+*Cas $n = 2$.* Les coefficients $binom(2, 0)$, $binom(2, 1)$ et $binom(2, 2)$ valent respectivement 1, 2 et 1. On obtient
+$ (x + y)^2 = x^2 + 2 x y + y^2. $
 
-// Partie 5, p. 87.
-#text(size: 10pt)[
-  Le support d'origine a été préparé avec Beamer et une classe fournie par
-  Jérôme Soucy. Les définitions, exemples et figures s'appuient sur les
-  diapositives d'Anne-Sophie Charest pour le cours STT-1000 et celles de
-  Thierry Duchesne et d'Emmanuelle Reny-Nolin pour le cours STT-1900.
+
+
+#block(breakable: false)[
+  #property(title: [Nombre de sous-ensembles])[
+    Un ensemble de $n$ éléments possède $2^n$ sous-ensembles.
+    En les comptant selon leur taille, on a
+    $ sum_(r=0)^n binom(n, r) = 2^n. $
+  ] <prop-nombre-sous-ensembles>
+
+  #proof[
+    Il y a $binom(n, r)$ sous-ensembles de
+    taille $r$. La somme pour $r$ allant de $0$ à $n$ les compte tous.
+    En prenant $x = y = 1$ dans le @theorem-module-01-58, on obtient
+    $ sum_(r=0)^n binom(n, r) = (1 + 1)^n = 2^n. $
+  ]
 ]
