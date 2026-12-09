@@ -9,7 +9,7 @@
 #show heading.where(level: 2): block.with(sticky: true)
 #show heading.where(level: 3): block.with(sticky: true)
 
-= Quelques lois de probabilité continues et théorème central limite
+= Quelques lois de probabilité continues et théorème central limite <chap-lois-continues>
 
 == Loi uniforme
 

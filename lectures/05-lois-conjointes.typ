@@ -9,7 +9,7 @@
 #show heading.where(level: 2): block.with(sticky: true)
 #show heading.where(level: 3): block.with(sticky: true)
 
-= Lois conjointes pour variables discrètes
+= Lois conjointes pour variables discrètes <chap-lois-conjointes>
 
 == Vecteurs aléatoires
 

@@ -9,397 +9,940 @@
 #show heading.where(level: 2): block.with(sticky: true)
 #show heading.where(level: 3): block.with(sticky: true)
 
-= Quelques lois de probabilité discrètes
+= Lois de probabilité discrètes 
 
 == Introduction
 
 // slides/Module_03/01_introduction_bernoulli.typ · pages 3
-Il existe plusieurs lois discrètes bien connues, ayant même des noms pour les identifier, et pour lesquelles on connaît bien le comportement et les caractéristiques.
+La fonction de masse $p$ détermine la loi d'une variable discrète $X$.
+Les lois de ce chapitre permettent de calculer des probabilités,
+l'espérance et la variance dans des situations courantes. Le choix de
+la loi dépend de l'expérience et de ce que $X$ représente.
 
-Plusieurs de ces lois sont reliées au résultats d'expériences aléatoires simples, par exemple une expérience qui peut résulter en un succès ou un échec. \ Ex. On lance une pièce de monnaie. On déclare un succès si pile et échec si face.
+Dans un essai à deux issues, on appelle *succès* l'issue qui nous
+intéresse et *échec* l'autre. En lançant une pièce, on peut par exemple
+choisir pile comme succès. Compter les piles en dix lancers et compter
+les lancers jusqu'au premier succès conduisent à deux lois différentes.
 
-On verra cinq de ces lois dans le cours.
-
-#remark(title: [Complément])[
-Bernoulli, binomiale, géométrique, binomiale négative (Pascal), Poisson.
+#remark(title: [Les cinq lois du chapitre])[
+  Dans ce chapitre, nous étudierons cinq lois discrètes importantes :
+  - *Bernoulli.* Un succès ($1$) ou un échec ($0$) lors d'un seul essai.
+  - *Binomiale.* Le nombre de succès en un nombre fixé d'essais.
+  - *Géométrique.* Le nombre d'essais jusqu'au premier succès inclus.
+  - *Binomiale négative.* Le nombre d'essais jusqu'à un nombre
+    fixé de succès, y compris l'essai du dernier succès.
+  - *Poisson.* Le nombre d'événements dans un intervalle de temps ou
+    une région fixée, par exemple le nombre d'appels reçus en une heure.
 ]
 
 // slides/Module_03/01_introduction_bernoulli.typ · pages 4
-#property(title: [Identités utilisées pour les lois discrètes], breakable: false)[
-  - #strong[Théorème du binôme (rappel) :] $ sum_(i = 0)^n binom(n, i) x^i y^(n - i) =\(x + y\)^n $
+#property(title: [Identités utilisées pour les lois discrètes], breakable: true)[
+  Soit $n$ un entier non négatif. On rappelle les identités suivantes, qui seront utilisées dans ce chapitre.
 
-  - #strong[Séries géométriques :] $ sum_(i = 0)^n p^i = frac(1 - p^(n + 1), 1 - p) #h(2em) sum_(i = 0)^oo p^i = 1 + p + p^2 + dots.h.c = frac(1, 1 - p) quad upright("si ")\|p\|< 1 $
+  - *Théorème du binôme.* Pour tous réels $x$ et $y$,
+    $ (x + y)^n = sum_(k=0)^n binom(n, k) x^k y^(n - k). $
 
-  - #strong[Expansion de $e^x$ :] $ e^x = 1 + x + frac(x^2, 2 !) + frac(x^3, 3 !) + dots.h.c = sum_(i = 0)^oo frac(x^i, i !) $
+  - *Sommes géométriques.*
+    $
+      sum_(k=0)^n r^k = (1 - r^(n + 1))/(1 - r) quad "si" r eq.not 1,
+      quad text("et") quad sum_(k=0)^oo r^k = 1/(1 - r) quad "si" abs(r) < 1.
+    $
+    La somme finie vaut $n + 1$ si $r = 1$.
 
-  Le terme de degré $i$ dans le développement de $e^x$ est $x^i / i !$.
+  - *Série exponentielle.* Pour tout réel $x$,
+    $ e^x = sum_(k=0)^oo x^k/k!. $
 ]
+
+Pour les lois binomiale, géométrique et binomiale négative, les essais
+sont indépendants et ont tous la même probabilité de succès. Dans ce chapitre, on parlera à quelques reprises de variables aléatoires indépendantes. Cette notion sera formalisée dans le @chap-lois-conjointes, mais pour l'instant, on se contentera de dire que deux variables aléatoires $X$ et $Y$ sont indépendantes si la loi de $X$ ne change pas lorsqu'on observe $Y$, et vice versa. Cette notion est proche de la notion d'indépendance d'événements. On note cette indépendance par $X perp Y$.
 
 #property(title: [Addition des espérances et des variances])[
-  Pour des variables d'espérance finie, l'espérance d'une somme est
-  la somme des espérances. Si les variables sont de variance finie et
-  indépendantes deux à deux, la variance de la somme est aussi la
-  somme des variances.
+  Soit $S = X_1 + dots.h.c + X_n$, la somme de $n$ variables aléatoires.
+
+  - *Espérance de la somme.* Si chaque $X_i$ a une espérance finie,
+    $ expect(S) = sum_(i=1)^n expect(X_i). $
+    Cette égalité s'applique quels que soient les liens de dépendance
+    entre les variables.
+
+  - *Variance de la somme.* Si chaque $X_i$ a une variance finie et
+    si les variables sont indépendantes deux à deux ($X_i perp X_j$
+    pour $i eq.not j$), alors
+    $ Var(S) = sum_(i=1)^n Var(X_i). $
 ]
 
-// slides/Module_03/01_introduction_bernoulli.typ · pages 5
-#example(title: [Indépendance d’un dé et d’une pièce], breakable: false)[
-  On lance un dé et une pièce équilibrés dans des conditions où leurs
-  douze couples de résultats sont équiprobables. Soit $X$ le résultat
-  du dé et $Y$ l'indicatrice d'obtenir face. Que change la connaissance
-  du résultat du dé pour les probabilités de $Y$?
+Pour vérifier l'indépendance de deux variables discrètes, on peut
+comparer la loi de l'une avant et après avoir observé l'autre.
 
-  *Réponse.* Pour chaque face du dé, deux couples restent possibles et
-  un seul donne face. La probabilité vaut encore $1/2$. Les variables
-  $X$ et $Y$ sont indépendantes.
+// slides/Module_03/01_introduction_bernoulli.typ · pages 5
+#example(title: [Indépendance d'un dé et d'une pièce], breakable: false)[
+  On lance un dé équilibré à six faces et une pièce équilibrée. On
+  suppose que les douze couples de résultats sont équiprobables. Soit
+  $X$ le numéro obtenu au dé. La variable $Y$ vaut $1$ si la pièce donne
+  face et $0$ si elle donne pile. La loi de $Y$ dépend-elle du numéro obtenu au dé ?
+
+  *Réponse.* Pour tout $x$ de $1$ à $6$, deux couples donnent $X = x$.
+  L'un donne $Y = 0$ et l'autre $Y = 1$. Pour chacune de ces valeurs $y$,
+  $
+    prob(Y = y mid(|) X = x) = frac(1/12, 2/12) = 1/2 = prob(Y = y).
+  $
+  La loi de $Y$ reste la même pour chaque valeur de $X$. Les variables
+  $X$ et $Y$ sont donc indépendantes.
 ]
 
 == Loi de Bernoulli
 
 // slides/Module_03/01_introduction_bernoulli.typ · pages 7
 #definition(title: [Loi de Bernoulli], breakable: false)[
-  Soit $X$ une variable aléatoire, telle que $X = 1$ si l'expérience est un succès et $X = 0$ si l'expérience est un échec. Nous associons une probabilité $p$ au succès et $1 - p$ à l'échec.
+  On réalise un seul essai. Sa probabilité de succès est $p in [0, 1]$
+  et sa probabilité d'échec est $q = 1 - p$. La variable $X$ vaut $1$
+  en cas de succès et $0$ en cas d'échec. Elle suit la *loi de Bernoulli*
+  de paramètre $p$.
+  $ X tilde.op "Bernoulli"\(p\). $
 
-  On dit que $X$ suit une loi de Bernoulli avec probabilité $p$, ce qu'on dénote $ X tilde.op "Bernoulli"\(p\). $ La fonction de probabilité (aussi appelée fonction de masse, ou fonction de masse de probabilité) de la loi de Bernoulli$\(p\)$ est $ p\(x\)= cases(delim: "{", p\, & x = 1, 1 - p\, & x = 0, 0\, & upright("sinon.")) $
-
-  $1 - p$ : « souvent noté $q$ ». $"P"\(X = x\)= p\(x\)$ et $bb(R)_X = { 0\,1 }$.
+  Sa fonction de masse est
+  $
+    p_X\(x\) = prob(X = x) = cases(
+      1 - p & "si " x = 0,
+      p & "si " x = 1,
+      0 & "sinon",
+    ).
+  $
 ]
 
 // slides/Module_03/01_introduction_bernoulli.typ · pages 8
-#property(title: [Moments de la loi de Bernoulli], breakable: false)[
-  $ "E"\[X\]= sum_(x in bb(R)_X) x thin p\(x\)= 0 dot.op\(1 - p\)+ 1 dot.op p = p . $ $ "V"\[X\]= sum_(x in bb(R)_X)\(x - mu\)^2p\(x\)= "E"\[X^2\]- "E"\[X\]^2. $ $ "E"\[X^2\]= sum_(x in bb(R)_X) x^2 p\(x\)= 0^2\(1 - p\)+ 1^2 p = p . $ $"V"\[X\]= p - p^2 = p\(1 - p\)$ (souvent $p q$).
+#block(breakable: false)[
+  #property(title: [Moments de la loi de Bernoulli], breakable: false)[
+    Si $X tilde.op "Bernoulli"\(p\)$, alors
+    $ expect(X) = p, quad Var(X) = p (1 - p). $
+  ]
+
+  #proof[
+    On pondère $0$ et $1$ par leurs probabilités respectives.
+    $ expect(X) = 0 times (1 - p) + 1 times p = p. $
+    Élever $0$ et $1$ au carré laisse ces valeurs inchangées, donc $X^2 = X$
+    et $expect(X^2) = p$. Par la formule de la variance,
+    $ Var(X) = expect(X^2) - [expect(X)]^2 = p - p^2 = p (1 - p). $
+  ]
+]
+
+#example(title: [Obtenir un 6 lors d'un lancer de dé])[
+  On lance un dé équilibré à six faces. On pose $X = 1$ si on obtient $6$
+  et $X = 0$ sinon.
+
+  + Quelle est la loi de $X$?
+
+    *Réponse.* Une face sur six donne un succès. Donc $X$ suit une
+    loi de Bernoulli de paramètre $p = 1/6$, et $prob(X = 0) = 5/6$.
+
+  + Que valent son espérance et sa variance?
+
+    *Réponse.* Avec $p = 1/6$, les formules de Bernoulli donnent
+    $ expect(X) = 1/6, quad Var(X) = 1/6 times 5/6 = 5/36. $
 ]
 
 == Loi binomiale
 
 // slides/Module_03/02_binomiale.typ · pages 10
 #definition(title: [Loi binomiale], breakable: false)[
-  On suppose $Y_1\,dots.h\,Y_n$ des variables aléatoires indépendantes de même loi Bernoulli, i.e. $Y_i tilde.op "Bernoulli"\(p\)$, pour tout $i = 1\,dots.h\,n$.
+  On fixe à $n$ le nombre d'essais. Les essais sont indépendants et ont
+  tous la même probabilité de succès $p in [0, 1]$. Pour l'essai $i$,
+  la variable $Y_i$ vaut $1$ en cas de succès et $0$ en cas d'échec.
+  Chaque $Y_i$ suit donc une loi de Bernoulli de paramètre $p$.
 
-  On définit la variable aléatoire $X$ comme étant le nombre total de succès parmi $Y_1\,dots.h\,Y_n$. On peut écrire $ X = sum_(i = 1)^n Y_i $ On dit que $X$ suit une loi binomiale avec paramètres $n$ et $p$, ce qu'on dénote $ X tilde.op "Binomiale"\(n\,p\). $
-
-  $Y_1\,dots.h\,Y_n arrow.r 0\,0\,1\,0\,1\,1\,dots.h$. Exemple : $\(0\,0\,1\,0\,1\,1\)arrow.r X = 3$. Notation : $X tilde.op upright(B I N)\(n\,p\)$.
+  Le nombre total de succès $X$ suit la *loi binomiale* de paramètres
+  $n$ et $p$ :
+  $ X = sum_(i=1)^n Y_i, quad X tilde.op "Binomiale"\(n, p\). $
 ]
 
-// slides/Module_03/02_binomiale.typ · pages 11
-#property(title: [Fonction de masse de la loi binomiale], breakable: false)[
-  On veut $p\(x\)= "P"\(X = x\)= "P"\(upright("observer ") x upright(" succès")\)$.
+Par exemple, les résultats $(0, 0, 1, 0, 1, 1)$ donnent $X = 3$ succès
+en six essais.
 
-  Nous cherchons la probabilité d'avoir $x$ succès, et donc $n - x$ échecs. Puisque les essais sont indépendants, la probabilité de chacun des résultats avec $x$ succès et $n - x$ échec est $ p^x\(1 - p\)^(n - x) $ Il faut prendre en compte le nombre de façons d'avoir $x$ succès parmi $n$ essais. $ binom(n, x) $ Donc, si $X tilde.op "Binomiale"\(n\,p\)$, alors $ p\(x\)= cases(delim: "{", binom(n, x) p^x\(1 - p\)^(n - x)\, & x = 0\,1\,dots.h\,n\,, 0\, & upright("sinon.")) $
+// slides/Module_03/02_binomiale.typ · pages 11–12
+#block(breakable: true)[
+  #property(title: [Fonction de masse de la loi binomiale])[
+    Si $X tilde.op "Binomiale"\(n, p\)$ avec $0 < p < 1$, alors
+    $
+      p_X\(k\) = prob(X = k) = cases(
+        binom(n, k) p^k (1 - p)^(n-k) & "si " k in {0, 1, dots.h, n},
+        0 & "sinon",
+      ).
+    $
+    Si $p = 0$, on obtient $X = 0$ avec probabilité $1$. Si $p = 1$,
+    on obtient $X = n$ avec probabilité $1$.
+  ]
 
-  $bb(R)_X = { 0\,1\,2\,dots.h\,n }$. Les deux suites $\(0\,0\,1\,0\,1\)$ et $\(1\,1\,0\,0\,0\)$ donnent toutes deux $X = 2$. \ Ex. : $"P"\(0\,0\,1\,0\,1\)=\(1 - p\)^3p^2$.   $binom(n, x) = frac(n !, x !\(n - x\)!)$.
+  #proof[
+    Une suite précise de $k$ succès et $n-k$ échecs a une probabilité de
+    $p^k (1-p)^(n-k)$ par indépendance. Il existe
+    $binom(n, k) = n!/(k! (n-k)!)$ façons de choisir les places des
+    succès. Les suites ainsi obtenues sont des issues distinctes, donc
+    leurs probabilités s'additionnent.
 
-  // slides/Module_03/02_binomiale.typ · pages 12
+    Les masses sont non négatives et leur somme vaut $1$ par le
+    théorème du binôme :
+    $
+      sum_(k=0)^n binom(n, k) p^k (1-p)^(n-k) = (p + (1-p))^n = 1.
+    $
+  ]
+]
 
-  Vérifiez que $p\(x\)$ donnée plus haut est bien une fonction de probabilité.
+#example(title: [Deux succès en cinq lancers], breakable: true)[
+  On lance cinq fois un dé équilibré à six faces, de façon indépendante.
+  On code par $1$ l'obtention d'un $6$ et par $0$ les autres résultats.
+  Ainsi, $p = 1/6$ à chaque lancer.
 
-  On veut $p\(x\)gt.eq 0$ pour tout $x$ et $sum_(x in bb(R)_X) p\(x\)= 1$. \ $p\(x\)gt.eq 0$ car $binom(n, x) > 0$ et $0 lt.eq p lt.eq 1$. $ sum_(x = 0)^n p\(x\) & = sum_(x = 0)^n binom(n, x) p^x\(1 - p\)^(n - x)\
-   & =\(p +\(1 - p\)\)^n= 1^n = 1 . $ Par le théorème du binôme avec $x = p$ et $y = 1 - p$.
+  + Quelle est la probabilité de la suite précise $(0, 0, 1, 0, 1)$?
+
+    *Réponse.* Le troisième et le cinquième lancers doivent donner un
+    succès, et les trois autres un échec. La probabilité de cette suite
+    vaut $p^2 (1-p)^3$.
+
+  + Quelle est la probabilité d'obtenir exactement deux succès?
+
+    *Réponse.* Le nombre $X$ de succès suit la loi $"Binomiale"\(5, 1/6\)$.
+    Les $binom(5, 2) = 10$ suites avec deux succès, dont $(0, 0, 1, 0, 1)$
+    et $(1, 1, 0, 0, 0)$, sont équiprobables.
+    $ prob(X = 2) = binom(5, 2) (1/6)^2 (5/6)^3 approx 0.161. $
 ]
 
 // slides/Module_03/02_binomiale.typ · pages 13
-#illustration(image("../slides/Module_03/figures/figure-01.svg"), w: 95%, h: 235pt) Dans tous les cas :
+#block(breakable: false)[
+  #property(title: [Mode de la loi binomiale])[
+    Un *mode* est une valeur pour laquelle la fonction de masse atteint
+    son maximum. Si $0 < p < 1$, les masses augmentent jusqu'au maximum
+    puis diminuent.
 
-- Les valeurs possibles sont $0\,1\,2\,dots.h\,n$.
+    - Si $(n+1)p$ est non entier, le mode est $floor((n+1)p)$.
+    - Si $(n+1)p$ est un entier $m$, les deux modes sont $m-1$ et $m$.
+  ]
 
-- Pour $0 < p < 1$, un mode est $floor((n + 1) p)$. Si $(n + 1) p$
-  est entier, les deux entiers $(n + 1) p - 1$ et $(n + 1) p$ sont
-  des modes.
-
-- La masse croît jusqu'au mode, puis décroît. On le vérifie avec
-  le rapport $frac(prob(X=x+1), prob(X=x)) = frac(n-x, x+1) frac(p,1-p)$.
-
-#remark(title: [Complément])[
-Premier graphique : « Mode : $n p = 5$ », « symétrique si $p = 0\,5$ ». Second graphique : « $n p = 8$ ». Les flèches pointent les bâtons de hauteur maximale.
+  #proof[
+    Pour $k = 0, dots.h, n-1$, le rapport entre deux masses successives est
+    $
+      frac(p_X\(k+1\), p_X\(k\)) = frac(n-k, k+1) frac(p, 1-p).
+    $
+    Ce rapport est supérieur à $1$ si $k+1 < (n+1)p$, égal à $1$ si
+    $k+1 = (n+1)p$ et inférieur à $1$ si $k+1 > (n+1)p$. Cela donne les
+    valeurs où la masse est maximale.
+  ]
 ]
 
-// slides/Module_03/02_binomiale.typ · pages 14
-#theorem(title: [Espérance et variance de la loi binomiale], breakable: true)[
-  Si $X tilde.op "Binomiale"\(n\,p\)$, alors $ "E"\(X\) & = sum_x x p\(x\)= sum_(x = 0)^n x binom(n, x) p^x\(1 - p\)^(n - x)\
-   & = sum_(x = 1)^n x frac(n !, x !\(n - x\)!) p^x\(1 - p\)^(n - x)\
-   & = n p sum_(x = 1)^n frac(\(n - 1\)!, \(x - 1\)!\(n - x\)!) p^(x - 1)\(1 - p\)^(n - x)\
-   & = n p sum_(y = 0)^(n - 1) frac(\(n - 1\)!, y !\(n - 1 - y\)!) p^y\(1 - p\)^(n - y - 1)quad upright("en posant ") y = x - 1\
-   & = n p $
+#figure(
+  image(
+    "../figures/chapitre-03/modes-loi-binomiale.svg",
+    width: 410pt,
+    alt: "Deux fonctions de masse binomiales pour dix essais, tracées aux mêmes échelles. Avec p égal à 0.5, le mode 5 est mis en évidence au centre de la loi symétrique. Avec p égal à 0.8, le bâton du mode 8 est plus haut.",
+  ),
+  caption: [
+    Pour $n=10$, la loi est symétrique autour de son mode $5$ lorsque
+    $p=0.5$. Pour $p=0.8$, le mode est $8$. Les échelles sont communes.
+  ],
+)
 
-  « $x = 0$ : terme nul. » Autre méthode : $X = Y_1 + dots.h.c + Y_n$. Par linéarité de $"E"$, $"E"\[X\]= "E"\[Y_1\]+ dots.h.c + "E"\[Y_n\]= p + dots.h.c + p = n p$.
+// slides/Module_03/02_binomiale.typ · pages 14–16
+#block(breakable: true)[
+  #property(title: [Moments de la loi binomiale])[
+    Si $X tilde.op "Binomiale"\(n, p\)$, alors
+    $ expect(X) = n p, quad Var(X) = n p (1-p). $
+  ]
 
-  // slides/Module_03/02_binomiale.typ · pages 15
+  #proof[
+    Écrivons $X = sum_(i=1)^n Y_i$, où les $Y_i$ sont indépendantes et
+    suivent une loi de Bernoulli de paramètre $p$. Par linéarité de
+    l'espérance,
+    $ expect(X) = sum_(i=1)^n expect(Y_i) = n p. $
+    L'indépendance permet d'additionner les variances.
+    $ Var(X) = sum_(i=1)^n Var(Y_i) = n p (1-p). $
+  ]
+]
 
-  D'où vient la simplification qui nous permet de passer de l'avant-dernière ligne à la dernière?
+#example(title: [Espérance et variance du nombre de 6 en cinq lancers], breakable: false)[
+  On lance cinq fois un dé équilibré à six faces, de façon indépendante.
+  Soit $X$ le nombre de lancers qui donnent un $6$.
 
-  $frac(\(n - 1\)!, y !\(n - 1 - y\)!) = binom(n - 1, y)$. Même forme que la binomiale, avec $n - 1$. $ sum_(y = 0)^(n - 1) binom(n - 1, y) p^y\(1 - p\)^(n - 1 - y)=\(p +\(1 - p\)\)^(n - 1)= 1^(n - 1) = 1 . $ Par le théorème du binôme (avec $n - 1$ au lieu de $n$). Ou : c'est la somme de tous les $p\(y\)$ d'une $upright(B I N)\(n - 1\,p\)$, qui vaut 1. Donc $"E"\(X\)= n p dot.op 1 = n p$.
+  + Quelle est la loi de $X$?
 
-  // slides/Module_03/02_binomiale.typ · pages 16
+    *Réponse.* Chaque lancer donne un $6$ avec probabilité $p = 1/6$.
+    Comme $X$ compte les succès en cinq essais indépendants,
+    $X tilde.op "Binomiale"\(5, 1/6\)$.
 
-  On peut calculer $"V"\(X\)$ de façon similaire à $"E"\(X\)$.
+  + Que valent son espérance et sa variance?
 
-  Plus simplement : #strong[Si $X tilde.op "Binomiale"\(n\,p\)$ alors on peut écrire] $ X = Y_1 + dots.h + Y_n $ #strong[où les $Y_i$ sont des variables aléatoires de loi Bernoulli(p) indépendantes.] $ "V"\(X\) & = "V" (sum_(i = 1)^n Y_i)\
-   & = sum_(i = 1)^n "V"\(Y_i\)quad upright("car ") Y_i perp Y_j\,med i eq.not j\
-   & = sum_(i = 1)^n p\(1 - p\)quad upright("car ") Y_i tilde.op "Bernoulli"\(p\)med forall i\
-   & = n p\(1 - p\) $
-
-  Chaque $Y_i$ a une variance $p\(1 - p\)$, et l'indépendance permet d'additionner ces variances.
+    *Réponse.* Avec $n = 5$, $p = 1/6$ et $1 - p = 5/6$, on obtient
+    $
+      expect(X) &= 5 times 1/6 = 5/6, \
+      Var(X) &= 5 times 1/6 times 5/6 = 25/36.
+    $
+    Si l'on répète cette expérience un grand nombre de fois, le nombre
+    moyen de $6$ par série de cinq lancers se rapproche de $5/6$.
 ]
 
 == Loi géométrique
 
-// slides/Module_03/03_geometrique_pascal.typ · pages 18
+// slides/Module_03/03_geometrique_pascal.typ · page 18
 #definition(title: [Loi géométrique])[
-  On suppose
-
-  - une suite d'essais #strong[indépendants]\;
-
-  - chaque essai résulte en un succès ou un échec;
-
-  - la probabilité de succès #strong[à chaque essai] est $p$\;
-
-  - on arrête l'expérience lorsqu'on obtient #strong[un premier succès].
-
-  Soit $X$, le #strong[nombre total d'essais nécessaires] pour obtenir ce premier succès.
-
-  On dit que $X$ suit une loi géométrique avec probabilité de succès $p$, ce qu'on dénote $ X tilde.op upright(G acute(e) o m acute(e) t r i q u e)\(p\). $
-
-  $X tilde.op upright(G acute(E) O)\(p\)$. Exemple : $\(0\,0\,0\,1\)arrow.r X = 4$.
+  On répète des essais indépendants, chacun ayant la même probabilité de
+  succès $p in (0, 1]$. On s'arrête au premier succès et on note $X$ le
+  nombre d'essais effectués, *y compris l'essai qui donne ce succès*.
+  La variable $X$ suit la *loi géométrique* de paramètre $p$.
+  $ X tilde.op "Géométrique"\(p\). $
 ]
 
-// slides/Module_03/03_geometrique_pascal.typ · pages 19
-#property(title: [Fonction de masse de la loi géométrique], breakable: false)[
-  Si $X tilde.op upright(G acute(e) o m acute(e) t r i q u e)\(p\)$, $ p\(x\)= "P"\(X = x\)= "P"\(x - 1 upright(" échecs suivis de 1 succès")\) $ Donc, $ p\(x\)= cases(delim: "{", \(1 - p\)^(x - 1)p\, & x = 1\,2\,dots.h, 0\, & upright("sinon.")) $
+Si $0$ désigne un échec et $1$ un succès, la suite $(0, 0, 0, 1)$
+donne $X = 4$. Si $p = 1$, le succès arrive dès le premier essai
+et $X = 1$ avec probabilité $1$.
 
-  La suite $\(0\,0\,0\,dots.h\,0\,1\)$ contient $x - 1$ échecs suivis d'un succès. Par indépendance, la probabilité est $\(1 - p\)\(1 - p\)dots.h.c\(1 - p\)p$. $bb(R)_X = { 1\,2\,3\,dots.h }$.
+// slides/Module_03/03_geometrique_pascal.typ · pages 19–20
+#block(breakable: true)[
+  #property(title: [Fonction de masse et probabilités d'attente])[
+    Soit $X tilde.op "Géométrique"\(p\)$ et $q = 1 - p$. Si $0 < p < 1$,
+    les valeurs possibles de $X$ sont $1, 2, 3, dots.h$, et
+    $
+      p_X\(k\) = prob(X = k) = cases(
+        q^(k - 1) p & "si " k in {1, 2, 3, dots.h},
+        0 & "sinon",
+      ).
+    $
 
-  // slides/Module_03/03_geometrique_pascal.typ · pages 20
+    Pour tout entier $k gt.eq 0$, on a aussi
+    $ prob(X > k) = q^k, quad prob(X lt.eq k) = 1 - q^k. $
+  ]
 
-  Vérifiez que $p\(x\)$ donnée plus haut est bien une fonction de probabilité.
+  #proof[
+    Obtenir le premier succès à l'essai $k$ signifie obtenir $k-1$
+    échecs, puis un succès. Par indépendance, cette suite a une
+    probabilité de $q^(k-1)p$. La somme des masses vaut $1$ par la
+    formule de la série géométrique.
+    $ sum_(k=1)^oo q^(k-1)p = p sum_(j=0)^oo q^j = p/(1-q) = 1. $
 
-  $p\(x\)=\(1 - p\)^(x - 1)p gt.eq 0$ car $0 < p lt.eq 1$. $ sum_(x = 1)^oo p\(x\) & = sum_(x = 1)^oo\(1 - p\)^(x - 1)p = p sum_(k = 0)^oo\(1 - p\)^k quad \(k = x - 1\)\
-   & = p dot.op frac(1, 1 -\(1 - p\)) = p / p = 1 . $ Série géométrique avec $\|1 - p\|< 1$.
+    L'événement $X > k$ correspond à $k$ échecs lors des $k$ premiers
+    essais. Sa probabilité est donc $q^k$. L'événement complémentaire
+    $X lt.eq k$ signifie que le premier succès survient au plus tard
+    à l'essai $k$.
+  ]
 ]
 
-// slides/Module_03/03_geometrique_pascal.typ · pages 21
-#illustration(image("../slides/Module_03/figures/figure-02.svg"), w: 95%, h: 235pt) Dans tous les cas :
+Pour $0 < p < 1$, la première masse vaut $p_X\(1\) = p$. D'un entier
+au suivant, la masse est multipliée par $q = 1 - p$. Plus $p$ est grand,
+plus les masses décroissent rapidement.
 
-- Les valeurs possibles sont tous les entier positifs $\(1\,2\,dots.h\,\)$.
+// slides/Module_03/03_geometrique_pascal.typ · page 21
+#figure(
+  image(
+    "../figures/chapitre-03/masses-loi-geometrique.svg",
+    width: 410pt,
+    alt: "Deux lois géométriques sur les mêmes échelles, pour un à quinze essais. La masse du premier essai vaut 0.5 à gauche et 0.1 à droite. Les masses décroissent plus rapidement à gauche.",
+  ),
+  caption: [
+    Fonctions de masse pour $p = 0.5$ à gauche et $p = 0.1$ à droite,
+    tracées sur les mêmes échelles pour $k = 1, dots.h, 15$.
+  ],
+)
 
-- La fonction de probabilité est décroissante.
+// slides/Module_03/03_geometrique_pascal.typ · page 22
+#block(breakable: true)[
+  #property(title: [Espérance et variance de la loi géométrique])[
+    Si $X tilde.op "Géométrique"\(p\)$, alors
+    $ expect(X) = 1/p, quad Var(X) = frac(1-p, p^2). $
+  ]
 
-- Plus $p$ est grand, plus elle décroît rapidement.
+  #proof[
+    Pour $p = 1$, la variable $X$ vaut toujours $1$, d'où une espérance
+    de $1$ et une variance de $0$. Pour $0 < p < 1$, on pose
+    $q = 1-p$. En dérivant terme à terme la série géométrique une fois
+    puis deux fois, on obtient
+    $
+      sum_(k=1)^oo k q^(k-1) = 1/(1-q)^2,
+      quad sum_(k=2)^oo k(k-1) q^(k-2) = 2/(1-q)^3.
+    $
+    La première identité donne l'espérance à partir de la fonction de masse.
+    $ expect(X) = p sum_(k=1)^oo k q^(k-1) = p/(1-q)^2 = 1/p. $
 
-#remark(title: [Complément])[
-Les flèches désignent le premier bâton. À gauche : $p\(1\)= p = 0\,5$. À droite : $p\(1\)= p = 0\,1$.
+    Pour calculer le moment d'ordre deux, on utilise la seconde identité.
+    $
+      expect(X(X-1)) = p q sum_(k=2)^oo k(k-1) q^(k-2)
+                      = frac(2q, p^2).
+    $
+    Comme $X^2 = X(X-1) + X$, on a
+    $ Var(X) = frac(2q, p^2) + 1/p - 1/p^2 = q/p^2. $
+  ]
 ]
 
-// slides/Module_03/03_geometrique_pascal.typ · pages 22
-#property(title: [Moments de la loi géométrique], breakable: false)[
-  Si $X tilde.op upright(G acute(e) o m acute(e) t r i q u e)\(p\)$, alors $ "E"\(X\)= 1\/p #h(2em) #h(2em) "V"\(X\)=\(1 - p\)\/p^2 $ Preuve pour l'espérance : $ "E"\(X\) & = sum_x^oo x p\(x\)= sum_(x = 1)^oo x\(1 - p\)^(x - 1)p\
-   & = [frac(d, d p) sum_(x = 1)^oo \( 1 - p \)^x] p\(- 1\)\
-   & = - p thin frac(d, d p) frac(1 - p, p) = - p thin frac(\(- 1\)* p -\(1 - p\)* 1, p^2)\
-   & = 1 / p $
+// slides/Module_03/03_geometrique_pascal.typ · page 23
+#block(breakable: true)[
+  #theorem(title: [Absence de mémoire de la loi géométrique])[
+    Si $X tilde.op "Géométrique"\(p\)$, alors, pour tous entiers
+    $s, t gt.eq 0$ tels que $prob(X > s) > 0$,
+    $ prob(X > s + t mid(|) X > s) = prob(X > t). $
 
-  $frac(d, d p)\(1 - p\)^x= - x\(1 - p\)^(x - 1)$. Série géométrique : $sum_(x = 1)^oo\(1 - p\)^x=\(1 - p\)\/p$. Le numérateur donne $- p - 1 + p = - 1$. \ Ex. : $p = 0\,1 arrow.r.double "E"\(X\)= 10$ essais en moyenne.
+    Réciproquement, toute variable à valeurs entières strictement
+    positives qui vérifie cette égalité suit une loi géométrique.
+  ]
+
+  #proof[
+    Pour $0 < p < 1$, posons $q = 1-p$. L'événement $X > s+t$
+    est inclus dans $X > s$, donc
+    $
+      prob(X > s+t mid(|) X > s)
+        = frac(prob(X > s+t), prob(X > s))
+        = frac(q^(s+t), q^s) = q^t = prob(X > t).
+    $
+    Pour $p = 1$, seul $s = 0$ donne un événement de conditionnement
+    de probabilité positive. Comme $prob(X > 0) = 1$, l'égalité est
+    immédiate.
+
+    Pour la réciproque, posons $q = prob(X > 1)$. Si $q = 0$, alors
+    $X = 1$ avec probabilité $1$, ce qui correspond à $p = 1$.
+    Si $q > 0$, on prend $t = 1$ pour obtenir
+    $prob(X > s+1) = q prob(X > s)$. Cette relation reste vraie si
+    $prob(X > s) = 0$, par inclusion des événements.
+    Comme $prob(X > 0) = 1$, on obtient $prob(X > k) = q^k$ pour
+    tout entier $k gt.eq 0$. Ces probabilités tendent vers $0$,
+    donc $q < 1$. Par différence, pour $k gt.eq 1$,
+    $
+      prob(X = k) = prob(X > k-1) - prob(X > k) = q^(k-1)(1-q).
+    $
+    On retrouve la loi géométrique de paramètre $p = 1-q$.
+  ]
 ]
 
-// slides/Module_03/03_geometrique_pascal.typ · pages 23
-#theorem(title: [Absence de mémoire de la loi géométrique], breakable: false)[
-  La loi géométrique est #strong[la seule loi discrète sans mémoire], c'est-à-dire que $ "P"\[X > x + s divides X > s\]= "P"\[X > x\] $ pour tous $x\,s = 1\,2\,3\,dots.h$.
+Après $s$ échecs, la probabilité d'attendre encore plus de $t$ essais
+est la même qu'au début de l'expérience. Le nombre d'essais restants
+$X-s$, sachant que $X > s$, suit donc la même loi géométrique que $X$.
 
-  En d'autres mots, le nombre d'essais pour obtenir un succès ne dépend pas du nombre d'essais déjà effectués.
+#example(title: [Attendre la première pièce défectueuse], breakable: true)[
+  On inspecte des pièces une à une. Chaque pièce a une probabilité de
+  $0.1$ d'être défectueuse, indépendamment des autres. On note $X$ le
+  nombre de pièces inspectées, en comptant la première pièce défectueuse.
+  Ainsi, $X$ suit une loi géométrique de paramètre $p = 0.1$.
 
-  $"P"\(X > 12 divides X > 10\)= "P"\(X > 2\)$. \ Preuve : $"P"\(X > x\)=\(1 - p\)^x$ ($x$ échecs de suite). $ "P"\(X > x + s divides X > s\)= frac("P"\(X > x + s\), "P"\(X > s\)) = frac(\(1 - p\)^(x + s), \(1 - p\)^s) =\(1 - p\)^x= "P"\(X > x\). $
+  + Quelle est la probabilité que la première pièce défectueuse soit
+    la quatrième?
+
+    *Réponse.* Les trois premières pièces doivent être sans défaut
+    et la quatrième doit être défectueuse.
+    $ prob(X = 4) = 0.9^3 times 0.1 = 0.0729. $
+
+  + Que valent l'espérance et la variance de $X$?
+
+    *Réponse.* On inspecte en moyenne $10$ pièces, en comptant celle
+    qui est défectueuse. Les formules donnent
+    $ expect(X) = 1/0.1 = 10, quad Var(X) = frac(0.9, 0.1^2) = 90. $
+
+  + Les dix premières pièces sont sans défaut. Quelle est la probabilité
+    que les deux suivantes soient aussi sans défaut?
+
+    *Réponse.* Par absence de mémoire,
+    $ prob(X > 12 mid(|) X > 10) = prob(X > 2) = 0.9^2 = 0.81. $
 ]
 
-== Loi binomiale négative (Pascal)
+== Loi binomiale négative
 
-// slides/Module_03/03_geometrique_pascal.typ · pages 25
-#definition(title: [Nombre d'essais jusqu'au succès de rang fixé], breakable: false)[
-  Comme pour la loi géométrique (essais #strong[indépendants], chaque essai résulte en un succès ou un échec, probabilité de succès #strong[à chaque essai] égale à $p$), mais on arrête l'expérience lorsqu'on obtient #strong[un $r$-ème succès] (plutôt qu'un premier succès).
+// slides/Module_03/03_geometrique_pascal.typ · page 25
+#definition(title: [Loi binomiale négative])[
+  On réalise des essais indépendants. Chaque essai donne un succès
+  avec la même probabilité $p in (0, 1]$, ou un échec avec probabilité
+  $1-p$. On fixe un entier $r gt.eq 1$ et on s'arrête au $r$-ième succès.
 
-  Soit $X$, le #strong[nombre total d'essais nécessaires] pour obtenir ces $r$ succès.
-
-  On dit que $X$ suit une loi négative binomiale avec paramètres $r$ et $p$, ce qu'on dénote $ X tilde.op "NB"\(r\,p\). $ À noter, le livre utilise le terme «loi de Pascal», ce qui est peu utilisé en pratique.
-
-  $upright(N B)\(r\,p\)= upright(P A S C A L)\(r\,p\)$ dans le livre. $upright(N B)\(1\,p\)= upright(G acute(E) O)\(p\)$ ($r = 1$ : un seul succès).
+  Soit $X$ le nombre total d'essais effectués, *y compris celui qui
+  donne le $r$-ième succès*. La variable $X$ suit la *loi binomiale
+  négative*, aussi appelée *loi de Pascal*.
+  $ X tilde.op "NB"\(r, p\). $
 ]
 
-// slides/Module_03/03_geometrique_pascal.typ · pages 26
-#property(title: [Fonction de masse de la loi de Pascal], breakable: false)[
-  Si $X tilde.op "NB"\(r\,p\)$, $ p\(x\)= "P"\(X = x\)= "P"\(x upright(" essais avant d’avoir ") r upright(" succès")\) $ Donc,
+Pour $r = 1$, on retrouve la loi géométrique. Pour $p = 1$, tous les
+essais réussissent et $X = r$ avec probabilité $1$.
 
-  - On doit obtenir $r$ succès et $x - r$ échecs.
+// slides/Module_03/03_geometrique_pascal.typ · page 26
+#block(breakable: true)[
+  #property(title: [Fonction de masse de la loi binomiale négative])[
+    Si $X tilde.op "NB"\(r, p\)$ avec $0 < p < 1$, les valeurs possibles
+    de $X$ sont $r, r+1, r+2, dots.h$. Sa fonction de masse est
+    $
+      p_X\(k\) = prob(X = k) = cases(
+        binom(k-1, r-1) p^r (1-p)^(k-r) & "si " k in {r, r+1, dots.h},
+        0 & "sinon",
+      ).
+    $
+  ]
 
-  - Le dernier essai doit être un succès.
+  #proof[
+    Pour que $X = k$, il faut exactement $r-1$ succès parmi les
+    $k-1$ premiers essais, puis un succès à l'essai $k$. On peut
+    choisir les positions des $r-1$ premiers succès de
+    $binom(k-1, r-1)$ façons.
 
-  - Les autres $r - 1$ succès peuvent être positionnés de n'importe quelle façon dans les premiers $x - 1$ essais.
-
-  Donc, $ p\(x\)= cases(delim: "{", binom(x - 1, r - 1) p^r\(1 - p\)^(x - r)\, & x = r\,r + 1\,dots.h, 0\, & upright("sinon.")) $
-
-  Schéma : $\(underbrace(0\,0\,0\,1\,0\,1\,dots.h\,0, x - 1 upright(" essais : ") r - 1 upright(" succès"))\,1\)$, soit $x$ essais au total. \ « Le $r$-ème succès arrive exactement à l'essai $x$. » \ Ex. : $"NB"\(5\;0\,5\)$, $bb(R)_X = { 5\,6\,7\,dots.h }$.
+    Chaque suite contient $r$ succès et $k-r$ échecs. Par indépendance
+    des essais, elle a une probabilité de $p^r (1-p)^(k-r)$. Comme les
+    suites sont des issues distinctes, leurs probabilités s'additionnent.
+  ]
 ]
 
-// slides/Module_03/03_geometrique_pascal.typ · pages 27
-#illustration(image("../slides/Module_03/figures/figure-03.svg"), w: 95%, h: 235pt) Dans tous les cas :
+// slides/Module_03/03_geometrique_pascal.typ · page 28
+#block(breakable: true)[
+  #property(title: [Lien avec la loi géométrique et calcul des moments])[
+    Soit $X tilde.op "NB"\(r, p\)$. On découpe la suite des essais
+    après chaque succès. On note $Y_i$ le nombre d'essais dans le bloc
+    qui se termine au $i$-ième succès. On a
+    $ X = Y_1 + dots.h.c + Y_r. $
+    Les variables $Y_1, dots.h, Y_r$ sont indépendantes et suivent
+    toutes la loi géométrique de paramètre $p$. En particulier,
+    $ expect(X) = r/p, quad Var(X) = frac(r(1-p), p^2). $
+  ]
 
-- Les valeurs possibles sont tous les entiers positifs plus grands que $r$ $\(r\,r + 1\,dots.h\)$.
+  #proof[
+    Pour $0 < p < 1$ et des entiers $k_1, dots.h, k_r gt.eq 1$,
+    l'événement $Y_1 = k_1, dots.h, Y_r = k_r$ correspond à une
+    suite de $r$ blocs. Le bloc $i$ contient $k_i-1$ échecs suivis
+    d'un succès. L'indépendance des essais donne
+    $
+      prob(Y_1 = k_1, dots.h, Y_r = k_r)
+        = product_(i=1)^r [(1-p)^(k_i-1) p].
+    $
+    Chaque facteur est la masse en $k_i$ d'une loi géométrique de
+    paramètre $p$. La loi conjointe est donc celle de $r$ variables
+    géométriques indépendantes. Si $p = 1$, tous les $Y_i$ valent $1$,
+    ce qui donne le même résultat.
 
-- Plus $p$ est petit, plus les valeurs probables sont grandes.
-
-- Plus $r$ est grand, plus les valeurs probables sont grandes.
-
-#remark(title: [Complément])[
-À gauche, $"E"\(X\)= 6\/0\,7 approx 8\,6$. À droite, $"E"\(X\)= 6\/0\,3 = 20$. L'expression « plus grands que » est soulignée \; l'annotation ajoute « ou égaux à ».
+    Par linéarité de l'espérance et par indépendance des $Y_i$,
+    $
+      expect(X) = sum_(i=1)^r expect(Y_i) = r/p,
+      quad Var(X) = sum_(i=1)^r Var(Y_i) = frac(r(1-p), p^2).
+    $
+  ]
 ]
 
-// slides/Module_03/03_geometrique_pascal.typ · pages 28
-#theorem(title: [Représentation par une somme de lois géométriques], breakable: false)[
-  Si $X tilde.op "NB"\(r\,p\)$, alors on peut écrire $ X = Y_1 + dots.h + Y_r $ où les $Y_i$ sont indépendantes et $Y_i tilde.op upright(G acute(e) o m acute(e) t r i q u e)\(p\)$ pour tout $i$.
+Le nombre moyen d'essais $r/p$ augmente quand on fixe davantage de
+succès ou quand chaque succès devient moins probable.
 
-  Donc, $ "E"\(X\)= r / p $ et $ "V"\(X\)= r frac(\(1 - p\), p^2) $
+// slides/Module_03/03_geometrique_pascal.typ · page 27
+#figure(
+  image(
+    "../figures/chapitre-03/masses-loi-binomiale-negative.svg",
+    width: 410pt,
+    alt: "Deux fonctions de masse du nombre d'essais jusqu'au sixième succès, tracées aux mêmes échelles. Un trait pointillé marque la moyenne, environ 8.6 essais pour p égal à 0.7 et 20 essais pour p égal à 0.3.",
+  ),
+  caption: [
+    Fonctions de masse pour $r = 6$, tracées sur les mêmes échelles de
+    $k = 6$ à $k = 40$. Les traits pointillés indiquent l'espérance.
+  ],
+)
 
-  Exemple $"NB"\(4\;0\,5\)$ : $\(underbrace(0\,1, Y_1 = 2)\,thin underbrace(0\,0\,1, Y_2 = 3)\,thin underbrace(0\,1, Y_3 = 2)\,thin underbrace(1, Y_4 = 1)\)arrow.r X = 8$. $ "E"\[X\]= "E"\[Y_1\]+ dots.h.c + "E"\[Y_r\]= 1 / p + dots.h.c + 1 / p = r / p . $ $"V"\[X\]= "V"\[Y_1\]+ dots.h.c + "V"\[Y_r\]$ (car les $Y_i$ sont indépendantes) $= r\(1 - p\)\/p^2$.
+#example(title: [Quatre succès en lançant une pièce])[
+  On lance une pièce équilibrée jusqu'à obtenir quatre fois pile.
+  Les lancers sont indépendants. On code pile par $1$ et face par $0$.
+  Le nombre total de lancers $X$ suit la loi $"NB"\(4, 0.5\)$.
+
+  + Pour la suite $(0, 1, 0, 0, 1, 0, 1, 1)$, que valent les temps
+    d'attente $Y_1, Y_2, Y_3, Y_4$ et le nombre total de lancers $X$?
+
+    *Réponse.* On découpe la suite en blocs $(0, 1)$, $(0, 0, 1)$,
+    $(0, 1)$ et $(1)$, chacun se terminant par un succès. On obtient
+    $ (Y_1, Y_2, Y_3, Y_4) = (2, 3, 2, 1), quad X = 2 + 3 + 2 + 1 = 8. $
+
+  + Quelle est la probabilité que le quatrième succès arrive au
+    huitième lancer?
+
+    *Réponse.* Les sept premiers lancers doivent donner exactement
+    trois succès et le huitième doit donner pile.
+    $ prob(X = 8) = binom(7, 3) (0.5)^4 (0.5)^4 = 35/256 approx 0.1367. $
+
+  + Que valent l'espérance et la variance de $X$?
+
+    *Réponse.* Les formules avec $r = 4$ et $p = 0.5$ donnent
+    $ expect(X) = 4/0.5 = 8, quad Var(X) = frac(4 (1 - 0.5), 0.5^2) = 8. $
 ]
 
 == Loi de Poisson
 
-// slides/Module_03/04_poisson.typ · pages 30
-On obtient habituellement une loi de Poisson dans l'une des deux situations suivantes :
+La loi de Poisson sert à modéliser le nombre d'événements observés
+dans un intervalle de temps ou une région fixée. Elle sert aussi à
+approximer le nombre de succès rares en un grand nombre d'essais
+indépendants.
 
-- #strong[Loi des événements rares :] Considérons $X$ une v.a. binomiale où $n$ est très, très grand et $p$ est très, très petit. Soit $mu$ la limite de $n p$ quand $n arrow.r oo$ et $p arrow.r 0$. Alors on peut montrer qu'à la limite, on obtient $ p\(x\)= cases(delim: "{", frac(mu^x e^(- mu), x !)\, & x = 0\,1\,2\,dots.h\,, 0\, & upright("sinon.")) $
-
-- #strong[Nombre d'événements dans un intervalle de temps fixé] (#emph[Processus de Poisson]) : Sous certaines conditions, si on observe en moyenne $lambda$ événements par unité de temps (ou d'espace), alors le nombre d'événements $X$ dans $t$ unités de temps (ou d'espace) suit une loi de Poisson de moyenne $mu = lambda t$. \ (On y reviendra au module 4.)
-
-#remark(title: [Complément])[
-Ex. : $n = 1000$, $p = 0\,002 arrow.r.double mu = n p = 2$. \ Ex. : $lambda = 3$ appels/heure, $t = 2$ heures $arrow.r.double X tilde.op "Poisson"\(mu = lambda t = 3 dot.op 2 = 6\)$.
+// slides/Module_03/04_poisson.typ · page 31
+#definition(title: [Loi de Poisson])[
+  Soit $mu > 0$. Une variable aléatoire $X$ suit la *loi de Poisson*
+  de paramètre $mu$, notée $X tilde.op "Poisson"\(mu\)$, si sa fonction
+  de masse est
+  $
+    p_X\(k\) = prob(X = k) = cases(
+      frac(mu^k e^(-mu), k!) & "si " k in {0, 1, 2, dots.h},
+      0 & "sinon",
+    ).
+  $
+  Le cas $mu = 0$ correspond à $X = 0$ avec probabilité $1$.
 ]
 
-// slides/Module_03/04_poisson.typ · pages 31
-#definition(title: [Loi de Poisson et fonction de masse], breakable: false)[
-  Si $X tilde.op "Poisson"\(mu\)$, alors $ p\(x\)= cases(delim: "{", frac(mu^x e^(- mu), x !)\, & x = 0\,1\,2\,dots.h\,, 0\, & upright("sinon.")) $ Si $X tilde.op "Poisson"\(mu\)$, alors $ "E"\(X\)= mu #h(2em) #h(2em) "V"\(X\)= mu $ Voir les preuves à la page 125 du manuel.
+#proof[
+  Pour $mu > 0$ et tout entier $k gt.eq 0$, les quantités $mu^k$,
+  $e^(-mu)$ et $k!$ sont strictement positives. La masse $p_X\(k\)$
+  est donc positive sur ces entiers et nulle ailleurs.
 
-  $bb(R)_X = { 0\,1\,2\,dots.h }$. $"E"\[X\]= "V"\[X\]= mu$. « Si $"E"\[X\]eq.not "V"\[X\]arrow.r$ pas Poisson ».
+  En utilisant la série exponentielle, on obtient
+  $
+    sum_(k=0)^oo p_X\(k\)
+      = e^(-mu) sum_(k=0)^oo frac(mu^k, k!)
+      = e^(-mu) e^mu = 1.
+  $
+  Pour $mu = 0$, la masse vaut $1$ en $0$ et $0$ ailleurs.
+  La fonction proposée définit donc une loi de probabilité pour tout
+  $mu gt.eq 0$.
 ]
 
-// slides/Module_03/04_poisson.typ · pages 32
-#illustration(image("../slides/Module_03/figures/figure-04.svg"), w: 95%, h: 235pt) Dans tous les cas :
+#block(breakable: true)[
+  #property(title: [Espérance et variance de la loi de Poisson])[
+    Si $X tilde.op "Poisson"\(mu\)$, alors
+    $ expect(X) = mu, quad Var(X) = mu. $
+  ]
 
-- Les valeurs possibles sont tous les entier non-négatifs $\(0\,1\,2\,dots.h\)$.
-
-- Les valeurs les plus probables sont concentrées autour de l'espérance.
-
-#remark(title: [Complément])[
-À gauche, $"E"\(X\)= 5$, $"V"\(X\)= 5$. À droite, $"E"\(X\)= 10$, $"V"\(X\)= 10$. Lorsque $mu$ augmente : « centrée plus loin et plus étalée ($"V"\(X\)= mu$) ».
+  #proof[
+    Si $mu = 0$, les deux valeurs sont nulles puisque $X = 0$ avec
+    probabilité $1$. Pour $mu > 0$, on utilise $k/k! = 1/(k-1)!$
+    dans le calcul de l'espérance :
+    $
+      expect(X) = e^(-mu) sum_(k=1)^oo frac(mu^k, (k-1)!) = mu e^(-mu) sum_(j=0)^oo frac(mu^j, j!) = mu.
+    $
+    Pour calculer le moment d'ordre deux, on utilise
+    $k(k-1)/k! = 1/(k-2)!$ pour $k gt.eq 2$.
+    $
+      expect(X(X-1)) = e^(-mu) sum_(k=2)^oo frac(mu^k, (k-2)!)
+                       = mu^2 e^(-mu) e^mu = mu^2.
+    $
+    Comme $X^2 = X(X-1) + X$, la variance vaut
+    $ Var(X) = expect(X(X-1)) + expect(X) - [expect(X)]^2 = mu. $
+  ]
 ]
 
-// slides/Module_03/04_poisson.typ · pages 33
-#theorem(title: [Somme de variables de Poisson indépendantes], breakable: false)[
-  La loi de Poisson a deux propriétés importantes :
+// slides/Module_03/04_poisson.typ · page 32
+#figure(
+  image(
+    "../figures/chapitre-03/masses-loi-poisson.svg",
+    width: 410pt,
+    alt: "Deux fonctions de masse de Poisson aux mêmes échelles. Les traits pointillés marquent les moyennes, 5 à gauche et 10 à droite. La loi de moyenne 10 est plus étalée.",
+  ),
+  caption: [
+    Fonctions de masse pour $mu = 5$ et $mu = 10$, tracées aux mêmes
+    échelles. Les pointillés indiquent les moyennes. L'écart-type
+    $sqrt(mu)$ augmente avec $mu$.
+  ],
+)
 
-  #strong[Additivité :] \ Si $X_1\,dots.h\,X_n$ sont des v.a. indépendantes avec $X_i tilde.op "Poisson"\(mu_i\)$ et $Y = X_1 + dots.h + X_n$, alors $ Y tilde.op "Poisson"\(mu_1 + dots.h.c + mu_n\). $ #strong[Approximation de la binomiale :] \ Lorsque $n$ est grand et $p$ est petit (par exemple $n gt.eq 20$ et $p lt.eq 0\,05$), on peut approximer la loi $"Binomiale"\(n\,p\)$ par une loi $"Poisson"\(mu = n p\)$.
+// slides/Module_03/04_poisson.typ · page 33
+#block(breakable: true)[
+  #property(title: [Somme de variables de Poisson indépendantes])[
+    Soient $X_1, dots.h, X_m$ des variables indépendantes telles que
+    $X_i tilde.op "Poisson"\(mu_i\)$ pour tout $i$. Alors
+    $ X_1 + dots.h.c + X_m tilde.op "Poisson"\(mu_1 + dots.h.c + mu_m\). $
+  ]
 
-  Ex. : $X_1 tilde.op upright(P O I)\(2\)$, $X_2 tilde.op upright(P O I)\(3\)$ indépendantes $arrow.r.double X_1 + X_2 tilde.op upright(P O I)\(5\)$. \ Ex. : $upright(B I N)\(100\;0\,02\)approx "Poisson"\(mu = 2\)$. \ $"P"\(X = 0\)$ : $0\,98^100 = 0\,1326$ vs $e^(- 2) = 0\,1353$.
+  #proof[
+    Pour deux variables, si $mu_1$ et $mu_2$ sont strictement
+    positifs, on additionne les probabilités des couples
+    $(j, k-j)$ qui donnent une somme de $k$. L'indépendance et
+    le théorème du binôme donnent
+    $
+      prob(X_1 + X_2 = k)
+        &= sum_(j=0)^k prob(X_1 = j) prob(X_2 = k-j) \
+        &= frac(e^(-(mu_1+mu_2)), k!) sum_(j=0)^k binom(k, j) mu_1^j mu_2^(k-j) \
+        &= frac(e^(-(mu_1+mu_2)) (mu_1+mu_2)^k, k!).
+    $
+    Un paramètre nul correspond à une variable égale à $0$ avec
+    probabilité $1$. Pour $m$ variables, on applique le résultat
+    successivement à chaque somme partielle et à la variable
+    suivante, qui en est indépendante.
+  ]
+]
+
+// slides/Module_03/04_poisson.typ · pages 30 et 33
+#block(breakable: true)[
+  #theorem(title: [Loi des événements rares])[
+    Soit $X_n tilde.op "Binomiale"\(n, p_n\)$. Si, lorsque $n$ tend
+    vers l'infini, $p_n$ tend vers $0$ et $n p_n$ tend vers $mu > 0$,
+    alors, pour tout entier $k gt.eq 0$ fixé,
+    $ lim_(n arrow.r oo) prob(X_n = k) = frac(mu^k e^(-mu), k!). $
+  ]
+
+  #proof[
+    Pour $n$ assez grand pour que $n gt.eq k$ et $0 < p_n < 1$,
+    la fonction de masse binomiale se réécrit
+    $
+      prob(X_n = k) =
+        frac((n p_n)^k, k!)
+        ( product_(j=0)^(k-1) (1-j/n) )
+        (1-p_n)^n (1-p_n)^(-k).
+    $
+    Pour $k = 0$, le produit vide vaut $1$. Pour tout $k$ fixé,
+    le premier facteur tend vers $mu^k/k!$. Le produit et
+    $(1-p_n)^(-k)$ tendent vers $1$.
+
+    Enfin, $n ln(1-p_n) = n p_n frac(ln(1-p_n), p_n)$ tend vers
+    $-mu$, puisque $ln(1-u)/u$ tend vers $-1$ quand $u$ tend vers
+    $0$. Il s'ensuit que
+    $(1-p_n)^n arrow.r e^(-mu)$. En multipliant les limites,
+    on retrouve la masse de la loi de Poisson en $k$.
+  ]
+]
+
+Ce résultat motive l'approximation d'une loi binomiale de paramètres
+$n$ et $p$ par une loi de Poisson de paramètre $n p$. Comme repère,
+on peut envisager cette approximation si $n gt.eq 20$ et $p lt.eq 0.05$.
+La précision dépend de la probabilité recherchée. Par exemple, pour
+$n = 1000$ et $p = 0.002$, le paramètre vaut $2$.
+
+#example(title: [Approximer la probabilité d'aucun succès])[
+  On effectue $100$ essais indépendants dont chacun réussit avec
+  probabilité $0.02$. Soit $X$ le nombre de succès.
+
+  + Quelle loi de Poisson permet d'approximer la loi de $X$?
+
+    *Réponse.* Puisque $X tilde.op "Binomiale"\(100, 0.02\)$,
+    on prend $Y tilde.op "Poisson"\(2\)$, avec $mu = 100 times 0.02 = 2$.
+
+  + Que donne l'approximation de $prob(X = 0)$ et quelle est la
+    probabilité exacte?
+
+    *Réponse.* Avec la loi de Poisson, $prob(Y = 0) = e^(-2)
+    approx 0.1353$. Avec la loi binomiale, la probabilité exacte
+    est $prob(X = 0) = (1-0.02)^100 approx 0.1326$.
+]
+
+=== Processus de Poisson homogène
+
+// slides/Module_03/04_poisson.typ · page 30
+#definition(title: [Processus de Poisson homogène])[
+  On note $N(t)$ le nombre d'événements survenus après l'instant
+  initial et jusqu'à l'instant $t$ inclus, avec $N(0) = 0$.
+  Ce comptage suit un *processus de Poisson homogène* de taux
+  $lambda > 0$ s'il satisfait les deux conditions suivantes.
+
+  + *Loi du comptage.* Pour tout instant $s gt.eq 0$ et toute durée
+    $t > 0$, le nombre d'événements survenus après $s$ et jusqu'à
+    $s+t$ inclus suit la loi
+    $ N(s+t) - N(s) tilde.op "Poisson"\(lambda t\). $
+
+  + *Indépendance des comptages.* Les nombres d'événements comptés
+    sur des intervalles disjoints sont indépendants.
+]
+
+Le taux $lambda$ est le nombre moyen d'événements par unité de temps.
+Sur une durée $t$, le nombre moyen est $mu = lambda t$. Le processus
+est *homogène* parce que le taux est constant. Deux intervalles de
+même durée donnent donc la même loi de comptage, quelle que soit
+l'heure de départ. Le @chap-lois-continues relie ce modèle aux temps
+d'attente entre événements.
+
+#example(title: [Nombre d'appels reçus])[
+  Deux lignes téléphoniques reçoivent des appels selon des processus de
+  Poisson homogènes et indépendants, aux taux respectifs de $2$ et de
+  $3$ appels par heure.
+
+  + Sur la deuxième ligne, quelles sont les lois du nombre d'appels
+    de 9 h à 10 h, de 10 h à 11 h, puis de 9 h à 11 h?
+
+    *Réponse.* Chaque créneau d'une heure donne un comptage de loi
+    $"Poisson"\(3\)$. Les deux comptages sont indépendants, car les
+    créneaux sont disjoints. Sur l'intervalle de deux heures, le
+    nombre total d'appels suit la loi $"Poisson"\(6\)$, avec
+    $mu = 3 times 2 = 6$.
+
+  + Quelle est la loi du nombre total d'appels reçus sur les deux
+    lignes de 9 h à 10 h?
+
+    *Réponse.* Les deux comptages indépendants suivent des lois de
+    Poisson de paramètres $2$ et $3$. Leur somme suit donc une loi
+    de Poisson de paramètre $2 + 3 = 5$.
 ]
 
 == Choisir une loi selon le problème
 
-// slides/Module_03/05_exemples.typ · pages 35
-#example(title: [Quatre à six tirs avant le premier succès], breakable: false)[
-  Un chasseur a une chance sur 3 d'atteindre une cible à chaque balle qu'il tire, et ses résultats d'un tir à l'autre sont indépendants. Quelle est la probabilité qu'il lui faudra tirer 4, 5 ou 6 balles pour atteindre sa cible?
+Pour choisir une loi, on commence par définir la variable aléatoire.
+On précise ensuite ce qui est fixé dans l'expérience et ce qui peut
+varier. Pour les suites d'essais du tableau, les essais sont
+indépendants et la probabilité de succès $p$ est la même à chaque essai.
 
-  *Réponse.*
-
-  $X$ : nombre de tirs nécessaires pour atteindre la cible 1 fois. $X tilde.op upright(G acute(e) o m acute(e) t r i q u e)\(p = 1\/3\)$. On cherche $ "P"\(4 lt.eq X lt.eq 6\) & = "P"\(X = 4\)+ "P"\(X = 5\)+ "P"\(X = 6\)\
-   & = (2 / 3)^3 1 / 3 + (2 / 3)^4 1 / 3 + (2 / 3)^5 1 / 3\
-   & = 0\,0988 + 0\,0658 + 0\,0439\
-   & = 152 / 729 approx 0\,2085 . $
+#block(breakable: false)[
+  #table(
+    columns: (1.1fr, 1.6fr, 1.3fr),
+    table.header([Ce qui est fixé], [Ce que la variable mesure], [Loi et paramètres]),
+    [Un seul essai],
+    [L'indicateur de succès, qui vaut $1$ en cas de succès et $0$ sinon],
+    [Bernoulli, $p$],
+    [Le nombre d'essais $n$],
+    [Le nombre de succès obtenus],
+    [Binomiale, $n$ et $p$],
+    [Un succès à atteindre],
+    [Le nombre d'essais jusqu'au premier succès inclus],
+    [Géométrique, $p$],
+    [Le nombre de succès à atteindre $r$],
+    [Le nombre d'essais jusqu'au $r$-ième succès inclus],
+    [Binomiale négative, $r$ et $p$],
+    [Durée ou volume $t$],
+    [Le nombre d'événements selon un modèle de Poisson de taux constant $lambda$],
+    [Poisson, $mu = lambda t$],
+  )
 ]
 
-// slides/Module_03/05_exemples.typ · pages 36
-// slides/Module_03/05_exemples.typ · pages 37
-#example(title: [Nombre de tirs nécessaires pour atteindre les cibles])[
-  Chaque tir réussit avec une probabilité de $p = 1/3$, indépendamment des autres.
+Si la question porte sur un score, un revenu ou un coût, on exprime
+cette quantité en fonction de la variable de départ. On peut ensuite
+utiliser les propriétés de l'espérance et de la variance.
 
-  + Combien de tirs faut-il en moyenne pour une réussite?
+// slides/Module_03/05_exemples.typ · page 35
+#example(title: [Quatre à six tirs jusqu'au premier succès])[
+  Lors d'un exercice de tir sur cible, chaque tir atteint la cible avec
+  probabilité $1/3$, indépendamment des autres. On appelle *succès*
+  le fait d'atteindre la cible et on note $X$, le nombre de tirs jusqu'au
+  premier succès inclus.
 
-    *Réponse.* L'attente suit une loi géométrique, de moyenne $1/p = 3$.
+  Quelle est la probabilité que le premier succès survienne au
+  quatrième, au cinquième ou au sixième tir?
 
-  + Combien faut-il de tirs en moyenne pour cinq réussites?
+  *Réponse.* La variable $X$ suit une loi géométrique de paramètre
+  $p = 1/3$. Pour que le premier succès survienne au tir $k$, il faut
+  $k-1$ échecs suivis d'un succès. On additionne les masses aux trois
+  valeurs demandées.
+  $
+    prob(4 lt.eq X lt.eq 6)
+      = sum_(k=4)^6 (2/3)^(k-1) (1/3) 
+      = 8/81 + 16/243 + 32/729 = 152/729 approx 0.2085.
+  $
+]
 
-    *Réponse.* Le nombre $Y$ de tirs nécessaires suit une loi de Pascal
-    de paramètres $r = 5$ et $p = 1/3$. Son espérance est $r/p = 15$.
+// slides/Module_03/05_exemples.typ · pages 36–37
+#example(title: [Nombre de tirs jusqu'à un ou cinq succès])[
+  On reprend l'expérience précédente. On note $X$, le nombre de tirs
+  jusqu'au premier succès inclus et $Y$, le nombre de tirs jusqu'au
+  cinquième succès inclus.
 
-  + Quelle est la probabilité d'avoir besoin de plus de six tirs pour cinq réussites?
+  + Combien de tirs faut-il en moyenne pour atteindre la cible une fois?
 
-    *Réponse.* Les seules possibilités exclues sont $Y = 5$ et $Y = 6$.
+    *Réponse.* Comme $X tilde.op "Géométrique"\(1/3\)$, on a
+    $expect(X) = 1/(1/3) = 3$.
+
+  + Combien de tirs faut-il en moyenne pour obtenir cinq succès?
+
+    *Réponse.* Comme $Y tilde.op "NB"\(5, 1/3\)$, on a
+    $expect(Y) = 5/(1/3) = 15$.
+
+  + Quelle est la probabilité d'avoir besoin de plus de six tirs
+    pour obtenir cinq succès?
+
+    *Réponse.* Il faut au moins cinq tirs pour obtenir cinq succès.
+    L'événement $Y lt.eq 6$ regroupe donc $Y = 5$ et $Y = 6$. La
+    fonction de masse de la loi binomiale négative donne
     $
-    prob(Y > 6) &= 1 - binom(4, 4) (1/3)^5 - binom(5, 4) (1/3)^5 (2/3) \
-               &= 716/729 approx 0\,9822.
+      prob(Y > 6) &= 1 - prob(Y = 5) - prob(Y = 6) \
+        &= 1 - binom(4, 4) (1/3)^5 - binom(5, 4) (1/3)^5 (2/3) \
+        &= 716/729 approx 0.9822.
     $
 ]
 
-// slides/Module_03/05_exemples.typ · pages 38
-#example(title: [Score attendu à un examen à choix multiples], breakable: false)[
-  Un examen compte 20 questions à choix multiples, avec 5 choix de réponses à chacune des questions. Si on répond de façon complètement aléatoire aux 20 questions et que l'on reçoit 10 points pour une bonne réponse et $- 2$ points pour une mauvaise réponse, quel est notre score attendu à cet examen?
+// slides/Module_03/05_exemples.typ · page 38
+#example(title: [Score attendu à un examen à choix multiples])[
+  Un examen comporte $20$ questions. Chacune propose cinq choix dont
+  un seul est correct. On choisit une réponse au hasard pour chaque
+  question, indépendamment des autres. Une bonne réponse rapporte
+  $10$ points et une mauvaise réponse retire $2$ points.
 
-  *Réponse.*
+  Quel score obtient-on en moyenne?
 
-  $X$ : nombre de bonnes réponses. $X tilde.op upright(B I N)\(n = 20\;p = 1\/5\)$. $"E"\[X\]= n p = 20 dot.op 1\/5 = 4$. \ $Y$ : score. $Y = 10 X - 2\(20 - X\)= 12 X - 40$. $ "E"\[Y\]= "E"\[12 X - 40\]= 12 "E"\[X\]- 40 = 12 dot.op 4 - 40 = 8 upright(" points") . $
+  *Réponse.* Le nombre $X$ de bonnes réponses suit la loi
+  $"Binomiale"\(20, 1/5\)$, donc $expect(X) = 20 times 1/5 = 4$.
+  Il y a $20-X$ mauvaises réponses et le score vaut
+  $ S = 10 X - 2(20-X) = 12 X - 40. $
+  Par linéarité de l'espérance, $expect(S) = 12 times 4 - 40 = 8$ points.
 ]
 
-// slides/Module_03/05_exemples.typ · pages 39
-#example(title: [Nombre de bulles d'air dans le béton], breakable: false)[
-  Le nombre de bulles d'air dans le béton suit une loi de Poisson de moyenne
-  une bulle par $10 med upright("m")^3$. On note $X$ le nombre de bulles
-  dans un pavé de $20 med upright("m")^3$.
+// slides/Module_03/05_exemples.typ · page 39
+#example(title: [Nombre de bulles d'air dans le béton])[
+  On modélise le nombre de bulles dans un volume fixé de béton par
+  une loi de Poisson, avec une moyenne d'une bulle par
+  $10 thin upright("m")^3$. Soit $X$ le nombre de bulles dans un pavé
+  de $20 thin upright("m")^3$.
+
+  + Quel est le nombre moyen de bulles dans ce pavé?
+
+    *Réponse.* Le volume correspond à deux fois $10 thin upright("m")^3$.
+    Le paramètre de la loi de Poisson est donc $mu = 1/10 times 20 = 2$
+    et $expect(X) = 2$ bulles.
 
   + Quelle est la probabilité que le pavé contienne au moins une bulle?
 
-    *Réponse.* Le volume est deux fois plus grand et $X$ suit une loi de
-    Poisson de moyenne 2. Ainsi $prob(X >= 1) = 1 - e^(-2) approx 0\,8647$.
-
-  + Combien de bulles attend-on en moyenne?
-
-    *Réponse.* La moyenne est de 2 bulles.
+    *Réponse.* L'événement complémentaire est l'absence de bulles.
+    Pour $X tilde.op "Poisson"\(2\)$,
+    $ prob(X gt.eq 1) = 1 - prob(X = 0) = 1 - e^(-2) approx 0.8647. $
 ]
 
-// slides/Module_03/05_exemples.typ · pages 40
-#example(title: [Revenu pour un contrat et ses options], breakable: false)[
-  Une firme d'informaticiens est engagée pour concevoir un logiciel de prise en rendez-vous . Elle sera payée 25 000\$ pour ce travail, plus un bonus de 5 000\$ si le logiciel est terminé à la date prévue. Quelle est la moyenne et la variance des revenus de cette compagnie pour ce contrat si la probabilité de terminer dans les temps est de 20%?
+// slides/Module_03/05_exemples.typ · page 40
+#example(title: [Revenu d'un contrat avec une prime])[
+  Une entreprise reçoit $25 thin 000$ dollars pour développer un
+  logiciel de prise de rendez-vous. Si elle termine à temps, elle
+  reçoit une prime de $5 thin 000$ dollars. La probabilité de terminer
+  à temps est de $0.2$.
 
-  *Réponse.* Rappel : $"E"\[a X + b\]= a "E"\[X\]+ b$, $"V"\[a X + b\]= a^2 "V"\[X\]$. \ $X$ : contrat terminé à temps ($X = 1$ si oui, 0 sinon). $X tilde.op "Bernoulli"\(p = 0\,2\)$, $"E"\[X\]= 0\,2$, $"V"\[X\]= 0\,2 dot.op 0\,8 = 0\,16$. \ $Y$ : revenus (\$). $Y = 25 thin 000 + 5 thin 000 X$. $ "E"\[Y\] & = 25 thin 000 + 5 thin 000 "E"\[X\]= 25 thin 000 + 5 thin 000 dot.op 0\,2 = 26 thin 000 med upright("$")\,\
-  "V"\[Y\] & = "V"\[25 thin 000 + 5 thin 000 X\]= 5 thin 000^2 "V"\[X\]\
-   & = 25 dot.op 10^6 dot.op 0\,16 = 4 thin 000 thin 000 med upright("$")^2 . $
+  Quelles sont l'espérance et la variance du revenu?
+
+  *Réponse.* Soit $X$ l'indicateur que le logiciel est terminé à temps.
+  Comme $X tilde.op "Bernoulli"\(0.2\)$, son espérance est $0.2$ et sa
+  variance vaut $0.2 times 0.8 = 0.16$. Le revenu en dollars est
+  $R = 25 thin 000 + 5 thin 000 X$. Ainsi,
+  $
+    expect(R) &= 25 thin 000 + 5 thin 000 times 0.2 = 26 thin 000, \
+    Var(R) &= (5 thin 000)^2 times 0.16 = 4 thin 000 thin 000.
+  $
 ]
 
-// slides/Module_03/05_exemples.typ · pages 41
-#example(title: [Nombre de piles en dix lancers], breakable: false)[
-  On lance dix fois une pièce équilibrée. Les lancers sont indépendants et
-  le nombre $X$ de piles suit une loi binomiale de paramètres 10 et $1/2$.
+// slides/Module_03/05_exemples.typ · page 41
+#example(title: [Nombre de piles en dix lancers])[
+  On effectue dix lancers indépendants d'une pièce équilibrée.
+  Le nombre $X$ de fois où la pièce donne pile suit la loi
+  $"Binomiale"\(10, 1/2\)$.
 
   + Quelles sont l'espérance et la variance de $X$?
 
-    *Réponse.* $expect(X) = 10 times 1/2 = 5$ et $Var(X) = 10 times (1/2)^2 = 2\,5$.
+    *Réponse.* Avec $n = 10$ et $p = 0.5$, on obtient
+    $expect(X) = 10 times 0.5 = 5$ et
+    $Var(X) = 10 times 0.5 times 0.5 = 2.5$.
 
   + Quelle est la probabilité d'obtenir exactement deux piles?
 
-    *Réponse.* $prob(X = 2) = binom(10, 2) (1/2)^10 = 45/1024 approx 0\,0439$.
+    *Réponse.* On choisit les deux lancers qui donnent pile parmi les dix.
+    $
+      prob(X = 2) = binom(10, 2) (1/2)^2 (1/2)^8
+                  = 45/1024 approx 0.0439.
+    $
 
   + Quelle est la probabilité d'obtenir au moins deux piles?
 
-    *Réponse.* $prob(X >= 2) = 1 - prob(X = 0) - prob(X = 1)
-    = 1 - 11/1024 approx 0\,9893$.
+    *Réponse.* Il y a une suite sans pile et dix suites où pile
+    apparaît une seule fois. Par complément,
+    $
+      prob(X gt.eq 2) = 1 - (1 + 10) (1/2)^10 = 1013/1024 approx 0.9893.
+    $
 ]
 
-// slides/Module_03/05_exemples.typ · pages 42
-#example(title: [Coût des entrevues jusqu'à deux embauches], breakable: false)[
-  Une entreprise doit faire passer des entrevues jusqu'à l'embauche de 2 nouveaux employés. Chaque entrevue résulte en une embauche avec probabilité de 25% et les décisions prise à chacune des entrevues sont indépendantes. Une entrevue résultant en une embauche coûte 500\$ et une entrevue ne résultant pas en une embauche coûte 100\$. Quels sont l'espérance et l'écart-type du coût total des entrevues?
+// slides/Module_03/05_exemples.typ · page 42
+#example(title: [Coût des entrevues jusqu'à deux embauches])[
+  Une entreprise fait passer des entrevues jusqu'à embaucher deux
+  personnes. Chaque entrevue débouche sur une embauche avec une
+  probabilité de $1/4$, indépendamment des autres. Une entrevue coûte
+  $500$ dollars si elle mène à une embauche et $100$ dollars sinon.
+  Soit $X$ le nombre total d'entrevues.
 
-  *Réponse.*
+  + Comment exprimer le coût total $C$ en fonction de $X$?
 
-  $X$ : nombre d'entrevues. $X tilde.op "NB"\(r = 2\;p = 1\/4\)$. $ "E"\[X\]= r\/p = frac(2, 1\/4) = 8\,#h(2em) "V"\[X\]= frac(r\(1 - p\), p^2) = frac(2 dot.op 3\/4, 1\/16) = 24 . $ $Y$ : coût total (\$). $Y = 2 dot.op 500 + 100\(X - 2\)= 800 + 100 X$. $ "E"\[Y\] & = 800 + 100 "E"\[X\]= 1 thin 600 med upright("$")\,\
-  "V"\[Y\] & = 100^2 "V"\[X\]= 240 thin 000 med upright("$")^2\,\
-  sigma_Y & = sqrt("V"\[Y\]) approx 489\,90 med upright("$") . $
-]
+    *Réponse.* Les deux entrevues qui mènent à une embauche coûtent
+    $500$ dollars chacune et les $X-2$ autres, $100$ dollars chacune.
+    Le coût total vaut $C = 2 times 500 + 100(X-2) = 800 + 100 X$.
 
-// slides/Module_03/05_exemples.typ · pages 45
-#text(size: 10pt)[
-  Le support d'origine a été rédigé avec Beamer et une classe fournie par Jérôme Soucy. Les diapositives sont adaptées des diapositives créées par Anne-Sophie Charest pour le cours STT-1000. Les graphiques proviennent de ces mêmes diapositives.
+  + Quels sont l'espérance et l'écart-type du coût total?
+
+    *Réponse.* La loi $"NB"\(2, 0.25\)$ donne
+    $expect(X) = 2/0.25 = 8$ et
+    $Var(X) = frac(2 times 0.75, 0.25^2) = 24$.
+    L'espérance et l'écart-type du coût en dollars sont donc
+    $
+      expect(C) = 800 + 100 times 8 = 1 thin 600, quad
+      sigma_C = 100 sqrt(24) approx 489.90.
+    $
 ]

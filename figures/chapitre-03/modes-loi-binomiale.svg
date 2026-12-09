@@ -1,0 +1,103 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 660 230">
+  <!-- Masses calculées à partir des lois binomiales de paramètres (10, 0.5) et (10, 0.8). -->
+  <g transform="translate(0 0)">
+    <rect x="1" y="1" width="318" height="228" rx="4" fill="#fff" stroke="#dce3e7"/>
+    <path d="M58 140.8H303 M58 104.6H303 M58 68.4H303"
+      fill="none" stroke="#dae2e6" stroke-width="1.2"/>
+    <path d="M58 54V177H303 M53 177H58 M53 140.8H58
+             M53 104.6H58 M53 68.4H58 M70 177v5 M92.1 177v5 M114.2 177v5 M136.3 177v5 M158.4 177v5 M180.5 177v5 M202.6 177v5 M224.7 177v5 M246.8 177v5 M268.9 177v5 M291 177v5"
+      fill="none" stroke="#465760" stroke-width="1.4"/>
+    <path d="M70 177V176.65 M92.1 177V173.46 M114.2 177V161.09 M136.3 177V134.58 M158.4 177V102.76 M202.6 177V102.76 M224.7 177V134.58 M246.8 177V161.09 M268.9 177V173.46 M291 177V176.65"
+      fill="none" stroke="#6c8795" stroke-width="2"/>
+    <g fill="#6c8795">
+      <circle cx="70" cy="176.65" r="2.7"/>
+      <circle cx="92.1" cy="173.46" r="2.7"/>
+      <circle cx="114.2" cy="161.09" r="2.7"/>
+      <circle cx="136.3" cy="134.58" r="2.7"/>
+      <circle cx="158.4" cy="102.76" r="2.7"/>
+      <circle cx="202.6" cy="102.76" r="2.7"/>
+      <circle cx="224.7" cy="134.58" r="2.7"/>
+      <circle cx="246.8" cy="161.09" r="2.7"/>
+      <circle cx="268.9" cy="173.46" r="2.7"/>
+      <circle cx="291" cy="176.65" r="2.7"/>
+    </g>
+    <path d="M180.5 177V87.91" fill="none" stroke="#165b72" stroke-width="3"/>
+    <circle cx="180.5" cy="87.91" r="4.8" fill="#165b72"/>
+    <g fill="#24313a" font-family="Helvetica, Arial, sans-serif">
+      <text x="22" y="28" font-size="18" font-weight="bold">Probabilité de succès <tspan font-style="italic">p</tspan> = 0.5</text>
+      <text x="58" y="48" font-size="16" font-style="italic">p<tspan dy="3" font-size="11">X</tspan><tspan dy="-3">(k)</tspan></text>
+      <g text-anchor="end" font-size="15">
+        <text x="47" y="182">0</text>
+        <text x="47" y="145.8">0.1</text>
+        <text x="47" y="109.6">0.2</text>
+        <text x="47" y="73.4">0.3</text>
+      </g>
+      <text x="180.5" y="76.91" text-anchor="middle" font-size="16"
+        font-weight="bold" fill="#165b72">Mode 5</text>
+      <g text-anchor="middle" font-size="15">
+        <text x="70" y="200">0</text>
+        <text x="92.1" y="200">1</text>
+        <text x="114.2" y="200">2</text>
+        <text x="136.3" y="200">3</text>
+        <text x="158.4" y="200">4</text>
+        <text x="180.5" y="200">5</text>
+        <text x="202.6" y="200">6</text>
+        <text x="224.7" y="200">7</text>
+        <text x="246.8" y="200">8</text>
+        <text x="268.9" y="200">9</text>
+        <text x="291" y="200">10</text>
+        <text x="180" y="220">Nombre de succès <tspan font-style="italic">k</tspan></text>
+      </g>
+    </g>
+  </g>
+  <g transform="translate(340 0)">
+    <rect x="1" y="1" width="318" height="228" rx="4" fill="#fff" stroke="#dce3e7"/>
+    <path d="M58 140.8H303 M58 104.6H303 M58 68.4H303"
+      fill="none" stroke="#dae2e6" stroke-width="1.2"/>
+    <path d="M58 54V177H303 M53 177H58 M53 140.8H58
+             M53 104.6H58 M53 68.4H58 M70 177v5 M92.1 177v5 M114.2 177v5 M136.3 177v5 M158.4 177v5 M180.5 177v5 M202.6 177v5 M224.7 177v5 M246.8 177v5 M268.9 177v5 M291 177v5"
+      fill="none" stroke="#465760" stroke-width="1.4"/>
+    <path d="M70 177V177 M92.1 177V177 M114.2 177V176.97 M136.3 177V176.72 M158.4 177V175.01 M180.5 177V167.43 M202.6 177V145.11 M224.7 177V104.12 M268.9 177V79.83 M291 177V138.13"
+      fill="none" stroke="#6c8795" stroke-width="2"/>
+    <g fill="#6c8795">
+      <circle cx="70" cy="177" r="2.7"/>
+      <circle cx="92.1" cy="177" r="2.7"/>
+      <circle cx="114.2" cy="176.97" r="2.7"/>
+      <circle cx="136.3" cy="176.72" r="2.7"/>
+      <circle cx="158.4" cy="175.01" r="2.7"/>
+      <circle cx="180.5" cy="167.43" r="2.7"/>
+      <circle cx="202.6" cy="145.11" r="2.7"/>
+      <circle cx="224.7" cy="104.12" r="2.7"/>
+      <circle cx="268.9" cy="79.83" r="2.7"/>
+      <circle cx="291" cy="138.13" r="2.7"/>
+    </g>
+    <path d="M246.8 177V67.68" fill="none" stroke="#165b72" stroke-width="3"/>
+    <circle cx="246.8" cy="67.68" r="4.8" fill="#165b72"/>
+    <g fill="#24313a" font-family="Helvetica, Arial, sans-serif">
+      <text x="22" y="28" font-size="18" font-weight="bold">Probabilité de succès <tspan font-style="italic">p</tspan> = 0.8</text>
+      <text x="58" y="48" font-size="16" font-style="italic">p<tspan dy="3" font-size="11">X</tspan><tspan dy="-3">(k)</tspan></text>
+      <g text-anchor="end" font-size="15">
+        <text x="47" y="182">0</text>
+        <text x="47" y="145.8">0.1</text>
+        <text x="47" y="109.6">0.2</text>
+        <text x="47" y="73.4">0.3</text>
+      </g>
+      <text x="246.8" y="56.68" text-anchor="middle" font-size="16"
+        font-weight="bold" fill="#165b72">Mode 8</text>
+      <g text-anchor="middle" font-size="15">
+        <text x="70" y="200">0</text>
+        <text x="92.1" y="200">1</text>
+        <text x="114.2" y="200">2</text>
+        <text x="136.3" y="200">3</text>
+        <text x="158.4" y="200">4</text>
+        <text x="180.5" y="200">5</text>
+        <text x="202.6" y="200">6</text>
+        <text x="224.7" y="200">7</text>
+        <text x="246.8" y="200">8</text>
+        <text x="268.9" y="200">9</text>
+        <text x="291" y="200">10</text>
+        <text x="180" y="220">Nombre de succès <tspan font-style="italic">k</tspan></text>
+      </g>
+    </g>
+  </g>
+</svg>
