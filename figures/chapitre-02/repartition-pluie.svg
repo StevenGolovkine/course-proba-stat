@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 274">
+  <rect x="1" y="1" width="598" height="272" rx="4" fill="#fff" stroke="#dce3e7"/>
+
+  <!-- Repères des seuils et asymptote à 1 -->
+  <path d="M60 38H464 M60 147.18H464 M60 104.22H464 M60 78.16H276.5
+           M161.5 147.18V230 M219 104.22V230 M276.5 78.16V230"
+    fill="none" stroke="#8799a3" stroke-width="1.4" stroke-dasharray="4 4"/>
+
+  <!-- Axes et graduations -->
+  <path d="M60 35V230H449 M54 38H60 M54 147.18H60 M54 104.22H60
+           M54 78.16H60 M54 218H60 M104 230V236 M161.5 230V236 M219 230V236 M276.5 230V236 M334 230V236 M391.5 230V236 M449 230V236"
+    fill="none" stroke="#465760" stroke-width="1.4"/>
+  <g fill="#24313a" font-family="Helvetica, Arial, sans-serif" font-size="15">
+    <text x="60" y="24" font-size="16">Probabilité cumulée <tspan font-style="italic">F(x)</tspan></text>
+    <g text-anchor="end">
+      <text x="48" y="43">1</text>
+      <text x="48" y="83.16">0.777</text>
+      <text x="48" y="109.22">0.632</text>
+      <text x="48" y="152.18">0.393</text>
+      <text x="48" y="223">0</text>
+    </g>
+    <g text-anchor="middle">
+      <text x="104" y="250">0</text>
+      <text x="161.5" y="250">5</text>
+      <text x="219" y="250">10</text>
+      <text x="276.5" y="250">15</text>
+      <text x="334" y="250">20</text>
+      <text x="391.5" y="250">25</text>
+      <text x="449" y="250">30</text>
+      <text x="255" y="267">Quantité de pluie <tspan font-style="italic">x</tspan> (mm)</text>
+    </g>
+  </g>
+
+  <!-- Fonction nulle pour x < 0, puis F(x) = 1 − exp(−x/10) -->
+  <path d="M60 218H104 L109.75 209.22 115.50 200.87 121.25 192.93 127.00 185.37 132.75 178.18 138.50 171.35
+           144.25 164.84 150.00 158.66 155.75 152.77 161.50 147.18 167.25 141.85 173.00 136.79
+           178.75 131.97 184.50 127.39 190.25 123.03 196.00 118.88 201.75 114.93 207.50 111.18
+           213.25 107.61 219.00 104.22 224.75 100.99 230.50 97.92 236.25 94.99 242.00 92.21
+           247.75 89.57 253.50 87.06 259.25 84.66 265.00 82.39 270.75 80.22 276.50 78.16
+           282.25 76.20 288.00 74.34 293.75 72.57 299.50 70.88 305.25 69.28 311.00 67.75
+           316.75 66.30 322.50 64.92 328.25 63.61 334.00 62.36 339.75 61.17 345.50 60.04
+           351.25 58.97 357.00 57.94 362.75 56.97 368.50 56.05 374.25 55.17 380.00 54.33
+           385.75 53.53 391.50 52.78 397.25 52.05 403.00 51.37 408.75 50.72 414.50 50.10
+           420.25 49.51 426.00 48.95 431.75 48.41 437.50 47.90 443.25 47.42 449.00 46.96"
+    fill="none" stroke="#165b72" stroke-width="3" stroke-linejoin="round"/>
+  <g fill="#165b72">
+    <circle cx="161.5" cy="147.18" r="4.8"/>
+    <circle cx="219" cy="104.22" r="4.8"/>
+    <circle cx="276.5" cy="78.16" r="4.8"/>
+  </g>
+
+  <!-- Écarts de probabilité pour les questions 3 et 4 -->
+  <path d="M464 38H473V104.22H464 M473 104.22V147.18H464"
+    fill="none" stroke="#655080" stroke-width="1.7"/>
+  <g fill="#523e6d" font-family="Helvetica, Arial, sans-serif" font-size="16">
+    <text x="482" y="76.11">1 − <tspan font-style="italic">F</tspan>(10)</text>
+    <text x="482" y="130.70"><tspan font-style="italic">F</tspan>(10) − <tspan font-style="italic">F</tspan>(5)</text>
+  </g>
+</svg>

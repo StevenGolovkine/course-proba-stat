@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 660 228">
+  <g fill="#fff" stroke="#dce3e7">
+    <rect x="1" y="1" width="318" height="226" rx="4"/>
+    <rect x="341" y="1" width="318" height="226" rx="4"/>
+  </g>
+
+  <!-- Même échelle verticale dans les deux panneaux -->
+  <g fill="none" stroke="#a9b8c1" stroke-width="1.2" stroke-dasharray="4 4">
+    <path d="M54 56H305 M54 122H111 M54 144H179 M54 166H247"/>
+    <path d="M394 56H645 M394 78H587 M394 122H519
+             M451 122V198 M519 78V198 M587 56V198"/>
+  </g>
+  <path d="M54 188H305 M394 188H645" fill="none" stroke="#dae2e6"/>
+
+  <g fill="none" stroke="#465760" stroke-width="1.4">
+    <path d="M54 48V198H305 M48 56H54 M48 122H54 M48 144H54 M48 166H54 M48 188H54
+             M111 198V204 M179 198V204 M247 198V204"/>
+    <path d="M394 48V198H645 M388 56H394 M388 78H394 M388 122H394 M388 188H394
+             M451 198V204 M519 198V204 M587 198V204"/>
+  </g>
+  <g fill="#24313a" font-family="Helvetica, Arial, sans-serif" font-size="16">
+    <text x="54" y="30">Fonction de masse <tspan font-style="italic">p<tspan dy="3" font-size="11">W</tspan><tspan dy="-3">(w)</tspan></tspan></text>
+    <text x="394" y="30">Fonction de répartition <tspan font-style="italic">F<tspan dy="3" font-size="11">W</tspan><tspan dy="-3">(w)</tspan></tspan></text>
+    <g text-anchor="end">
+      <text x="43" y="61">1</text>
+      <text x="43" y="127">1/2</text>
+      <text x="43" y="149">1/3</text>
+      <text x="43" y="171">1/6</text>
+      <text x="43" y="193">0</text>
+      <text x="383" y="61">1</text>
+      <text x="383" y="83">5/6</text>
+      <text x="383" y="127">1/2</text>
+      <text x="383" y="193">0</text>
+    </g>
+    <g text-anchor="middle">
+      <text x="111" y="220">10</text>
+      <text x="179" y="220">20</text>
+      <text x="247" y="220">30</text>
+      <text x="451" y="220">10</text>
+      <text x="519" y="220">20</text>
+      <text x="587" y="220">30</text>
+    </g>
+    <text x="293" y="220" font-style="italic">w</text>
+    <text x="633" y="220" font-style="italic">w</text>
+  </g>
+
+  <!-- Masses ponctuelles -->
+  <path d="M111 188V122 M179 188V144 M247 188V166"
+    fill="none" stroke="#165b72" stroke-width="3"/>
+  <g fill="#165b72">
+    <circle cx="111" cy="122" r="5.5"/>
+    <circle cx="179" cy="144" r="5.5"/>
+    <circle cx="247" cy="166" r="5.5"/>
+  </g>
+
+  <!-- Paliers, limites à gauche et valeurs aux sauts -->
+  <path d="M408 188H451 M451 122H519 M519 78H587 M587 56H634"
+    fill="none" stroke="#165b72" stroke-width="3"/>
+  <path d="M400 188L411 182.5V193.5Z M642 56L631 50.5V61.5Z" fill="#165b72"/>
+  <g fill="#fff" stroke="#165b72" stroke-width="2.6">
+    <circle cx="451" cy="188" r="4.8"/>
+    <circle cx="519" cy="122" r="4.8"/>
+    <circle cx="587" cy="78" r="4.8"/>
+  </g>
+  <g fill="#165b72">
+    <circle cx="451" cy="122" r="5.6"/>
+    <circle cx="519" cy="78" r="5.6"/>
+    <circle cx="587" cy="56" r="5.6"/>
+  </g>
+</svg>
