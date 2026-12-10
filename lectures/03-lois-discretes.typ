@@ -74,7 +74,7 @@ Pour vérifier l'indépendance de deux variables discrètes, on peut
 comparer la loi de l'une avant et après avoir observé l'autre.
 
 // slides/Module_03/01_introduction_bernoulli.typ · pages 5
-#example(title: [Indépendance d'un dé et d'une pièce], breakable: false)[
+#example(title: [Indépendance d'un dé et d'une pièce], breakable: true)[
   On lance un dé équilibré à six faces et une pièce équilibrée. On
   suppose que les douze couples de résultats sont équiprobables. Soit
   $X$ le numéro obtenu au dé. La variable $Y$ vaut $1$ si la pièce donne

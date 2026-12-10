@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 660 230">
+  <title>Lois de la valeur d’un tirage et de la somme de deux tirages</title>
+  <g transform="translate(0 0)">
+    <rect x="1" y="1" width="318" height="228" rx="4" fill="#fff" stroke="#dce3e7"/>
+    <path d="M59 141.04H302 M59 105.07H302 M59 69.11H302" fill="none" stroke="#dce3e7" stroke-width="1.2"/>
+    <path d="M59 54V177H302 M54 177H59 M54 141.04H59 M54 105.07H59 M54 69.11H59
+             M79.25 177v5 M119.75 177v5 M160.25 177v5 M200.75 177v5 M241.25 177v5 M281.75 177v5" fill="none" stroke="#465760" stroke-width="1.4"/>
+    <path d="M79.25 177V69.11 M119.75 177V69.11 M160.25 177V69.11" fill="none" stroke="#165b72" stroke-width="2.7"/>
+    <g fill="#165b72">
+      <circle cx="79.25" cy="69.11" r="4.1"/>
+      <circle cx="119.75" cy="69.11" r="4.1"/>
+      <circle cx="160.25" cy="69.11" r="4.1"/>
+    </g>
+    <g fill="#24313a" font-family="Helvetica, Arial, sans-serif">
+      <text x="22" y="28" font-size="18" font-weight="bold">Un tirage</text>
+      <text x="59" y="48" font-size="16">P(X₁ = x)</text>
+      <g text-anchor="end" font-size="15">
+        <text x="48" y="182">0</text>
+        <text x="48" y="146.04">1/9</text>
+        <text x="48" y="110.07">2/9</text>
+        <text x="48" y="74.11">1/3</text>
+      </g>
+      <g text-anchor="middle" font-size="15">
+        <text x="79.25" y="200">1</text>
+        <text x="119.75" y="200">2</text>
+        <text x="160.25" y="200">3</text>
+        <text x="200.75" y="200">4</text>
+        <text x="241.25" y="200">5</text>
+        <text x="281.75" y="200">6</text>
+        <text x="180" y="220">Valeur tirée x</text>
+      </g>
+    </g>
+  </g>
+  <g transform="translate(340 0)">
+    <rect x="1" y="1" width="318" height="228" rx="4" fill="#fff" stroke="#dce3e7"/>
+    <path d="M59 141.04H302 M59 105.07H302 M59 69.11H302" fill="none" stroke="#dce3e7" stroke-width="1.2"/>
+    <path d="M59 54V177H302 M54 177H59 M54 141.04H59 M54 105.07H59 M54 69.11H59
+             M79.25 177v5 M119.75 177v5 M160.25 177v5 M200.75 177v5 M241.25 177v5 M281.75 177v5" fill="none" stroke="#465760" stroke-width="1.4"/>
+    <path d="M119.75 177V141.04 M160.25 177V105.07 M200.75 177V69.11 M241.25 177V105.07 M281.75 177V141.04" fill="none" stroke="#165b72" stroke-width="2.7"/>
+    <g fill="#165b72">
+      <circle cx="119.75" cy="141.04" r="4.1"/>
+      <circle cx="160.25" cy="105.07" r="4.1"/>
+      <circle cx="200.75" cy="69.11" r="4.1"/>
+      <circle cx="241.25" cy="105.07" r="4.1"/>
+      <circle cx="281.75" cy="141.04" r="4.1"/>
+    </g>
+    <g fill="#24313a" font-family="Helvetica, Arial, sans-serif">
+      <text x="22" y="28" font-size="18" font-weight="bold">Deux tirages</text>
+      <text x="59" y="48" font-size="16">P(S₂ = s)</text>
+      <g text-anchor="end" font-size="15">
+        <text x="48" y="182">0</text>
+        <text x="48" y="146.04">1/9</text>
+        <text x="48" y="110.07">2/9</text>
+        <text x="48" y="74.11">1/3</text>
+      </g>
+      <g text-anchor="middle" font-size="15">
+        <text x="79.25" y="200">1</text>
+        <text x="119.75" y="200">2</text>
+        <text x="160.25" y="200">3</text>
+        <text x="200.75" y="200">4</text>
+        <text x="241.25" y="200">5</text>
+        <text x="281.75" y="200">6</text>
+        <text x="180" y="220">Somme s</text>
+      </g>
+    </g>
+  </g>
+</svg>

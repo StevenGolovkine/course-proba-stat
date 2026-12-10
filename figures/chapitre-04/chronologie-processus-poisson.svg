@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 254">
+  <title>Comptage et temps d’attente dans un processus de Poisson</title>
+  <desc>Six événements sont représentés. Quatre se produisent entre les instants 0 et 5 et le cinquième arrive après 5. Trois segments relient l’origine aux instants 5, T₁ et T₅.</desc>
+  <rect x="1" y="1" width="698" height="252" rx="5" fill="#fff" stroke="#dce3e7"/>
+
+  <!-- Axe à 60 unités graphiques par unité de temps, avec origine en x = 48. -->
+  <path d="M48 63H478 M472 58L478 63L472 68
+           M48 63v7 M108 63v7 M168 63v7 M228 63v7
+           M288 63v7 M348 63v7 M408 63v7 M468 63v7"
+    fill="none" stroke="#465760" stroke-width="1.7"/>
+  <g font-family="Helvetica, Arial, sans-serif" fill="#24313a">
+    <text x="488" y="68" font-size="16">Temps <tspan font-style="italic">t</tspan></text>
+    <g font-size="15" text-anchor="middle">
+      <text x="48" y="88">0</text>
+      <text x="108" y="88">1</text>
+      <text x="168" y="88">2</text>
+      <text x="228" y="88">3</text>
+      <text x="288" y="88">4</text>
+      <text x="348" y="88" fill="#165b72" font-weight="bold">5</text>
+      <text x="408" y="88">6</text>
+      <text x="468" y="88">7</text>
+    </g>
+  </g>
+
+  <!-- Événements aux instants 0.9, 2.15, 3, 4.1, 5.7 et 6.55. -->
+  <g stroke="#fff" stroke-width="1.6" fill="#165b72">
+    <circle cx="102" cy="63" r="5.6"/>
+    <circle cx="177" cy="63" r="5.6"/>
+    <circle cx="228" cy="63" r="5.6"/>
+    <circle cx="294" cy="63" r="5.6"/>
+    <circle cx="390" cy="63" r="5.6" fill="#654682"/>
+    <circle cx="441" cy="63" r="5.6" fill="#708590"/>
+  </g>
+  <g fill="#24313a" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="15">
+    <text x="102" y="46">1<tspan dy="-4" font-size="10">er</tspan></text>
+    <text x="177" y="46">2<tspan dy="-4" font-size="10">e</tspan></text>
+    <text x="228" y="46">3<tspan dy="-4" font-size="10">e</tspan></text>
+    <text x="294" y="46">4<tspan dy="-4" font-size="10">e</tspan></text>
+    <text x="390" y="46">5<tspan dy="-4" font-size="10">e</tspan></text>
+  </g>
+
+  <g fill="none" stroke="#a5b2ba" stroke-width="1.2" stroke-dasharray="3 4">
+    <path d="M48 94V222 M348 94V118"/>
+    <path d="M102 70V169 M390 70V222"/>
+  </g>
+  <g fill="none" stroke-width="2.8">
+    <path d="M48 118H348 M48 111V125 M348 111V125" stroke="#165b72"/>
+    <path d="M48 169H102 M48 162V176 M102 162V176" stroke="#a34e25"/>
+    <path d="M48 222H390 M48 215V229 M390 215V229" stroke="#654682"/>
+  </g>
+
+  <g font-family="Helvetica, Arial, sans-serif" font-size="16">
+    <g fill="#165b72">
+      <text x="480" y="114" font-weight="bold">Comptage sur 5 unités</text>
+      <text x="480" y="134"><tspan font-style="italic">N</tspan>(5) ∼ Poisson(5λ)</text>
+    </g>
+    <g fill="#a34e25">
+      <text x="480" y="165" font-weight="bold">Attente du 1<tspan dy="-4" font-size="11">er</tspan><tspan dy="4"> événement</tspan></text>
+      <text x="480" y="185"><tspan font-style="italic">T</tspan>₁ ∼ Exp(λ)</text>
+    </g>
+    <g fill="#654682">
+      <text x="480" y="218" font-weight="bold">Attente du 5<tspan dy="-4" font-size="11">e</tspan><tspan dy="4"> événement</tspan></text>
+      <text x="480" y="238"><tspan font-style="italic">T</tspan>₅ ∼ Gamma(5, λ)</text>
+    </g>
+  </g>
+</svg>

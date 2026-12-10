@@ -1,604 +1,1465 @@
 #import "../styles/notes.typ": *
-#import "../styles/lecture-assets.typ": illustration, fit-table, fit-equation
+#import "../styles/lecture-assets.typ": fit-table, fit-equation
 
-// Contenu repris des diapositives et de leurs notes pédagogiques.
-// Source : slides/Module_04/cours.typ ; apparitions intermédiaires regroupées.
+// Contenu repris des diapositives de slides/Module_04/cours.typ.
 
 #show table: fit-table
 #show math.equation.where(block: true): fit-equation
 #show heading.where(level: 2): block.with(sticky: true)
 #show heading.where(level: 3): block.with(sticky: true)
 
-= Quelques lois de probabilité continues et théorème central limite <chap-lois-continues>
+= Lois de probabilité continues <chap-lois-continues>
+
+== Introduction
+
+Les lois de ce chapitre décrivent des mesures, comme une masse ou une
+puissance, ainsi que des durées d'attente ou de fonctionnement.
+Pour une variable à densité, la probabilité d'un intervalle est l'aire
+sous la densité sur cet intervalle. La fonction de répartition
+$F_X\(x\) = prob(X lt.eq x)$ permet d'obtenir cette probabilité
+par différence.
+
+On choisit la loi d'après ce que représente la variable et les
+hypothèses du problème. Les lois exponentielle et gamma prolongent
+l'étude du processus de Poisson amorcée au chapitre précédent.
+La loi normale intervient à la fois comme modèle de mesures et comme
+approximation de sommes et de moyennes.
 
 == Loi uniforme
 
-// slides/Module_04/01_uniforme_exponentielle.typ · pages 3
-#definition(title: [Loi uniforme et densité], breakable: false)[
-  Il s'agit de la loi d'une variable aléatoire
+Imaginons que l'on choisisse un point au hasard sur le segment
+$[a,b]$. Sa position $X$ peut prendre toute valeur de l'intervalle.
+Le choix est uniforme lorsque deux sous-intervalles de même longueur
+ont la même probabilité de contenir $X$, quelle que soit leur position
+sur le segment. Par exemple, sur $[1,3]$, les intervalles $[1,1.5]$
+et $[2,2.5]$ sont équiprobables, car chacun a une longueur de $0.5$.
 
-  - qui peut prendre toutes les valeurs possibles dans un intervalle $\[a\,b\]$\;
-
-  - dont tous les intervalles de même longueur sont équiprobables.
-
-   $ f\(x\)= cases(delim: "{", frac(1, b - a)\, & a lt.eq x lt.eq b, 0\, & upright("sinon.")) $ $ upright(E)\(X\)= frac(a + b, 2) #h(2em) #h(2em) upright(V)\(X\)= frac(\(b - a\)^2, 12) $
-
-  $X tilde.op U\(a\,b\)$ avec $b > a$. Le croquis représente un rectangle de hauteur $1\/\(b - a\)$ sur $\[a\,b\]$.
+// slides/Module_04/01_uniforme_exponentielle.typ · page 3
+#definition(title: [Loi uniforme sur un intervalle])[
+  Soient $a < b$. Une variable $X$ suit la *loi uniforme* sur
+  $[a, b]$, notée $X tilde.op U\(a, b\)$, si sa densité est
+  $
+    f_X\(x\) = cases(
+      1/(b-a) & "si " a lt.eq x lt.eq b,
+      0 & "sinon",
+    ).
+  $
 ]
 
-// slides/Module_04/01_uniforme_exponentielle.typ · pages 4
-#property(title: [Espérance et variance de la loi uniforme], breakable: false)[
-  Montrez les résultats pour $upright(E)\(X\)$ et $upright(V)\(X\)$.
+La densité forme un rectangle de base $b-a$, de hauteur $1/(b-a)$
+et d'aire $1$. Pour $a lt.eq u lt.eq v lt.eq b$, l'aire sous la densité
+entre $u$ et $v$ donne
+$ prob(u lt.eq X lt.eq v) = frac(v-u, b-a). $
 
-  $ upright(E)\[X\]= integral_(- oo)^(+ oo) x f\(x\)thin d x = frac(1, b - a) [x^2 / 2]_a^b = frac(\(b - a\)\(b + a\), 2\(b - a\)) = frac(a + b, 2) . $ La densité est nulle hors de $\[a\,b\]$. Pour $upright(V)\[X\]= upright(E)\[X^2\]- upright(E)\[X\]^2$, $ upright(E)\[X^2\]= frac(1, b - a) [x^3 / 3]_a^b = frac(\(b - a\)\(a^2 + a b + b^2\), 3\(b - a\)) = frac(a^2 + a b + b^2, 3) . $
+// slides/Module_04/01_uniforme_exponentielle.typ · page 6
+#block(breakable: true)[
+  #property(title: [Fonction de répartition de la loi uniforme])[
+    Si $X tilde.op U\(a, b\)$, alors
+    $
+      F_X\(x\) = cases(
+        0 & "si " x < a,
+        (x-a)/(b-a) & "si " a lt.eq x < b,
+        1 & "si " x gt.eq b,
+      ).
+    $
+  ]
 
-  // slides/Module_04/01_uniforme_exponentielle.typ · pages 5
-
-  $ upright(V)\[X\] & = upright(E)\[X^2\]- upright(E)\[X\]^2= frac(a^2 + a b + b^2, 3) - (frac(a + b, 2))^2\
-   & = frac(4 a^2 + 4 a b + 4 b^2 - 3 a^2 - 6 a b - 3 b^2, 12)\
-   & = frac(a^2 - 2 a b + b^2, 12) = #box(stroke: black, inset: 3pt, [$ frac(\(b - a\)^2, 12) $]) . $ #strong[Rappel :] $\(a + b\)^2= a^2 + 2 a b + b^2$   $b^3 - a^3 =\(b - a\)\(a^2 + a b + b^2\)$.
+  #proof[
+    Pour $a lt.eq x < b$, la région à gauche de $x$ a pour aire
+    $(x-a)/(b-a)$. Pour $x<a$, cette aire vaut $0$, et pour
+    $x gt.eq b$, elle vaut $1$.
+  ]
 ]
 
-// slides/Module_04/01_uniforme_exponentielle.typ · pages 6
-#property(title: [Répartition de la loi uniforme], breakable: false)[
-  $ F\(x\) & = integral_(- oo)^x f\(s\)thin d s\
-   & = cases(delim: "{", integral_(- oo)^x 0 thin d s\, & x < a, integral_(- oo)^a 0 thin d s + integral_a^x frac(1, b - a) thin d s\, & a lt.eq x < b, integral_(- oo)^a 0 thin d s + integral_a^b frac(1, b - a) thin d s + integral_b^x 0 thin d s\, & x gt.eq b .)\
-   & = cases(delim: "{", 0\, & x < a, frac(x - a, b - a)\, & a lt.eq x < b, 1\, & x gt.eq b .) $
+#figure(
+  image(
+    "../figures/chapitre-04/densite-repartition-loi-uniforme.svg",
+    width: 410pt,
+    alt: "Pour la loi uniforme sur [1, 3], la densité est constante entre 1 et 3. Au même endroit, la fonction de répartition passe linéairement de 0 à 1.",
+  ),
+  caption: [
+    Loi uniforme sur $[1,3]$. Entre les bornes, la densité vaut
+    $1/2$ et la répartition croît linéairement de $0$ à $1$.
+  ],
+)
 
-  Pour $a lt.eq x lt.eq b$, $upright(P)\(X lt.eq x\)= F\(x\)=\(x - a\)\/\(b - a\)$ est l'aire du rectangle vert. Le rectangle de droite représente $upright(P)\(X > x\)=\(b - x\)\/\(b - a\)$.
+// slides/Module_04/01_uniforme_exponentielle.typ · pages 4–5
+#block(breakable: true)[
+  #property(title: [Espérance et variance de la loi uniforme])[
+    Si $X tilde.op U\(a, b\)$, alors
+    $ expect(X) = frac(a+b, 2), quad Var(X) = frac((b-a)^2, 12). $
+  ]
+
+  #proof[
+    En intégrant sur $[a,b]$, on trouve
+    $
+      expect(X) &= frac(1, b-a) integral_a^b x dif x
+        = frac(b^2-a^2, 2(b-a)) = frac(a+b, 2), \
+      expect(X^2) &= frac(1, b-a) integral_a^b x^2 dif x
+        = frac(b^3-a^3, 3(b-a)) = frac(a^2+a b+b^2, 3).
+    $
+    On soustrait le carré de l'espérance au moment d'ordre deux.
+    $
+      Var(X) = frac(a^2+a b+b^2, 3) - frac((a+b)^2, 4)
+        = frac((b-a)^2, 12).
+    $
+  ]
 ]
 
-// slides/Module_04/01_uniforme_exponentielle.typ · pages 7
-#example(title: [Puissance demandée à un processeur], breakable: false)[
-  La puissance $X$ demandée lors d'une tâche est uniformément répartie
-  entre 1,5 et 2 unités de puissance.
+// slides/Module_04/01_uniforme_exponentielle.typ · page 7
+#example(title: [Puissance demandée à un processeur], breakable: true)[
+  La puissance $X$ demandée lors d'une tâche, en unités de puissance,
+  suit une loi uniforme sur $[1.5,2]$.
 
-  + Quelle est la probabilité de dépasser 1,8 unité?
+  + Quelle est la probabilité de dépasser $1.8$ unité?
 
-    *Réponse.* Le rapport des longueurs vaut
-    $frac(2-1\,8, 2-1\,5) = 0\,4$.
+    *Réponse.* On divise la longueur de $[1.8,2]$ par celle de
+    $[1.5,2]$. On obtient $prob(X>1.8) = frac(2-1.8, 2-1.5) = 0.4$.
 
   + Quelle est la puissance moyenne demandée?
 
-    *Réponse.* C'est le milieu de l'intervalle, soit $(1\,5 + 2)/2 = 1\,75$
-    unité.
+    *Réponse.* L'espérance se trouve au milieu de l'intervalle.
+    Elle vaut $(1.5+2)/2 = 1.75$ unité.
 ]
 
 == Loi exponentielle
 
-// slides/Module_04/01_uniforme_exponentielle.typ · pages 9
-#definition(title: [Loi exponentielle et taux], breakable: false)[
-  Il s'agit d'une loi liée à la loi de Poisson.
+Supposons que les passages de bateaux suivent un processus de
+Poisson homogène, à raison de $lambda$ passages en moyenne par
+unité de temps. À partir d'un instant fixé, on peut compter les
+passages pendant une durée $t$ ou mesurer le temps d'attente
+jusqu'au prochain bateau. Le nombre de passages
+$N(t)$ suit une loi de Poisson de paramètre $lambda t$.
+Le temps d'attente $T$ dépasse $t$ exactement lorsque l'on compte
+zéro passage pendant cette durée. Pour $t gt.eq 0$, on a
+$ prob(T>t) = prob(N(t)=0) = e^(-lambda t). $
+C'est la probabilité de survie de la loi exponentielle de taux
+$lambda$, dont l'attente moyenne est $1/lambda$.
 
-  - Soit $Y$, le nombre d'événements dans un intervalle de temps de longueur $t$. Quand on dit que les événements surviennent selon un processus de Poisson, on suppose que $Y tilde.op upright(P o i s s o n)\(lambda t\)$.
-
-  - Soit $X$, le #strong[temps] qui s'écoule entre deux événements.
-
-  Alors on peut montrer que $X$ suit une #strong[loi exponentielle de taux $lambda$], dont la densité est donnée par $ f\(x\)= cases(delim: "{", lambda e^(- lambda x)\, & x > 0, 0\, & upright("sinon.")) $
-
-  $X tilde.op upright(E x p)\(lambda\)$. « Temps avant le prochain événement ». $lambda$ est le taux, soit le nombre moyen d'événements par unité de temps.
+// slides/Module_04/01_uniforme_exponentielle.typ · pages 9 et 12
+#definition(title: [Loi exponentielle])[
+  Soit $lambda > 0$. Une variable $X$ suit la *loi exponentielle*
+  de taux $lambda$, notée $X tilde.op "Exp"\(lambda\)$, si sa densité est
+  $
+    f_X\(x\) = cases(
+      lambda e^(-lambda x) & "si " x gt.eq 0,
+      0 & "si " x < 0,
+    ).
+  $
 ]
 
-// slides/Module_04/01_uniforme_exponentielle.typ · pages 10
-#property(title: [Moments et répartition de la loi exponentielle], breakable: true)[
-  $ upright(E)\(X\) & = integral_(- oo)^oo x f\(x\)thin d x\
-   & = integral_(- oo)^0 x 0 thin d x + integral_0^oo x lambda e^(- lambda x) thin d x\
-  upright("(posons ") y = lambda x upright(")") #h(2em) & = 0 + 1 / lambda integral_(0 times lambda)^(oo times lambda) y e^(- y) thin d y\
-  upright("(int. par parties)") #h(2em) & = 1 / lambda {[- y e^(- y)]_0^oo + integral_0^oo e^(- y) thin d y}\
-   & = 1 / lambda $
+Pour $lambda>0$, la fonction $f_X$ est non négative et nulle pour $x<0$. Son intégrale sur $[0,+oo[$ vaut
+$
+  integral_0^oo lambda e^(-lambda x) dif x
+    = lim_(b arrow.r oo) [-e^(-lambda x)]_0^b
+    = lim_(b arrow.r oo) (1-e^(-lambda b)) = 1.
+$
 
-  $d y = lambda thin d x$. À l'avant-dernière ligne, l'annotation donne $lambda^(- 1)\(0 + 1\)$.
+Pour $0 lt.eq u < v$, on intègre la densité entre les deux seuils.
+$
+  prob(u<X<v) = integral_u^v lambda e^(-lambda x) dif x
+    = e^(-lambda u)-e^(-lambda v).
+$
+Si $u<0<v$, l'intégrale commence à $0$ et donne $1-e^(-lambda v)$.
+Si $u<v lt.eq 0$, la probabilité est nulle.
 
-  // slides/Module_04/01_uniforme_exponentielle.typ · pages 11
+#block(breakable: true)[
+  #property(title: [Répartition et survie de la loi exponentielle])[
+    Si $X tilde.op "Exp"\(lambda\)$, alors
+    $
+      F_X\(x\) = cases(
+        0 & "si " x < 0,
+        1-e^(-lambda x) & "si " x gt.eq 0,
+      )
+      quad "et" quad prob(X>x) = e^(-lambda x) quad "pour " x gt.eq 0.
+    $
+  ]
 
-  Pour la variance : $ upright(E)\(X^2\) & = integral_(- oo)^oo x^2 f\(x\)thin d x\
-   & = integral_(- oo)^0 x^2 0 thin d x + integral_0^oo x^2 lambda e^(- lambda x) thin d x\
-  upright("(par parties 2 fois)") #h(2em) & = 2 / lambda^2\
-  arrow.r.double med upright(V)\(X\) & = 2 / lambda^2 - (1 / lambda)^2 = 1 / lambda^2 $
-
-  Rappel : $upright(V)\(X\)= upright(E)\(X^2\)- upright(E)\(X\)^2$.
-
-  // slides/Module_04/01_uniforme_exponentielle.typ · pages 12
-
-  La fonction de répartition : $ F\(x\) & = integral_(- oo)^x f\(s\)thin d s\
-   & = cases(delim: "{", integral_(- oo)^x 0 thin d s\, & x < 0, integral_(- oo)^0 0 thin d s + integral_0^x lambda e^(- lambda s) thin d s\, & x gt.eq 0 .)\
-   & = cases(delim: "{", 0\, & x < 0, 1 - e^(- lambda x)\, & x gt.eq 0 .) $
-
-  Pour $x gt.eq 0$, $upright(P)\(X > x\)= e^(- lambda x)$.
+  #proof[
+    Pour $x gt.eq 0$, la fonction de répartition donne l'aire sous
+    la densité de $0$ à $x$. Le calcul précédent donne
+    $F_X\(x\) = 1-e^(-lambda x)$. Cette aire est nulle pour $x lt.eq 0$.
+    La probabilité de survie $prob(X>x)$ vaut $1-F_X\(x\)$.
+  ]
 ]
 
-// slides/Module_04/01_uniforme_exponentielle.typ · pages 13
-#grid(columns: (1fr, 1fr), gutter: 0.8em,
-  [#align(center)[#illustration(image("../slides/Module_04/figures/exponentielle_densite.svg"), w: 100%, h: 230pt)]],
-  [#align(center)[#illustration(image("../slides/Module_04/figures/exponentielle_repartition.svg"), w: 100%, h: 230pt)]],
+// slides/Module_04/01_uniforme_exponentielle.typ · page 13
+#figure(
+  image(
+    "../figures/chapitre-04/densite-repartition-loi-exponentielle.svg",
+    width: 410pt,
+    alt: "Densités et fonctions de répartition exponentielles pour les taux 0.5, 1 et 1.5. La fonction de répartition de taux 1.5 atteint le plus vite les niveaux proches de 1.",
+  ),
+  caption: [
+    Lois exponentielles de taux $0.5$, $1$ et $1.5$. Un taux plus
+    élevé donne pour chaque $x>0$ une probabilité $prob(X lt.eq x)$
+    plus grande et une attente moyenne plus courte.
+  ],
 )
 
-// slides/Module_04/01_uniforme_exponentielle.typ · pages 14
-#example(title: [Temps d'attente et nombre de bateaux], breakable: false)[
-  Les passages de bateaux suivent un processus de Poisson, avec un temps
-  moyen d'attente de trois heures. Le taux est donc $lambda=1/3$ par heure.
+// slides/Module_04/01_uniforme_exponentielle.typ · pages 10–11
+#block(breakable: true)[
+  #property(title: [Espérance et variance de la loi exponentielle])[
+    Si $X tilde.op "Exp"\(lambda\)$, alors
+    $ expect(X) = 1/lambda, quad Var(X) = 1/lambda^2. $
+  ]
+
+  #proof[
+    Une intégration par parties, avec $u=x$ puis avec $u=x^2$,
+    donne les deux moments. Les termes de bord s'annulent
+    car l'exponentielle décroît plus rapidement que les
+    puissances de $x$ ne croissent.
+    $
+      expect(X) &= integral_0^oo x lambda e^(-lambda x) dif x
+        = integral_0^oo e^(-lambda x) dif x = 1/lambda, \
+      expect(X^2) &= integral_0^oo x^2 lambda e^(-lambda x) dif x
+        = 2/lambda expect(X) = 2/lambda^2.
+    $
+    Ainsi, $Var(X) = 2/lambda^2 - (1/lambda)^2 = 1/lambda^2$.
+  ]
+]
+
+// slides/Module_04/01_uniforme_exponentielle.typ · page 14
+#example(title: [Temps d'attente et nombre de bateaux], breakable: true)[
+  Les passages de bateaux suivent un processus de Poisson homogène.
+  À partir d'un instant fixé, l'attente moyenne jusqu'au prochain
+  bateau est de trois heures. Le taux vaut donc $lambda = 1/3$
+  par heure.
 
   + Quelle est la probabilité d'attendre plus de six heures?
 
-    *Réponse.* Le temps $X$ jusqu'au prochain passage suit une loi
-    exponentielle. Ainsi $prob(X>6)=e^(-6/3)=e^(-2) approx 0\,1353$.
+    *Réponse.* Le temps d'attente $T$ suit la loi $"Exp"\(1/3\)$.
+    Ainsi, 
+    $ prob(T>6) = 1 - prob(T<=6) = 1 - (1 - e^(-2)) = e^(-2) approx 0.1353. $
 
-  + Quelle est la probabilité de compter quatre passages en quinze heures?
+  + Quelle est la probabilité de compter exactement quatre passages
+    en quinze heures?
 
-    *Réponse.* Le nombre de passages suit une loi de Poisson de moyenne
-    $15 lambda=5$. La probabilité vaut $e^(-5) 5^4/4! approx 0\,1755$.
+    *Réponse.* Le nombre de passages $N(15)$ suit une loi de
+    Poisson de paramètre $15/3=5$ :
+    $ prob(N(15)=4) = frac(e^(-5) 5^4, 4!) approx 0.1755. $
 ]
 
-// slides/Module_04/01_uniforme_exponentielle.typ · pages 15
-#theorem(title: [Absence de mémoire de la loi exponentielle], breakable: false)[
-  La loi exponentielle est #strong[la seule loi continue sans mémoire] : $ upright(P)\(X > x + s divides X > s\) & = frac(upright(P)\(X > x + s upright(" et ") X > s\), upright(P)\(X > s\))\
-   & = frac(upright(P)\(X > x + s\), upright(P)\(X > s\)) = frac(1 - F_X\(x + s\), 1 - F_X\(s\))\
-   & = frac(1 - { 1 - exp\(- lambda { x + s }\)}, 1 - { 1 - exp\(- lambda s\)}) = frac(exp\(- lambda { x + s }\), exp\(- lambda s\))\
-   & = e^(- lambda x - lambda s -\(- lambda s\)) = e^(- lambda x)\
-   & = 1 -\(1 - e^(- lambda x)\)= upright(P)\(X > x\) $
+// slides/Module_04/01_uniforme_exponentielle.typ · page 15
+#block(breakable: true)[
+  #theorem(title: [Absence de mémoire de la loi exponentielle])[
+    Si $X tilde.op "Exp"\(lambda\)$, alors, pour $s,t gt.eq 0$,
+    $ prob(X>s+t mid(|) X>s) = prob(X>t). $
+    Réciproquement, une variable à densité à valeurs positives qui
+    satisfait cette identité dès que $prob(X>s)>0$ suit une loi exponentielle.
+  ]
 
-  Exemple : $upright(P)\(X > 10 divides X > 6\)= upright(P)\(X > 4\)$. On « oublie » le temps déjà écoulé.
+  #proof[
+    L'événement $X>s+t$ est inclus dans $X>s$. On utilise la
+    probabilité conditionnelle et la fonction de survie.
+    $
+      prob(X>s+t mid(|) X>s) = frac(prob(X>s+t), prob(X>s))
+        = frac(e^(-lambda(s+t)), e^(-lambda s)) = e^(-lambda t) = prob(X>t).
+    $
+
+    Réciproquement, la fonction de survie $S(t)=prob(X>t)$ est
+    continue, vaut $1$ en $0$ et tend vers $0$. L'identité donne
+    $S(s+t)=S(s)S(t)$, y compris lorsque $S(s)=0$ puisque $S$ est
+    décroissante. Pour tout $t>0$, on a $S(t)=S(t/n)^n>0$ pour $n$
+    assez grand, par continuité en $0$.
+
+    La fonction $g(t)=-ln(S(t))$ est donc continue et additive.
+    En posant $lambda=g(1)$, l'additivité donne $g(t)=lambda t$
+    pour les rationnels non négatifs, puis pour tout $t gt.eq 0$
+    par continuité. Comme $S(t)$ tend vers $0$, $lambda > 0$ et
+    $S(t)=e^(-lambda t)$.
+  ]
 ]
 
-// slides/Module_04/01_uniforme_exponentielle.typ · pages 16
-#example(title: [Durée de vie résiduelle d'une ampoule], breakable: false)[
-  La loi exponentielle est souvent utilisée pour modéliser la durée de vie des ampoules électriques. On vous dit que la durée de vie d'une certaine ampoule suit une loi exponentielle de moyenne 1000 heures. On vous dit que cette ampoule fonctionne toujours après 500 heures. Quelle est la probabilité qu'elle survivra au moins 1000 autres heures?
+Sachant que l'attente a déjà dépassé $s$, le temps restant $X-s$
+suit donc la même loi exponentielle que le temps d'attente initial.
 
-  *Réponse.*
+// slides/Module_04/01_uniforme_exponentielle.typ · page 16
+#example(title: [Durée de vie résiduelle d'une ampoule])[
+  La durée de vie $X$ d'une ampoule suit une loi exponentielle
+  de moyenne $1000$ heures. L'ampoule fonctionne toujours après
+  $500$ heures. Quelle est la probabilité qu'elle fonctionne encore
+  pendant au moins $1000$ heures supplémentaires?
 
-  $X$ est la durée de vie de l'ampoule en heures. $X tilde.op upright(E x p)\(1\/1000\)$. $ upright(P)\(X gt.eq 1500 divides X gt.eq 500\) & = upright(P)\(X gt.eq 1000\)quad upright("(sans mémoire)")\
-   & = 1 - F\(1000\)= 1 -\(1 - e^(- 1000\/1000)\)= e^(- 1) tilde.eq 0\,3679 . $
+  *Réponse.* Le taux vaut $1/1000$ par heure. Par absence de mémoire
+  et parce que les probabilités en un point sont nulles,
+  $
+    prob(X gt.eq 1500 mid(|) X>500) = prob(X gt.eq 1000)
+      = e^(-1000/1000) approx 0.3679.
+  $
 ]
 
-== Loi Gamma
+== Loi gamma
 
-// slides/Module_04/02_gamma_weibull.typ · pages 18
-#definition(title: [Loi Gamma pour une somme de temps d'attente], breakable: false)[
-  Considérons $Y_1\,dots.h\,Y_n$ des variables aléatoires indépendantes et identiquement distribuées (i.i.d.), telles que $Y_i tilde.op exp\(lambda\)$, $forall i = 1\,dots.h\,n$. Alors, $ X = sum_(i = 1)^n Y_i tilde.op upright(G a m m a)\(n\,lambda\). $ #strong[Fonction de densité :] Si $X tilde.op upright(G a m m a)\(n\,lambda\)$, où $n > 0$ et $lambda > 0$, $ f_X\(x\)= cases(delim: "{", frac(lambda, Gamma\(n\))\(lambda x\)^(\(n - 1\))e^(- lambda x)\, & x > 0, 0\, & upright("sinon.")) $ $Gamma\(r\)$ est une fonction un peu complexe en général, mais pour un entier $n$ on a $Gamma\(n\)=\(n - 1\)!$
+Reprenons les passages de bateaux qui suivent un processus de Poisson
+homogène de taux $lambda$. Pour attendre le $n$-ième bateau, on
+additionne l'attente du premier passage et les $n-1$ délais entre
+passages successifs. Ces $n$ durées sont indépendantes et suivent
+toutes une loi exponentielle de taux $lambda$. Leur somme suit une
+loi gamma de forme $n$ et de taux $lambda$. La fonction gamma permet
+de définir cette loi pour tout paramètre de forme positif.
 
-  #strong[Fonction de répartition :] N'a pas de forme explicite.
-
-  $X$ représente le temps avant le $n$-ième événement. Un trait violet traverse le passage sur la densité et la fonction Gamma.
+// slides/Module_04/02_gamma_weibull.typ · page 18
+#definition(title: [Fonction gamma])[
+  Pour tout réel $s > 0$, la *fonction gamma* est définie par
+  $ Gamma\(s\) = integral_0^oo u^(s-1) e^(-u) dif u. $
 ]
 
-// slides/Module_04/02_gamma_weibull.typ · pages 19
-#align(center)[#illustration(image("../slides/Module_04/figures/gamma_densite.svg"), w: 70%, h: 205pt)]
+#block(breakable: true)[
+  #property(title: [Relation de récurrence de la fonction gamma])[
+    Pour tout réel $s>0$,
+    $ Gamma\(s+1\) = s Gamma\(s\). $
+  ]
 
-\*notez que le $r$ sur le graphique représente le $n$ dans la fonction de densité présentée plus haut
-
-// slides/Module_04/02_gamma_weibull.typ · pages 20
-#property(title: [Espérance et variance de la loi Gamma], breakable: false)[
-  $ upright(E)\(X\)= upright(E)\(Y_1 + dots.h.c + Y_n\)= sum_(i = 1)^n upright(E)\(Y_i\)= sum_(i = 1)^n 1\/lambda = n\/lambda $ #strong[Variance :] $ upright(V)\(X\) & = upright(V)\(Y_1 + dots.h.c + Y_n\)\
-   & = sum_(i = 1)^n upright(V)\(Y_i\)+ 2 sum #h(-1em) sum_(i < j) upright(C o v)\(Y_i\,Y_j\)\
-   & = sum_(i = 1)^n 1\/lambda^2 + 2 sum #h(-1em) sum_(i < j) 0 = n / lambda^2 $
-
-  Les covariances sont nulles car les $Y_i$ sont indépendantes.
+  #proof[
+    Fixons $s>0$ et $0<epsilon<R$.
+    En intégrant par parties sur $[epsilon,R]$, on obtient
+    $
+      integral_epsilon^R u^s e^(-u) dif u
+        = [-u^s e^(-u)]_epsilon^R
+        + s integral_epsilon^R u^(s-1) e^(-u) dif u.
+    $
+    Le terme $u^s e^(-u)$ tend vers $0$ en $0$ puisque $s>0$.
+    Il tend aussi vers $0$ à l'infini, car $s ln(u)-u$ tend
+    vers $-oo$. En faisant tendre $epsilon$ vers $0$ et $R$
+    vers l'infini, on obtient $Gamma\(s+1\) = s Gamma\(s\)$.
+  ]
 ]
 
-// slides/Module_04/02_gamma_weibull.typ · pages 21
-#theorem(title: [Comptages et temps d'attente d'un processus de Poisson], breakable: true)[
-  Si les événements surviennent selon un processus de Poisson de taux $lambda$, alors on a que
+#block(breakable: true)[
+  #property(title: [Valeurs entières de la fonction gamma])[
+    Pour tout entier $n gt.eq 1$,
+    $ Gamma\(n\) = (n-1)!. $
+  ]
 
-  - le nombre d'événements dans tout intervalle de longueur $t$ est une v.a. suivant une loi de Poisson de moyenne $lambda t$\;
-
-  - le temps qui s'écoule entre deux événements (ou avant le prochain événement à partir d'un instant fixé) est une v.a. de loi exponentielle de paramètre $lambda$ et donc de moyenne $1\/lambda$\;
-
-  - le temps d'attente avant le $n$-ième événement à partir d'un instant fixé est une v.a. qui suit une loi $upright(G a m m a)\(n\,lambda\)$.
-
-  $lambda$ est un taux pour une unité de temps et $lambda t = mu$. Le temps d'attente avant le $n$-ième événement est la somme de $n$ temps d'attente exponentiels indépendants.
-
-  // slides/Module_04/02_gamma_weibull.typ · pages 22
-
-  Événements qui se produisent selon un processus de Poisson de taux $lambda$ par unité de temps.
-
-  #align(center)[#illustration(image("../slides/Module_04/figures/figure-01.svg"), w: 95%, h: 260pt)]
-
-  Les croix rouges représentent les événements. L'accolade supérieure compte les événements sur cinq unités de temps. Les deux intervalles inférieurs représentent respectivement l'attente du prochain événement et celle du cinquième événement à partir du repère choisi.
+  #proof[
+    Pour $n=1$, on a
+    $ Gamma\(1\) = integral_0^oo e^(-u) dif u = [-e^(-u)]_0^oo = 1 = 0!. $
+    Si $Gamma\(n\)=(n-1)!$ pour un entier $n gt.eq 1$, la relation de
+    récurrence donne
+    $ Gamma\(n+1\) = n Gamma\(n\) = n(n-1)! = n!. $
+    La formule est donc vérifiée pour tout entier $n gt.eq 1$
+    par récurrence.
+  ]
 ]
 
-// slides/Module_04/02_gamma_weibull.typ · pages 23
-#example(title: [Temps d'attente et comptage pour la découverte de mots de passe], breakable: false)[
-  Les temps que prend un hacker pour craquer des mots de passe peuvent être vus comme des v.a. indépendantes de loi exponentielle de moyenne 15 minutes. Quelles sont la distribution (loi), la moyenne et la variance du temps qu'il prendra pour craquer les trois mots de passe qui protègent un certain site?
+#definition(title: [Loi gamma])[
+  Soient $alpha > 0$ et $lambda > 0$. Une variable $X$ suit une
+  *loi gamma* de forme $alpha$ et de taux $lambda$, notée
+  $X tilde.op "Gamma"\(alpha,lambda\)$, si sa densité est
+  $
+    f_X\(x\) = cases(
+      frac(lambda^alpha, Gamma\(alpha\)) x^(alpha-1) e^(-lambda x) & "si " x>0,
+      0 & "sinon",
+    ).
+  $
+]
 
-  *Réponse.*
+Le facteur $lambda^alpha/Gamma\(alpha\)$ donne une aire totale
+de $1$. En posant $u=lambda x$, on obtient
+$
+  integral_0^oo f_X\(x\) dif x
+    = frac(1, Gamma\(alpha\)) integral_0^oo u^(alpha-1) e^(-u) dif u
+    = 1.
+$
 
-  $Y$ est le temps pour un mot de passe, $Y tilde.op upright(E x p)\(1\/15\)$. $X$ est le temps total, en minutes. $ X = Y_1 + Y_2 + Y_3 tilde.op upright(G a m m a)\(3\,1\/15\). $ $ upright(E)\[X\]= frac(3, 1\/15) = 45 med upright(m i n)\,#h(2em) upright(V)\[X\]= frac(3, \(1\/15\)^2) = 675 med upright(m i n)^2 . $ Les variances s'additionnent par indépendance.
+Pour $u<v$, la probabilité $prob(u<X<v)$ est nulle si $v lt.eq 0$.
+Si $v>0$, on pose $a=max(u,0)$, car la densité est nulle à gauche
+de $0$. On obtient
+$
+  prob(u<X<v) = F_X\(v\)-F_X\(u\)
+    = frac(lambda^alpha, Gamma\(alpha\))
+      integral_a^v t^(alpha-1) e^(-lambda t) dif t.
+$
+Cette intégrale peut se calculer numériquement. Lorsque $alpha=n$ est
+un entier positif, on peut aussi utiliser la formule de survie donnée
+plus loin pour l'attente du $n$-ième événement. Pour $v>0$,
+$
+  prob(u<X<v) = prob(X>a) - prob(X>v)
+    = e^(-lambda a) sum_(k=0)^(n-1) frac((lambda a)^k,k!)
+      - e^(-lambda v) sum_(k=0)^(n-1) frac((lambda v)^k,k!).
+$
+Le terme de rang $0$ dans chaque somme vaut $1$, y compris si $a=0$.
 
-  // slides/Module_04/02_gamma_weibull.typ · pages 24
+// slides/Module_04/02_gamma_weibull.typ · page 19
+#figure(
+  image(
+    "../figures/chapitre-04/densite-repartition-loi-gamma.svg",
+    width: 410pt,
+    alt: "Densités et répartitions gamma de taux 1 et de formes 1, 2 et 3. La répartition de forme 3 atteint un même niveau plus à droite que celle de forme 1.",
+  ),
+  caption: [
+    Lois gamma de taux $lambda=1$. Quand la forme $alpha$ augmente,
+    il faut un seuil $x$ plus grand pour atteindre le même niveau
+    de répartition.
+  ],
+)
 
-  Si ce hacker a 20 minutes à sa disposition, quelle est la probabilité qu'il craquera 2 mots de passe?
+// slides/Module_04/02_gamma_weibull.typ · page 20
+#block(breakable: true)[
+  #property(title: [Espérance et variance de la loi gamma])[
+    Si $X tilde.op "Gamma"\(alpha,lambda\)$, alors
+    $ expect(X) = alpha/lambda, quad Var(X) = alpha/lambda^2. $
+  ]
 
-  *Réponse.* $W$ compte les mots de passe craqués en 20 minutes. $W tilde.op upright(P o i s s o n)\(mu\)$ avec $mu = lambda t =\(1\/15\)times 20 = 4\/3$. L'annotation insiste sur le fait qu'on compte des événements. $ upright(P)\(W = 2\)= frac(\(4\/3\)^2e^(- 4\/3), 2 !) = 8 / 9 e^(- 4\/3) tilde.eq 0\,2343 . $
+  #proof[
+    Pour $j=1,2$, le changement de variable $u=lambda x$ dans
+    l'intégrale de $x^j f_X\(x\)$ donne
+    $ expect(X^j) = frac(Gamma\(alpha+j\), lambda^j Gamma\(alpha\)). $
+    La relation $Gamma\(alpha+1\)=alpha Gamma\(alpha\)$ donne donc
+    $expect(X)=alpha/lambda$ et $expect(X^2)=alpha(alpha+1)/lambda^2$.
+    En retranchant $(alpha/lambda)^2$, on obtient $Var(X)=alpha/lambda^2$.
+  ]
+]
+
+#block(breakable: true)[
+  #theorem(title: [Somme de temps d'attente exponentiels])[
+    Si $Y_1, dots.h, Y_n$ sont indépendantes et suivent toutes
+    la loi $"Exp"\(lambda\)$, alors
+    $ Y_1 + dots.h.c + Y_n tilde.op "Gamma"\(n,lambda\). $
+  ]
+
+  #proof[
+    Pour $n=1$, la densité gamma est exponentielle. Si la somme
+    des $n$ premiers temps suit la loi $"Gamma"\(n,lambda\)$, la
+    densité de la somme après ajout de $Y_(n+1)$ s'obtient en
+    intégrant le produit des deux densités sur les partages possibles
+    de la durée totale $x>0$.
+    $
+      integral_0^x frac(lambda^n t^(n-1) e^(-lambda t), (n-1)!)
+        lambda e^(-lambda(x-t)) dif t
+      = frac(lambda^(n+1) e^(-lambda x), (n-1)!) frac(x^n, n)
+      = frac(lambda^(n+1) x^n e^(-lambda x), n!).
+    $
+    C'est la densité gamma de forme $n+1$ et de taux $lambda$.
+  ]
+]
+
+// slides/Module_04/02_gamma_weibull.typ · page 21
+#block(breakable: true)[
+  #property(title: [Attente du $n$-ième événement])[
+    Pour un processus de Poisson homogène de taux $lambda$, on note
+    $N(t)$ le nombre d'événements observés jusqu'à $t$ et $T_n$
+    l'instant du $n$-ième événement. Pour $t gt.eq 0$,
+    $
+      prob(T_n>t) = prob(N(t)<n)
+        = e^(-lambda t) sum_(k=0)^(n-1) frac((lambda t)^k, k!).
+    $
+    Ainsi, $T_n tilde.op "Gamma"\(n,lambda\)$.
+  ]
+
+  #proof[
+    Le $n$-ième événement survient après $t$ exactement quand le
+    comptage à l'instant $t$ est inférieur à $n$. On somme donc
+    les masses de la loi $"Poisson"\(lambda t\)$ de $0$ à $n-1$.
+    La dérivée de $1-prob(T_n>t)$, pour $t>0$, vaut
+    $lambda^n t^(n-1) e^(-lambda t)/(n-1)!$, la densité cherchée.
+  ]
+]
+
+// slides/Module_04/02_gamma_weibull.typ · page 22
+#figure(
+  image(
+    "../figures/chapitre-04/chronologie-processus-poisson.svg",
+    width: 410pt,
+    alt: "Sur la même chronologie, trois segments partent de zéro et aboutissent à l'instant 5, au premier événement et au cinquième. Quatre événements se produisent avant l'instant 5 et le cinquième arrive après.",
+  ),
+  caption: [
+    Les trois segments repèrent les durées $5$, $T_1$ et $T_5$.
+    Sur cette réalisation, $N(5)=4$ et $T_5>5$.
+  ],
+)
+
+// slides/Module_04/02_gamma_weibull.typ · pages 23–24
+#example(title: [Temps de traitement et nombre de demandes], breakable: true)[
+  Un service traite des demandes les unes après les autres, sans
+  interruption. Les durées de traitement sont indépendantes et
+  suivent une loi exponentielle de moyenne $15$ minutes.
+
+  + Quelle est la loi du temps $T_3$ nécessaire pour traiter trois
+    demandes? Que valent son espérance et sa variance?
+
+    *Réponse.* Le taux est $lambda=1/15$ par minute et $T_3$
+    est la somme de trois durées indépendantes. Ainsi
+    $T_3 tilde.op "Gamma"\(3,1/15\)$, et
+    $
+      expect(T_3)=3 times 15=45 thin upright("min"),
+      quad Var(T_3)=3 times 15^2=675 thin upright("min")^2.
+    $
+
+  + Quelle est la probabilité de terminer exactement deux demandes
+    dans les vingt premières minutes?
+
+    *Réponse.* Les fins de traitement forment un processus de
+    Poisson homogène de taux $1/15$. Le nombre $N(20)$ de
+    demandes terminées suit donc une loi de Poisson de paramètre
+    $20/15=4/3$ : 
+    $
+      prob(N(20)=2) = frac((4/3)^2 e^(-4/3), 2!)
+        = 8/9 e^(-4/3) approx 0.2343.
+    $
 ]
 
 == Loi de Weibull
 
-// slides/Module_04/02_gamma_weibull.typ · pages 26
-#definition(title: [Loi de Weibull et paramètres], breakable: false)[
-  La loi de Weibull modélise des durées de vie. Pour $beta > 1$, le taux de panne augmente avec l'âge. Pour $beta < 1$, il diminue. Il est constant si $beta = 1$.
+Lorsqu'un composant fonctionne encore à un âge donné, son risque de
+panne au cours des prochaines heures peut dépendre de cet âge. Par
+exemple, un composant peut être plus fragile au début de son
+utilisation ou s'user progressivement. La loi de Weibull permet de
+modéliser des durées de vie avec un taux de panne qui dépend de l'âge.
 
-  Le taux de cette augmentation peut être contrôlé par un des paramètres de la loi (paramètre de forme).
+// slides/Module_04/02_gamma_weibull.typ · pages 26–27
+#definition(title: [Loi de Weibull])[
+  La loi de Weibull $"Weibull"\(delta,beta,gamma\)$ est déterminée
+  par trois paramètres : 
 
-  // slides/Module_04/02_gamma_weibull.typ · pages 27
+  - L'*échelle* $delta>0$ s'exprime dans la même unité que $X$.
+    À forme et seuil fixés, une échelle plus grande étale la
+    distribution. Le rapport $(x-gamma)/delta$ exprime l'écart
+    au seuil en unités d'échelle.
+  - La *forme* $beta>0$ est sans unité. Elle détermine le comportement
+    de la densité près du seuil et sa vitesse de décroissance
+    pour les grandes valeurs de $x$.
+  - Le *seuil* $gamma in bb(R)$ est la borne inférieure du support.
+    Modifier $gamma$ décale la distribution le long de l'axe des valeurs.
 
-  Si $X$ suit une loi de $upright(W e i b u l l)\(delta\,beta\,gamma\)$ alors $ f\(x\)= cases(delim: "{", beta / delta (frac(x - gamma, delta))^(beta - 1) exp #h(-1em) {- (frac(x - gamma, delta))^beta}\, & x > gamma, 0\, & upright("sinon.")) $ Le paramètre de forme $beta$ et l'échelle $delta$ sont strictement positifs. $gamma$ est le seuil de la durée de vie.
-
-  Si $gamma = 0$ et $beta = 1$, on retrouve la loi exponentielle de moyenne $delta$!
+  Une variable $X$ suit cette loi si sa densité est
+  $
+    f_X\(x\) = cases(
+      frac(beta, delta) (frac(x-gamma, delta))^(beta-1)
+        e^(-(frac(x-gamma, delta))^beta) & "si " x>gamma,
+      0 & "sinon",
+    ).
+  $
 ]
 
-// slides/Module_04/02_gamma_weibull.typ · pages 28
-#property(title: [Répartition de la loi de Weibull], breakable: false)[
-  En posant $u = {\(s - gamma\)\/delta }^beta$ dans $integral_(- oo)^x f\(s\)thin d s$, on trouve $ F\(x\)= cases(delim: "{", 0\, & x < gamma, 1 - exp #h(-1em) {- (frac(x - gamma, delta))^beta}\, & x gt.eq gamma .) $ L'espérance et la variance de la loi de Weibull ont des formes un peu compliquées et ne sont pas à l'étude.
+La fonction $f_X$ est non négative et nulle pour $x lt.eq gamma$.
+Sur $x>gamma$, le changement de variable
+$z=((x-gamma)/delta)^beta$ donne
+$dif z = frac(beta,delta) (frac(x-gamma,delta))^(beta-1) dif x$.
+L'intégrale de la densité vaut donc
+$
+  integral_(-oo)^oo f_X\(x\) dif x
+    = integral_gamma^oo f_X\(x\) dif x
+    = integral_0^oo e^(-z) dif z
+    = [-e^(-z)]_0^oo = 1.
+$
+
+Pour $u<v$, la probabilité $prob(u<X<v)$ vaut $0$ si $v lt.eq gamma$.
+Si $v>gamma$, on pose $a=max(u,gamma)$ et on utilise le même changement
+de variable sur l'intervalle $[a,v]$.
+$
+  prob(u<X<v) = integral_a^v f_X\(x\) dif x
+    = e^(-(frac(a-gamma,delta))^beta) - e^(-(frac(v-gamma,delta))^beta).
+$
+
+// slides/Module_04/02_gamma_weibull.typ · page 28
+#block(breakable: true)[
+  #property(title: [Répartition et survie de la loi de Weibull])[
+    Si $X tilde.op "Weibull"\(delta,beta,gamma\)$, alors
+    $
+      F_X\(x\) = cases(
+        0 & "si " x<gamma,
+        1-e^(-(frac(x-gamma, delta))^beta) & "si " x gt.eq gamma,
+      ).
+    $
+    Pour $x gt.eq gamma$, la probabilité de survie au-delà de
+    $x$ est $S_X\(x\)=1-F_X\(x\)$.
+  ]
+
+  #proof[
+    Par définition, $F_X\(x\)=integral_(-oo)^x f_X\(t\) dif t$.
+    Si $x lt.eq gamma$, la densité est nulle sur tout le domaine
+    d'intégration, donc $F_X\(x\)=0$.
+
+    Si $x>gamma$, on intègre la densité à partir du seuil.
+    $
+      F_X\(x\) = integral_gamma^x frac(beta,delta)
+        (frac(t-gamma,delta))^(beta-1)
+        e^(-(frac(t-gamma,delta))^beta) dif t.
+    $
+    On pose $z=((t-gamma)/delta)^beta$. Alors
+    $dif z=frac(beta,delta) (frac(t-gamma,delta))^(beta-1) dif t$.
+    Quand $t$ tend vers $gamma$ par la droite, $z$ tend vers $0$.
+    À la borne $t=x$, on a $z=((x-gamma)/delta)^beta$. Ainsi,
+    $
+      F_X\(x\) = integral_0^((frac(x-gamma,delta))^beta) e^(-z) dif z
+        = [-e^(-z)]_0^((frac(x-gamma,delta))^beta)
+        = 1-e^(-(frac(x-gamma,delta))^beta).
+    $
+    Cette expression vaut aussi $0$ en $x=gamma$.
+
+    Les événements $X>x$ et $X lt.eq x$ sont complémentaires.
+    Pour $x gt.eq gamma$, il vient
+    $ S_X\(x\) = prob(X>x) = 1-F_X\(x\) = e^(-(frac(x-gamma,delta))^beta). $
+  ]
 ]
 
-// slides/Module_04/02_gamma_weibull.typ · pages 29
-// slides/Module_04/02_gamma_weibull.typ · pages 30
-#example(title: [Durée de vie et coût de garantie des panneaux], breakable: false)[
-  La durée de vie $X$ d'un panneau, en années, suit une loi de Weibull de
-  paramètres $delta = 20$, $beta = 2$ et $gamma = 0$. La garantie dure cinq ans.
+#figure(
+  image(
+    "../figures/chapitre-04/densite-repartition-loi-weibull.svg",
+    width: 410pt,
+    alt: "Densités et répartitions de Weibull de seuil 0 et d'échelle 1, pour les formes 0.7, 1 et 2. La densité de forme 0.7 monte au-delà du cadre près de 0.",
+  ),
+  caption: [
+    Lois de Weibull de seuil $gamma=0$ et d'échelle $delta=1$.
+    Pour $beta=0.7$, la densité tend vers l'infini à droite de $0$.
+  ],
+)
 
-  + Quelle est la probabilité qu'un panneau tombe en panne pendant la garantie?
+#block(breakable: false)[
+  #property(title: [Espérance et variance de la loi de Weibull])[
+    Si $X tilde.op "Weibull"\(delta,beta,gamma\)$, alors
+    $
+      expect(X) &= gamma + delta Gamma\(1+1/beta\), \
+      Var(X) &= delta^2 [Gamma\(1+2/beta\) - (Gamma\(1+1/beta\))^2].
+    $
+  ]
 
-    *Réponse.* $prob(X < 5) = F(5) = 1 - e^(-(5/20)^2) approx 0\,0606$.
-
-  + Si le fabricant vend 500 panneaux et qu'un remplacement coûte 1 000 \$,
-    quel est le coût espéré de la garantie?
-
-    *Réponse.* En moyenne, $500 F(5)$ panneaux seront remplacés. Le coût
-    espéré est donc $500 times 1000 times F(5)$, soit environ 30 293 \$.
+  #proof[
+    On calcule les deux premiers moments de $X-gamma$. Pour $x>gamma$,
+    on pose $z=((x-gamma)/delta)^beta$. Alors $x-gamma=delta z^(1/beta)$
+    et $f_X\(x\) dif x=e^(-z) dif z$. Pour $r=1,2$, on obtient
+    $
+      expect((X-gamma)^r)
+        &= integral_gamma^oo (x-gamma)^r f_X\(x\) dif x \
+        &= delta^r integral_0^oo z^(r/beta) e^(-z) dif z \
+        &= delta^r Gamma\(1+r/beta\).
+    $
+    Pour $r=1$, la linéarité de l'espérance donne
+    $ expect(X) = gamma + expect(X-gamma) = gamma + delta Gamma\(1+1/beta\). $
+    Comme une translation laisse la variance inchangée, on a
+    $
+      Var(X) &= expect((X-gamma)^2) - (expect(X-gamma))^2 \
+        &= delta^2 [Gamma\(1+2/beta\) - (Gamma\(1+1/beta\))^2].
+    $
+  ]
 ]
 
-// slides/Module_04/02_gamma_weibull.typ · pages 31
-// slides/Module_04/02_gamma_weibull.typ · pages 32
-#example(title: [Durée de vie et médiane d'un lecteur de musique], breakable: false)[
-  La durée de vie $X$ du lecteur suit une loi de Weibull avec $beta = 3$,
-  $delta = 4$ ans et $gamma = 0$. Sa fonction de survie est
-  $prob(X >= x) = e^(-(x/4)^3)$ pour $x >= 0$.
+// slides/Module_04/02_gamma_weibull.typ · pages 29–30
+#example(title: [Durée de vie et coût de garantie des panneaux], breakable: true)[
+  La durée de vie $X$ d'un panneau, en années, suit une loi de Weibull
+  de paramètres $delta=20$, $beta=2$ et $gamma=0$. La garantie
+  dure cinq ans.
 
-  + Quelle est la probabilité qu'un lecteur neuf dure au moins trois ans?
+  + Quelle est la probabilité qu'un panneau tombe en panne pendant
+    la garantie?
 
-    *Réponse.* $prob(X >= 3) = e^(-(3/4)^3) approx 0\,6558$.
+    *Réponse.* On calcule la fonction de répartition à cinq ans.
+    $ prob(X lt.eq 5) = 1-e^(-(5/20)^2) approx 0.0606. $
 
-  + Quelle est la probabilité qu'un lecteur âgé de deux ans dure encore trois ans?
+  + Quel est le coût espéré de la garantie pour $500$ panneaux
+    vendus, si chaque remplacement coûte $1 thin 000$ dollars?
 
-    *Réponse.* Il faut survivre au moins jusqu'à cinq ans. La probabilité
-    conditionnelle est $frac(e^(-(5/4)^3), e^(-(2/4)^3)) approx 0\,1607$.
+    *Réponse.* Chaque panneau a une probabilité $F_X\(5\)$
+    d'être remplacé. Par linéarité de l'espérance, on attend
+    $500 F_X\(5\)$ remplacements. En gardant la valeur exacte de
+    $F_X\(5\)$, le coût moyen vaut
+    $ 500 times 1 thin 000 times (1-e^(-(5/20)^2)) approx 30 thin 293#sym.dollar. $
+]
+
+// slides/Module_04/02_gamma_weibull.typ · pages 31-32
+#example(title: [Durée de vie et médiane d'un iPod], breakable: true)[
+  La durée de vie $X$ de l'iPod suit une loi de Weibull de paramètres
+  $delta=4$ ans, $beta=3$ et $gamma=0$.
+
+  + Quelle est la probabilité qu'un iPod neuf dure au moins trois ans?
+
+    *Réponse.* On utilise la fonction de survie à trois ans.
+    $ prob(X gt.eq 3) = e^(-(3/4)^3) approx 0.6558. $
+
+  + Quelle est la probabilité qu'un lecteur qui fonctionne encore
+    après deux ans dure au moins trois années supplémentaires?
+
+    *Réponse.* Il faut atteindre l'âge de cinq ans, sachant que
+    le lecteur a atteint deux ans. On obtient
+    $
+      prob(X gt.eq 5 mid(|) X gt.eq 2)
+        = frac(prob(X gt.eq 5), prob(X gt.eq 2))
+        = frac(e^(-(5/4)^3), e^(-(2/4)^3)) approx 0.1607.
+    $
 
   + Quelle est la durée de vie médiane?
 
-    *Réponse.* On résout $F(m) = 1/2$. On obtient
-    $m = 4 (ln(2))^(1/3) approx 3\,54$ ans.
+    *Réponse.* La médiane $m$ vérifie $S_X\(m\)=1/2$. Ainsi
+    $(m/4)^3=ln(2)$ et $m=4 (ln(2))^(1/3) approx 3.54$ ans.
 ]
 
 == Loi normale
 
-// slides/Module_04/03_normale.typ · pages 34
-La loi normale est probablement la loi de probabilité la plus utilisée dans les applications de la statistique. Quelques raisons de sa popularité :
+Lorsqu'on répète une mesure dans des conditions semblables, les valeurs
+peuvent se concentrer autour d'une valeur centrale, avec des écarts
+comparables de part et d'autre. La loi normale modélise ce type de
+répartition. Sa densité a la forme d'une cloche symétrique. Les
+intervalles proches du centre concentrent davantage de probabilité
+que des intervalles de même longueur situés plus loin.
 
-- modélise bien la distribution de beaucoup de variables d'intérêt
+La loi normale intervient aussi lorsqu'on additionne ou qu'on moyenne
+de nombreuses variables indépendantes, de même loi et de variance
+finie et positive. Le théorème central limite explique pourquoi une
+approximation normale est alors possible.
 
-- approxime la loi de plusieurs variables aléatoires de nature complexe (théorème central limite)
-
-- mène à des résultats analytiques dans plusieurs problèmes d'inférence statistique
-
-// slides/Module_04/03_normale.typ · pages 35
-#definition(title: [Loi normale et paramètres], breakable: false)[
-  La loi normale est définie par son espérance et sa variance.
-
-  Si $X$ suit une loi normale d'espérance $mu$ et de variance $sigma^2$, dénoté $X tilde.op cal(N)\(mu\,sigma^2\)$ alors $ f\(x\)= 1 / sqrt(2 pi sigma^2) e^(- 1 / 2 (frac(x - mu, sigma))^2)\,quad - oo < x < oo . $ Comme le nom des paramètres l'indique, on a alors $ upright(E)\(X\)= mu #h(2em) upright(V)\(X\)= sigma^2 $
-
-  $X tilde.op cal(N)\(4\,36\)= cal(N)\(4\,6^2\)$ donne $mu = 4$ et $sigma = 6$. Le deuxième paramètre est la variance.
+// slides/Module_04/03_normale.typ · pages 34–35
+#definition(title: [Loi normale])[
+  Soient $mu in bb(R)$ et $sigma>0$. On dit que $X$ suit la
+  *loi normale* $cal(N)\(mu,sigma^2\)$ lorsque sa densité sur $bb(R)$ est
+  $
+    f_X\(x\) = frac(1, sigma sqrt(2 pi))
+      e^(-frac(1,2) (frac(x-mu,sigma))^2).
+  $
+  La moyenne $mu$ situe le centre de la distribution. L'écart-type
+  $sigma$ règle son étalement autour du centre et s'exprime dans
+  la même unité que $X$. Le deuxième paramètre dans la notation
+  $cal(N)\(mu,sigma^2\)$ est la variance $sigma^2$.
 ]
 
-// slides/Module_04/03_normale.typ · pages 36
-#property(title: [Symétrie et forme de la loi normale])[
-  #align(center)[#illustration(image("../slides/Module_04/figures/normale_densite.svg"), w: 100%, h: 361pt)]
+La densité proposée est positive sur $bb(R)$. En posant $z=(x-mu)/sigma$,
+on a $dif x=sigma dif z$. L'intégrale de $f_X$ vaut donc $I/sqrt(2 pi)$, où
+$ I = integral_(-oo)^oo e^(-z^2/2) dif z. $
 
-  Pour $X tilde.op cal(N)\(0\,1\)$, $f\(- 2\)= f\(2\)$ et $upright(P)\(X < - 2\)= upright(P)\(X > 2\)$. La médiane est $mu$ : 50% de chaque côté, $upright(P)\(X < mu\)= 1\/2 = upright(P)\(X > mu\)$.
+En mettant $I$ au carré, on obtient une intégrale sur le plan.
+En coordonnées polaires, $z=r cos(theta)$ et $w=r sin(theta)$,
+donc $z^2+w^2=r^2$ et l'élément d'aire vaut $r dif r dif theta$.
+$
+  I^2 = integral_(bb(R)^2) e^(-(z^2+w^2)/2) dif z dif w 
+      = integral_0^(2 pi) integral_0^oo e^(-r^2/2) r dif r dif theta 
+      = 2 pi [-e^(-r^2/2)]_0^oo = 2 pi.
+$
+Comme $I>0$, on a $I=sqrt(2 pi)$ et donc $integral_(-oo)^oo f_X\(x\) dif x=1$.
 
-  // slides/Module_04/03_normale.typ · pages 37
 
-  - $f\(x\)gt.eq 0$ pour tout $x in bb(R)$
+Pour $u<v$, le même changement de variable donne
+$
+  prob(u<X<v) &= integral_u^v f_X\(x\) dif x 
+    = frac(1,sqrt(2 pi)) integral_((u-mu)/sigma)^((v-mu)/sigma)
+       e^(-z^2/2) dif z 
+    = Phi(frac(v-mu,sigma))-Phi(frac(u-mu,sigma)).
+$
+Ici, $Phi$ désigne la fonction de répartition de la loi normale
+centrée réduite, définie plus loin. On obtient la probabilité en lisant
+ses valeurs aux deux seuils standardisés.
 
-  - $lim_(x arrow.r - oo) f\(x\)= 0$ et $lim_(x arrow.r oo) f\(x\)= 0$
+#block(breakable: true)[
+  #property(title: [Espérance et variance de la loi normale])[
+    Si $X tilde.op cal(N)\(mu,sigma^2\)$, alors
+    $ expect(X)=mu, quad Var(X)=sigma^2. $
+  ]
 
-  - $f\(mu - x\)= f\(mu + x\)$ pour tout $x in bb(R)$, donc cette densité est symétrique autour de $mu$
+  #proof[
+    Dans les intégrales des moments, on pose $z=(x-mu)/sigma$
+    et on note $phi.alt\(z\)=1/sqrt(2 pi) e^(-z^2/2)$. Ainsi,
+    $f_X\(x\) dif x=phi.alt\(z\) dif z$. On obtient
+    $ expect(X-mu)=sigma integral_(-oo)^oo z phi.alt\(z\) dif z=0. $
+    L'intégrale est nulle parce que $z phi.alt\(z\)$ est impaire
+    et absolument intégrable. Il en découle que $expect(X)=mu$.
 
-  - $f\(x\)$ atteint son unique maximum en $x = mu$
-
-  - $f\(x\)$ a deux points d'inflexion, un en $mu - sigma$ et un en $mu + sigma$ (la deuxième dérivée est nulle)
-
-  Sur la courbe dessinée, le maximum est indiqué en $mu$ et deux points orange repèrent les points d'inflexion en $mu - sigma$ et $mu + sigma$.
+    Pour la variance, on utilise $phi.alt'\(z\)=-z phi.alt\(z\)$.
+    Une intégration par parties donne
+    $
+      integral_(-oo)^oo z^2 phi.alt\(z\) dif z
+        = -integral_(-oo)^oo z phi.alt'\(z\) dif z 
+        = [-z phi.alt\(z\)]_(-oo)^oo
+          + integral_(-oo)^oo phi.alt\(z\) dif z = 1.
+    $
+    Le terme de bord est nul car $z phi.alt\(z\)$ tend vers $0$
+    aux deux extrémités, et $phi.alt$ est une densité. Ainsi,
+    $ Var(X)=expect((X-mu)^2)=sigma^2 integral_(-oo)^oo z^2 phi.alt\(z\) dif z=sigma^2. $
+  ]
 ]
 
-// slides/Module_04/03_normale.typ · pages 38
-Rappel : Si $X tilde.op cal(N)\(mu\,sigma^2\)$ alors $ f\(x\)= 1 / sqrt(2 pi sigma^2) e^(- 1 / 2 (frac(x - mu, sigma))^2)\,quad - oo < x < oo . $ Donc, $ F\(x\)= integral_(- oo)^x 1 / sqrt(2 pi sigma^2) e^(- 1 / 2 (frac(t - mu, sigma))^2) thin d t $ Il n'y a pas de solution analytique à cette intégrale. On doit obtenir ces valeurs à l'aide de logiciels, comme R ou d'une table.
-
-#remark(title: [Complément])[
-$upright(P)\(X lt.eq x\)= F\(x\)$. Interprétation : « pas de primitive $arrow.r.double$ table de la $cal(N)\(0\,1\)$ ».
+// slides/Module_04/03_normale.typ · pages 36–37
+#block(breakable: true)[
+  #property(title: [Forme et symétrie de la densité normale])[
+    La densité d'une loi $cal(N)\(mu,sigma^2\)$ est symétrique
+    autour de $mu$ et tend vers $0$ aux deux extrémités.
+    Elle atteint son maximum en $mu$ et ses points d'inflexion
+    sont en $mu-sigma$ et $mu+sigma$. La médiane vaut $mu$.
+  ]
 ]
 
-// slides/Module_04/03_normale.typ · pages 39
-#definition(title: [Loi normale centrée réduite et fonction de répartition], breakable: false)[
-  La loi $cal(N)\(0\,1\)$ est appelée #strong[loi normale standard] ou encore #strong[loi normale centrée réduite]. Cette loi est très importante, et mérite donc une notation spéciale :
+#figure(
+  image(
+    "../figures/chapitre-04/densite-repartition-loi-normale.svg",
+    width: 410pt,
+    alt: "Densités et répartitions des lois normales de moyenne 0 et variances 1 et 2, puis de moyenne 2 et variance 2. Chaque répartition vaut 0.5 à la moyenne.",
+  ),
+  caption: [
+    Lois $cal(N)\(0,1\)$, $cal(N)\(0,2\)$ et $cal(N)\(2,2\)$.
+    L'écart-type règle l'étalement de la densité et chaque
+    fonction de répartition vaut $1/2$ à sa moyenne.
+  ],
+)
 
-  Si $Z tilde.op cal(N)\(0\,1\)$ alors on dénote
+=== Loi normale centrée réduite
 
-  - $phi.alt\(z\)$ la densité de $Z$ \ $phi.alt\(z\)=\(2 pi\)^(- 1\/2)e^(- z^2\/2)$
+// slides/Module_04/03_normale.typ · pages 38–39
+#definition(title: [Loi normale centrée réduite], breakable: true)[
+  La *loi normale centrée réduite*, aussi appelée *loi normale standard*,
+  est la loi $cal(N)\(0,1\)$. Elle est centrée parce que sa moyenne
+  vaut $0$ et réduite parce que son écart-type vaut $1$.
 
-  - $Phi\(z\)$ la fonction de répartition de $Z$
+  Pour $Z tilde.op cal(N)\(0,1\)$ et $z in bb(R)$, on utilise deux
+  fonctions.
 
-  $Phi\(z\)$ n'a toujours pas de forme analytique, mais les livres de statistiques ont une table des valeurs de $Phi\(z\)$.
+  - La *densité* est notée $phi.alt$ et vaut
+    $ phi.alt\(z\) = frac(1,sqrt(2 pi)) e^(-z^2/2). $
 
-  La densité est symétrique autour de zéro. La fonction de répartition est $Phi\(z\)= F\(z\)= upright(P)\(Z lt.eq z\)$.
+  - La *fonction de répartition* est notée $Phi$. Elle donne l'aire
+    sous la densité à gauche du seuil $z$.
+    $ Phi\(z\) = prob(Z lt.eq z) = integral_(-oo)^z phi.alt\(u\) dif u. $
 ]
 
-// slides/Module_04/03_normale.typ · pages 40
-#example(title: [Lire une probabilité dans la table normale], breakable: true)[
-  #align(center)[#illustration(image("../slides/Module_04/figures/table_normale_extrait.svg"), w: 100%, h: 361pt)]
+On lit les valeurs de $Phi$ dans une table ou on les calcule avec
+un logiciel. Par symétrie de la densité autour de zéro,
+$ Phi\(-z\) = 1-Phi\(z\). $
+On utilise le complément pour l'aire à droite et une différence
+pour l'aire entre deux seuils.
 
-  Comment lire dans la table la probabilité que $Z <= 1\,28$?
+// slides/Module_04/03_normale.typ · page 40
+#figure(
+  image(
+    "../figures/chapitre-04/table-normale-centree-reduite.svg",
+    width: 410pt,
+    alt: "Table de la normale centrée réduite. La ligne 1.1 et la colonne 0.05 donnent 0.87493. L'aire sous la densité à gauche de 1.15 représente cette probabilité.",
+  ),
+  caption: [
+    Valeurs de $Phi\(z\)$ arrondies à cinq décimales. Pour retrouver
+    la case d'un seuil $z$, on lit ses unités et ses dixièmes dans
+    la colonne de gauche et ses centièmes dans l'en-tête du tableau.
+  ],
+)
 
-  *Réponse.* Pour $1\,28 = 1\,2 + 0\,08$, la ligne $1\,2$ et la colonne $0\,08$ donnent $upright(P)\(Z lt.eq 1\,28\)= Phi\(1\,28\)= 0\,89973$. La seconde lecture encadre $upright(P)\(Z lt.eq 0\,936\)$ entre $0\,82381$ et $0\,82639$.
+#example(title: [Lire une probabilité dans la table normale])[
+  Soit $Z tilde.op cal(N)\(0,1\)$.
+
+  + Quelle est la probabilité $prob(Z lt.eq 1.28)$?
+
+    *Réponse.* On décompose $1.28=1.2+0.08$. La ligne $1.2$ et la
+    colonne $0.08$ donnent $Phi\(1.28\) approx 0.89973$.
+
+  + Comment encadrer $prob(Z lt.eq 0.936)$ avec la table au centième?
+
+    *Réponse.* Comme $0.93 < 0.936 < 0.94$ et que $Phi$ est
+    croissante, on prend les deux valeurs voisines. La probabilité
+    se situe entre $Phi\(0.93\) approx 0.82381$ et
+    $Phi\(0.94\) approx 0.82639$ à la précision de la table.
 ]
 
-// slides/Module_04/03_normale.typ · pages 41
-// slides/Module_04/03_normale.typ · pages 42
-// slides/Module_04/03_normale.typ · pages 43
-#example(title: [Probabilités d'intervalle et de dépassement])[
-  Soit $X$ une variable normale centrée réduite de fonction de répartition
-  $Phi$. Par symétrie, $Phi(-a) = 1 - Phi(a)$.
+// slides/Module_04/03_normale.typ · pages 41–43
+#example(title: [Calculer des probabilités avec la table normale], breakable: true)[
+  #let reponse-illustree = grid.with(
+    columns: (1fr, 128pt),
+    column-gutter: 0.8em,
+    align: horizon,
+  )
 
-  + Quelle est la probabilité que $X < 1\,15$?
+  Soit $Z tilde.op cal(N)\(0,1\)$. Pour un seuil $z$ indiqué dans
+  la table, la valeur lue est $Phi\(z\) = prob(Z lt.eq z)$.
+  Comme $Z$ est à densité, inclure un seuil ou l'exclure donne
+  la même probabilité.
 
-    *Réponse.* $Phi(1\,15) = 0\,87493$.
+  + #block(breakable: false)[
+      Quelle est la probabilité que $Z<1.15$?
 
-  + Quelle est la probabilité que $X > 1\,15$?
+      #reponse-illustree(
+        [
+          *Réponse.* Comme $1.15=1.1+0.05$, on lit la case à
+          l'intersection de la ligne $1.1$ et de la colonne $0.05$.
+          $ prob(Z<1.15) = Phi\(1.15\) approx 0.87493. $
+        ],
+        image(
+          "../figures/chapitre-04/aire-normale-gauche-115.svg",
+          width: 100%,
+          alt: "La région sous la densité normale à gauche de 1.15 est colorée.",
+        ),
+      )
+    ]
 
-    *Réponse.* $1 - Phi(1\,15) = 0\,12507$.
+  + #block(breakable: false)[
+      Quelle est la probabilité que $Z>1.15$?
 
-  + Quelle est la probabilité que $0\,4 < X < 2\,12$?
+      #reponse-illustree(
+        [
+          *Réponse.* L'aire à droite de $1.15$ est le complément
+          de l'aire lue dans la table.
+          $
+            prob(Z>1.15) &= 1-Phi\(1.15\) \
+              &approx 1-0.87493 = 0.12507.
+          $
+        ],
+        image(
+          "../figures/chapitre-04/aire-normale-droite-115.svg",
+          width: 100%,
+          alt: "La région sous la densité normale à droite de 1.15 est colorée.",
+        ),
+      )
+    ]
 
-    *Réponse.* $Phi(2\,12) - Phi(0\,4) = 0\,98300 - 0\,65542 = 0\,32758$.
+  + #block(breakable: false)[
+      Quelle est la probabilité que $0.4<Z<2.12$?
 
-  + Quelle est la probabilité que $X < -1\,4$?
+      #reponse-illustree(
+        [
+          *Réponse.* On soustrait l'aire à gauche de $0.4$ de
+          l'aire à gauche de $2.12$.
+          $
+            prob(0.4<Z<2.12) &= Phi\(2.12\)-Phi\(0.4\) \
+              &approx 0.98300-0.65542 = 0.32758.
+          $
+        ],
+        image(
+          "../figures/chapitre-04/aire-normale-intervalle-04-212.svg",
+          width: 100%,
+          alt: "La région sous la densité normale entre les seuils 0.4 et 2.12 est colorée.",
+        ),
+      )
+    ]
 
-    *Réponse.* $1 - Phi(1\,4) = 0\,08076$.
+  + #block(breakable: false)[
+      Quelle est la probabilité que $Z < -1.4$?
 
-  + Quelle est la probabilité que $-1\,3 < X < 1\,98$?
+      #reponse-illustree(
+        [
+          *Réponse.* Par symétrie, l'aire à gauche de $-1.4$ égale
+          l'aire à droite de $1.4$.
+          $
+            prob(Z < -1.4) &= prob(Z>1.4) = 1-Phi\(1.4\) \
+              &approx 1-0.91924 = 0.08076.
+          $
+        ],
+        image(
+          "../figures/chapitre-04/aire-normale-gauche-moins-14.svg",
+          width: 100%,
+          alt: "La région sous la densité normale à gauche de moins 1.4 est colorée.",
+        ),
+      )
+    ]
 
-    *Réponse.* $Phi(1\,98) - (1 - Phi(1\,3)) = 0\,87935$.
+  + #block(breakable: false)[
+      Quelle est la probabilité que $-1.3<Z<1.98$?
 
-  + Quelle est la probabilité que $abs(X) < 2$?
+      #reponse-illustree(
+        [
+          *Réponse.* On calcule d'abord l'aire à gauche du seuil négatif
+          par symétrie. On obtient $Phi\(-1.3\)=1-Phi\(1.3\) approx
+          1-0.90320=0.09680$. On soustrait cette aire de celle à gauche
+          du seuil supérieur.
+          $
+            prob(-1.3<Z<1.98) &= Phi\(1.98\)-Phi\(-1.3\) \
+              &approx 0.97615-0.09680 = 0.87935.
+          $
+        ],
+        image(
+          "../figures/chapitre-04/aire-normale-intervalle-moins-13-198.svg",
+          width: 100%,
+          alt: "La région sous la densité normale entre les seuils moins 1.3 et 1.98 est colorée.",
+        ),
+      )
+    ]
 
-    *Réponse.* $prob(-2 < X < 2) = 2 Phi(2) - 1 approx 0\,9545$.
+  + #block(breakable: false)[
+      Quelle est la probabilité que $abs(Z)<2$?
+
+      #reponse-illustree(
+        [
+          *Réponse.* La condition $abs(Z)<2$ équivaut à $-2<Z<2$.
+          Comme $Phi\(-2\)=1-Phi\(2\)$, on a
+          $
+            prob(abs(Z)<2) &= Phi\(2\)-Phi\(-2\) = 2 Phi\(2\)-1 \
+              &approx 2 times 0.97725-1 = 0.95450.
+          $
+        ],
+        image(
+          "../figures/chapitre-04/aire-normale-intervalle-moins-2-2.svg",
+          width: 100%,
+          alt: "La région centrale sous la densité normale entre moins 2 et 2 est colorée.",
+        ),
+      )
+    ]
 ]
 
-// slides/Module_04/03_normale.typ · pages 44
-#example(title: [Lecture inverse de la table normale], breakable: false)[
-  + Pour $X tilde.op cal(N)(0,1)$, quelle valeur de $c$ vérifie
-    $prob(X < c) = 0\,78$?
+// slides/Module_04/03_normale.typ · page 44
+#example(title: [Lire un quantile dans la table normale])[
+  #let reponse-illustree = grid.with(
+    columns: (1fr, 128pt),
+    column-gutter: 0.8em,
+    align: horizon,
+  )
 
-    *Réponse.* $Phi(0\,77) = 0\,77935$ et $Phi(0\,78) = 0\,78230$.
-    Au centième, on lit $c approx 0\,77$.
+  Soit $Z tilde.op cal(N)\(0,1\)$.
 
-  + Quelle valeur vérifie $prob(X > c) = 0\,943$?
+  + Quelle valeur de $c$ vérifie $prob(Z<c)=0.78$?
 
-    *Réponse.* Par symétrie, $Phi(-c) = 0\,943$. Comme
-    $Phi(1\,58) = 0\,94295$, on obtient $c approx -1\,58$.
+    #reponse-illustree(
+      [
+        *Réponse.* On cherche $0.78$ dans le corps de la table.
+        Comme $Phi\(0.77\) approx 0.77935$ et
+        $Phi\(0.78\) approx 0.78230$, on obtient $c approx 0.77$
+        au centième.
+      ],
+      image(
+        "../figures/chapitre-04/quantile-normale-aire-gauche.svg",
+        width: 100%,
+        alt: "L'aire colorée à gauche du quantile c est de 0.78. Le quantile c se trouve à droite de zéro.",
+      ),
+    )
+
+  + Quelle valeur de $c$ vérifie $prob(Z>c)=0.943$?
+
+    #reponse-illustree(
+      [
+        *Réponse.* Par symétrie, $prob(Z>c)=Phi\(-c\)$.
+        La table donne $Phi\(1.58\) approx 0.94295$, donc
+        $c approx -1.58$.
+      ],
+      image(
+        "../figures/chapitre-04/quantile-normale-aire-droite.svg",
+        width: 100%,
+        alt: "L'aire colorée à droite du quantile c est de 0.943. Le quantile c se trouve à gauche de zéro.",
+      ),
+    )
 ]
 
-// slides/Module_04/03_normale.typ · pages 45
 === Standardisation et calculs de probabilités
 
-Si $X tilde.op cal(N)\(mu\,sigma^2\)$, et qu'on veut calculer des probabilités pour $X$, on peut utiliser la table pour la loi normale standard grâce au processus de #strong[standardisation] : $ F_X\(x\)= upright(P)\(X lt.eq x\) & = integral_(- oo)^x 1 / sqrt(2 pi sigma^2) e^(- 1 / 2\(frac(t - mu, sigma)\)^2) thin d t\
- & = integral_(- oo)^(\(x - mu\)\/sigma) 1 / sqrt(2 pi) e^(- 1 / 2 z^2) thin d z\
- & = Phi (frac(x - mu, sigma)) . $ Pour calculer la valeur de la fonction de répartition en $x$ pour une $cal(N)\(mu\,sigma^2\)$, on peut simplement calculer la fonction de répartition de la loi normale standard en $frac(x - mu, sigma)$, par exemple à l'aide de la table.
+// slides/Module_04/03_normale.typ · pages 45–48
+#block(breakable: true)[
+  #theorem(title: [Standardisation d'une variable normale])[
+    Soit $X tilde.op cal(N)\(mu,sigma^2\)$ avec $sigma>0$.
+    La variable standardisée de $X$ est
+    $ Z = frac(X-mu,sigma). $
+    Elle suit la loi normale centrée réduite $cal(N)\(0,1\)$.
+    On peut donc calculer la fonction de répartition de $X$ à
+    l'aide de $Phi$. Pour tout réel $x$,
+    $ F_X\(x\) = prob(X lt.eq x) = Phi(frac(x-mu,sigma)). $
+  ]
 
-#remark(title: [Complément])[
-$z =\(t - mu\)\/sigma$ et $d t = sigma thin d z$. La dernière ligne représente $upright(P) { Z lt.eq\(x - mu\)\/sigma }$.
+  #proof[
+    Soit $z in bb(R)$. Dans l'inégalité $Z lt.eq z$, on multiplie
+    les deux membres par $sigma>0$, puis on ajoute $mu$. On obtient
+    $
+      F_Z\(z\) = prob(Z lt.eq z) = prob(X lt.eq mu+sigma z)
+        = integral_(-oo)^(mu+sigma z) f_X\(t\) dif t.
+    $
+    On pose $t=mu+sigma u$, de sorte que $dif t = sigma dif u$.
+    La borne inférieure reste $-oo$ et la borne supérieure devient
+    $u=z$. Le facteur $sigma$ du changement de variable se simplifie
+    avec le facteur $1/sigma$ de la densité.
+    $
+      sigma f_X\(mu+sigma u\) = frac(1,sqrt(2 pi)) e^(-u^2/2)
+        = phi.alt\(u\).
+    $
+    On obtient donc $F_Z\(z\)=integral_(-oo)^z phi.alt\(u\) dif u=Phi\(z\)$.
+    Comme cette égalité est vraie pour tout réel $z$, $Z$ suit
+    la loi $cal(N)\(0,1\)$.
+
+    Enfin, l'événement $X lt.eq x$ correspond à
+    $Z lt.eq (x-mu)/sigma$. Ainsi,
+    $ F_X\(x\)=F_Z (frac(x-mu,sigma))=Phi(frac(x-mu,sigma)). $
+  ]
 ]
 
-// slides/Module_04/03_normale.typ · pages 46
-#theorem(title: [Standardisation d'une variable normale], breakable: false)[
-  Un raisonnement similaire permet de montrer que si $ X tilde.op cal(N)\(mu\,sigma^2\) $ alors $ Z = frac(\(X - mu\), sigma) tilde.op cal(N)\(0\,1\). $ #strong[$arrow.r.double$ Seule une table de la loi normale standard est requise!]
+La standardisation exprime les seuils en nombre d'écarts-types
+par rapport à la moyenne. Pour calculer une probabilité, on
+standardise chacun des seuils. Pour trouver un quantile, on lit
+d'abord le quantile $z$ de la loi centrée réduite, puis on revient
+à l'unité de $X$ avec $x=mu+sigma z$.
 
-  $upright(E)\[X\]= mu$, $upright(V)\[X\]= sigma^2$. On divise par l'écart-type : $ frac(X - upright(E)\[X\], sqrt(upright(V)\[X\])) tilde.op cal(N)\(0\,1\). $ Exemple : si $X tilde.op cal(N)\(5\,16\)$ alors $Z =\(X - 5\)\/4 tilde.op cal(N)\(0\,1\)$.
+// slides/Module_04/03_normale.typ · pages 49–50
+#example(title: [Probabilités et quantiles pour la masse des camions], breakable: true)[
+  La masse $X$ d'un camion, en tonnes, suit une loi normale de
+  moyenne $50$ et d'écart-type $10$. On pose $Z=(X-50)/10$.
 
-  // slides/Module_04/03_normale.typ · pages 47
+  + Quelle est la probabilité qu'un camion pèse plus de $70$ tonnes?
 
-  Supposons que $X tilde.op cal(N)\(mu\,sigma^2\)$ et que l'on cherche $upright(P)\(a < X lt.eq b\)$. Alors si $Z =\(X - mu\)\/sigma$, on a que $Z tilde.op cal(N)\(0\,1\)$. Donc $ upright(P)\(a < X lt.eq b\) & = upright(P) (frac(a - mu, sigma) < frac(X - mu, sigma) lt.eq frac(b - mu, sigma))\
-   & = upright(P) (frac(a - mu, sigma) < Z lt.eq frac(b - mu, sigma))\
-   & = Phi (frac(b - mu, sigma)) - Phi (frac(a - mu, sigma)) . $
+    *Réponse.* Le seuil $70$ donne $z=(70-50)/10=2$. Donc
+    $ prob(X>70) = prob(Z>2) = 1-Phi\(2\) approx 0.0228. $
+
+  + Quelle proportion des camions pèse entre $40$ et $60$ tonnes?
+
+    *Réponse.* Les deux seuils standardisés sont $-1$ et $1$.
+    $
+      prob(40<X<60) = Phi\(1\)-Phi\(-1\) = 2 Phi\(1\)-1 approx 0.6827.
+    $
+
+  + Quelle masse dépasse celle de $97.5$ % des camions?
+
+      *Réponse.* Soit $m$ la masse cherchée et $z_m=(m-50)/10$.
+      $ prob(X<m) = 0.975 <=> prob(Z<z_m) = 0.975. $
+      Donc $z_m &= Phi^(-1)\(0.975\) approx 1.96$. Finalement, on obtient
+      $ m = 50+10 z_m approx 69.6 thin "tonnes". $
+
+  + Quelle masse est dépassée par $97.5$ % des camions?
+
+      *Réponse.* Soit $m$ la masse cherchée et $z_m=(m-50)/10$.
+      $ prob(X>m) = 0.975 <=> prob(Z>z_m) = 0.975 <=> prob(Z<z_m) = 0.025. $
+      Donc $z_m &= Phi^(-1)\(0.025\) = -Phi^(-1)\(0.975\) approx -1.96$. Finalement, on obtient
+      $ m &= 50+10 z_m approx 30.4 thin "tonnes". $
 ]
 
-// slides/Module_04/03_normale.typ · pages 48
-Les problèmes impliquant des calculs de probabilités pour la loi normale se résolvent donc en deux étapes :
+=== Combinaisons linéaires
 
-+ standardiser la v.a. d'intérêt pour obtenir des probabilités impliquant la $cal(N)\(0\,1\)$\;
+Une combinaison linéaire est une somme pondérée de variables aléatoires.
+Les poids sont des constantes qui déterminent la contribution de chaque
+variable. Pour calculer un total, on donne à chaque variable le poids $1$.
+Pour calculer la moyenne de $n$ variables, on leur donne le poids $1/n$.
 
-+ aller chercher les valeurs de $Phi\(dot.op\)$ dans une table
+// slides/Module_04/03_normale.typ · page 51
+#block(breakable: true)[
+  #theorem(title: [Combinaison de normales indépendantes])[
+    Soient $X_1, dots.h, X_n$ des variables mutuellement indépendantes,
+    avec $X_i tilde.op cal(N)\(mu_i,sigma_i^2\)$ pour chaque $i$.
+    On fixe des coefficients réels $a_1, dots.h, a_n$, dont au moins
+    un est non nul. Alors $Y=sum_(i=1)^n a_i X_i$ suit la loi normale
+    $cal(N)\(mu_Y,sigma_Y^2\)$, où
+    $
+      mu_Y = sum_(i=1)^n a_i mu_i,
+      quad sigma_Y^2 = sum_(i=1)^n a_i^2 sigma_i^2.
+    $
+  ]
 
-Comme la densité $cal(N)\(0\,1\)$ est symétrique autour de 0, $ Phi\(- x\)= 1 - Phi\(x\)quad upright("pour tout ") x in bb(R) . $ Les livres donnent donc généralement les valeurs de $Phi\(x\)$ pour $x > 0$.
+  #proof[
+    Posons $U_i=a_i (X_i-mu_i)$. Si $a_i=0$, alors $U_i=0$.
+    Pour $a_i eq.not 0$, on a
+    $
+      frac(U_i, abs(a_i) sigma_i)
+        = frac(a_i, abs(a_i)) frac(X_i-mu_i, sigma_i).
+    $
+    Le dernier facteur suit la loi $cal(N)\(0,1\)$. Par symétrie,
+    le produit par $a_i/abs(a_i)$ suit aussi cette loi. Ainsi,
+    pour $a_i eq.not 0$, la fonction de répartition de $U_i$ est
+    $Phi\(frac(u,abs(a_i) sigma_i)\)$, celle de
+    $cal(N)\(0,a_i^2 sigma_i^2\)$. Les variables $U_i$ sont
+    indépendantes, car chacune dépend uniquement de $X_i$.
 
-#remark(title: [Complément])[
-Les deux queues de la courbe, à gauche de $- x$ et à droite de $x$, sont hachurées de la même couleur.
+    Soient maintenant $U$ et $V$ deux normales centrées
+    indépendantes, de variances $v_1>0$ et $v_2>0$. Par indépendance,
+    la fonction de répartition de leur somme s'écrit
+    $
+      F_(U+V)\(s\) = integral_(-oo)^oo f_U\(t\) F_V\(s-t\) dif t.
+    $
+    Comme $f_V$ est bornée et $f_U$ est intégrable, on peut dériver
+    sous l'intégrale. En remplaçant $f_U$ et $f_V$ par leurs
+    expressions, on obtient
+    $
+      f_(U+V)\(s\) = frac(1,2 pi sqrt(v_1 v_2))
+        integral_(-oo)^oo exp(-frac(1,2) (frac(t^2,v_1) + frac((s-t)^2,v_2))) dif t.
+    $
+
+    Posons $v=v_1+v_2$ et $tau^2=(v_1 v_2)/v$, avec $tau>0$.
+    En complétant le carré en $t$, on trouve
+    $
+      frac(t^2,v_1)+frac((s-t)^2,v_2)
+        = frac((t-(v_1 s)/v)^2,tau^2)+frac(s^2,v).
+    $
+    Par le changement de variable $z=frac(t-(v_1 s)/v, tau, style: "horizontal")$,
+    l'intégrale de $exp(-frac((t-(v_1 s)/v)^2,2 tau^2, style: "horizontal"))$ sur $bb(R)$
+    vaut $tau sqrt(2 pi)$. Il reste donc
+    $
+      f_(U+V)\(s\) = frac(tau sqrt(2 pi),2 pi sqrt(v_1 v_2)) exp(-frac(s^2,2 v))
+        = frac(1,sqrt(2 pi v)) exp(-frac(s^2,2 v)).
+    $
+    C'est la densité de la loi $cal(N)\(0,v_1+v_2\)$.
+
+    On applique ce résultat successivement aux termes $U_i$ de
+    coefficient non nul. À chaque étape, la somme partielle est
+    indépendante du terme suivant. La somme des $U_i$ suit donc
+    la loi $cal(N)\(0,sum_(i=1)^n a_i^2 sigma_i^2\)$.
+    Comme $Y=mu_Y+sum_(i=1)^n U_i$, la loi de $Y$ est
+    $cal(N)\(mu_Y,sigma_Y^2\)$.
+  ]
 ]
 
-// slides/Module_04/03_normale.typ · pages 49
-// slides/Module_04/03_normale.typ · pages 50
-#example(title: [Probabilités et quantiles pour la masse des camions])[
-  La masse $X$ d'un camion, en tonnes, suit une loi normale de moyenne 50
-  et d'écart-type 10. Posons $Z = (X-50)/10$.
+Par linéarité de l'espérance, chaque terme $a_i X_i$ contribue
+$a_i mu_i$ à la moyenne. Sa variance vaut $a_i^2 sigma_i^2$.
+L'indépendance permet d'additionner ces variances.
 
-  + Quelle est la probabilité qu'un camion pèse plus de 70 tonnes?
+Des variables sont dites *conjointement normales* lorsque chacune
+de leurs combinaisons linéaires suit une loi normale ou est constante.
+Si elles sont dépendantes, le calcul de la variance tient compte
+des covariances, comme au @chap-lois-conjointes.
 
-    *Réponse.* $prob(Z > 2) = 1 - Phi(2) approx 0\,0228$.
-
-  + Quelle proportion des camions pèse entre 40 et 60 tonnes?
-
-    *Réponse.* $prob(-1 < Z < 1) = 2 Phi(1) - 1 approx 0\,6827$.
-
-  + Quelle masse dépasse celle de 97,5 % des camions?
-
-    *Réponse.* Le quantile normal vaut $1\,96$, donc la masse est
-    $50 + 1\,96 times 10 = 69\,6$ tonnes.
-
-  + Quelle masse est dépassée par 97,5 % des camions?
-
-    *Réponse.* Par symétrie, le quantile normal correspondant vaut $-1\,96$.
-    La masse est $50 - 1\,96 times 10 = 30\,4$ tonnes.
-]
-
-// slides/Module_04/03_normale.typ · pages 51
-#theorem(title: [Combinaisons linéaires de variables normales indépendantes], breakable: false)[
-  #strong[Une combinaison linéaire de variables aléatoires normales est aussi une variable aléatoire normale], peu importe si les v.a. sont indépendantes ou pas --- à condition qu'elles soient #strong[conjointement normales] (et pas seulement normales chacune de leur côté).
-
-  On peut calculer sa moyenne et sa variance avec les formules vues précédemment pour les combinaisons linéaires de variables aléatoires.
-
-  Par exemple, si $X_1\,X_2\,dots.h\,X_n$ sont des v.a. #strong[indépendantes] et que $X_i tilde.op cal(N)\(mu_i\,sigma_i^2\)$ pour $i = 1\,dots.h\,n$, alors $ Y = X_1 + X_2 + dots.h.c + X_n tilde.op cal(N) #h(-1em) (sum_(i = 1)^n mu_i \, sum_(i = 1)^n sigma_i^2) $ et $ W = a_1 X_1 + dots.h.c + a_n X_n tilde.op cal(N) #h(-1em) (sum_(i = 1)^n a_i mu_i \, sum_(i = 1)^n a_i^2 sigma_i^2) . $
-
-  Annotations en vert : $upright(E)\[a_i X_i\]= a_i mu_i$ et $upright(V)\[a_i X_i\]= a_i^2 sigma_i^2$.
-]
-
-// slides/Module_04/03_normale.typ · pages 52
+// slides/Module_04/03_normale.typ · pages 52–53
 #example(title: [Rendement d'un portefeuille], breakable: true)[
-  Le portefeuille d'actions de votre firme est constitué à 20% d'actions de ABC, 30% d'actions de EFG et 50% d'actions de WXY. On vous dit que les rendements des trois titres sont des v.a. normales indépendantes de variance 0,09 et de moyenne 0,12 pour ABC, 0,15 pour EFG et 0,18 pour WXY. Quelle est la probabilité que le rendement global de ce portefeuille excède 0,17?
+  Un portefeuille contient $20$ % de titres ABC, $30$ % de titres
+  EFG et $50$ % de titres WXY. Leurs rendements $A,E,W$ sont
+  indépendants et suivent des lois normales de variance $0.09$,
+  avec des moyennes respectives de $0.12$, $0.15$ et $0.18$.
 
-  *Réponse.* \(Note : Le rendement global du portefeuille est la combinaison linéaire des rendements des actions individuelles dont les poids sont les proportions de chaque action dans le portefeuille.)
+  + Quelle est la loi du rendement $R$ du portefeuille?
 
-  $A tilde.op cal(N)\(0\,12\;0\,09\)$, $E tilde.op cal(N)\(0\,15\;0\,09\)$ et $W tilde.op cal(N)\(0\,18\;0\,09\)$. $ R & = 0\,2 A + 0\,3 E + 0\,5 W\,\
-  upright(E)\[R\] & = 0\,2\(0\,12\)+ 0\,3\(0\,15\)+ 0\,5\(0\,18\)= 0\,159\,\
-  upright(V)\[R\] & = 0\,2^2\(0\,09\)+ 0\,3^2\(0\,09\)+ 0\,5^2\(0\,09\)= 0\,0342 . $ Pas de covariance par indépendance. $R tilde.op cal(N)\(0\,159\;0\,0342\)$.
+    *Réponse.* On multiplie chaque rendement par la part de son
+    titre dans le portefeuille, ce qui donne $R=0.2 A+0.3 E+0.5 W$.
+    On applique le théorème aux trois rendements indépendants.
+    $
+      expect(R) &= 0.2 times 0.12 + 0.3 times 0.15 + 0.5 times 0.18 = 0.159, \
+      Var(R) &= (0.2^2+0.3^2+0.5^2) times 0.09 = 0.0342.
+    $
+    Ainsi, $R tilde.op cal(N)\(0.159,0.0342\)$.
 
-  // slides/Module_04/03_normale.typ · pages 53
+  + Quelle est la probabilité que $R$ dépasse $0.17$?
 
-  $ R tilde.op cal(N)\(0\,159 thin\;sigma^2 = 0\,0342\) $ $ upright(P)\(R > 0\,17\) & = upright(P) (frac(R - 0\,159, sqrt(0\,0342)) > frac(0\,17 - 0\,159, sqrt(0\,0342)))\
-   & = upright(P)\(Z > 0\,0595\)tilde.eq upright(P)\(Z > 0\,06\)\
-   & = 1 - Phi\(0\,06\)= 1 - 0\,52392\
-   & = 0\,47608 tilde.eq #box(stroke: black, inset: 3pt, [$ 0\,476 $]) . $ Table : on arrondit $z$ à 2 décimales.
+    *Réponse.* L'écart-type de $R$ vaut $sqrt(0.0342)$. On
+    standardise le seuil $0.17$, puis on calcule l'aire à droite :
+    $
+      z = frac(0.17-0.159,sqrt(0.0342)) approx 0.0595, 
+      quad text("et") quad
+      prob(R>0.17) = 1-Phi\(z\) approx 0.4763.
+    $
+    Avec la table au centième, on arrondit $z$ à $0.06$. La table
+    donne $Phi\(0.06\) approx 0.52392$, donc on obtient
+    $1-0.52392 approx 0.4761$.
 ]
 
-// slides/Module_04/04_tcl_approximation.typ · pages 54
-#theorem(title: [Théorème central limite])[
-Soit $X_1, X_2, dots.h$ une suite de variables indépendantes et de même loi, de moyenne $mu$ et de variance $0 < sigma^2 < oo$. La somme centrée et réduite $(sum_(i=1)^n X_i - n mu)/(sigma sqrt(n))$ converge en loi vers $cal(N)(0,1)$.
+== Théorème central limite
 
-Alors si $n$ est assez grand (généralement $n gt.eq 30$), $ Y & = X_1 + dots.h + X_n med approx med cal(N)\(n mu\,n sigma^2\)\
-overline(X) & = frac(X_1 + dots.h + X_n, n) med approx med cal(N) (mu \, sigma^2 / n) . $
+Quand on additionne ou qu'on moyenne un grand nombre d'observations,
+on cherche souvent à calculer une probabilité pour le total ou pour
+la moyenne. Le théorème central limite permet de le faire en utilisant
+une loi normale. Pour comparer les sommes obtenues avec des nombres
+d'observations différents, on les ramène à une moyenne de $0$ et à
+un écart-type de $1$.
 
-Nous appelons ce théorème, le #emph[théorème central limite] (TCL).
-
-Le seuil $n gt.eq 30$ est indicatif : la vitesse de convergence dépend en réalité de l'asymétrie de la distribution sous-jacente (une loi très asymétrique peut nécessiter un $n$ plus grand).
+// slides/Module_04/04_tcl_approximation.typ · page 54
+#theorem(title: [Théorème central limite], breakable: true)[
+  Soient $X_1,X_2,dots.h$ des variables aléatoires indépendantes et
+  de même loi, de moyenne $mu$ et de variance $0<sigma^2<oo$.
+  On note 
+  $ S_n=sum_(i=1)^n X_i quad text("leur somme et") quad overline(X)_n=S_n/n  quad text("leur moyenne"). $ La somme standardisée et la
+  moyenne standardisée donnent la même variable :
+  $
+    Z_n=frac(S_n-n mu,sigma sqrt(n))
+      =frac(overline(X)_n-mu,sigma/sqrt(n)).
+  $
+  Lorsque $n$ tend vers l'infini, la fonction de répartition de
+  $Z_n$ tend vers celle de la loi normale centrée réduite.
+  $
+    lim_(n arrow.r oo) prob(Z_n lt.eq z) = Phi\(z\)
+      quad "pour tout " z in bb(R).
+  $
 ] <theorem-module-04-48>
 
-#remark(title: [Complément])[
-« Quelconque » est souligné et annoté « pas nécessairement normale ». Le signe $approx$ se lit « suit approximativement ».
+Pour choisir la loi normale qui servira à l'approximation, on calcule
+l'espérance et la variance de la quantité étudiée. La linéarité de
+l'espérance permet d'additionner les moyennes, et l'indépendance permet
+d'additionner les variances.
+$
+  expect(S_n) = sum_(i=1)^n expect(X_i) = n mu,
+  quad Var(S_n) = sum_(i=1)^n Var(X_i) = n sigma^2.
+$
+Pour obtenir la moyenne $overline(X)_n= frac(S_n,n, style: "horizontal")$, on multiplie la somme par $1/n$. L'espérance est donc multipliée par $1/n$, et la variance, par $1/n^2$.
+$
+  expect(overline(X)_n) = frac(expect(S_n),n) = mu,
+  quad Var(overline(X)_n) = frac(Var(S_n),n^2) = frac(sigma^2,n).
+$
+Les écarts-types sont donc $sigma sqrt(n)$ pour la somme et
+$sigma/sqrt(n)$ pour la moyenne. Si on quadruple le nombre
+d'observations, l'écart-type du total double et celui de la moyenne
+est divisé par deux. La moyenne des observations se concentre ainsi
+autour de $mu$ quand $n$ augmente.
+
+Le théorème central limite permet d'utiliser, pour $n$ assez grand,
+des lois normales de mêmes espérances et variances.
+$
+  S_n approx cal(N)(n mu,n sigma^2),
+  quad overline(X)_n approx cal(N)(mu,sigma^2/n).
+$
+Si les $X_i$ sont elles-mêmes normales, ces lois sont exactes pour
+tout $n$ d'après le théorème sur les combinaisons de normales
+indépendantes.
+
+Pour calculer une probabilité, on soustrait l'espérance au seuil
+et on divise par l'écart-type. Un seuil de total $s$ et un seuil de
+moyenne $x$ donnent ainsi
+$
+  prob(S_n lt.eq s) &= prob(Z_n lt.eq frac(s-n mu,sigma sqrt(n)))
+    approx Phi(frac(s-n mu,sigma sqrt(n))), \
+  prob(overline(X)_n lt.eq x) &= prob(Z_n lt.eq frac(x-mu,sigma/sqrt(n)))
+    approx Phi(frac(x-mu,sigma/sqrt(n))).
+$
+Si $s=n x$, les deux seuils standardisés sont égaux, car les
+événements $S_n lt.eq n x$ et $overline(X)_n lt.eq x$ coïncident.
+Pour une probabilité de dépassement, on prend le complément.
+Pour un intervalle $a<S_n lt.eq b$, on soustrait la probabilité
+cumulée à $a$ de celle à $b$.
+
+Le seuil $n gt.eq 30$ sert de repère. Une loi très asymétrique peut
+nécessiter davantage d'observations. La précision dépend aussi de
+la position du seuil standardisé. Pour une probabilité très petite,
+un faible écart absolu peut représenter une part importante de la
+valeur cherchée. L'exemple de l'urne permet de comparer des
+probabilités cumulées exactes à celles de la normale centrée réduite.
+
+// slides/Module_04/04_tcl_approximation.typ · page 55
+#example(title: [Du tirage d'une boule à la somme de deux tirages], breakable: true)[
+  Une urne contient trois boules numérotées $1$, $2$ et $3$. On tire
+  au hasard avec remise, ce qui rend les tirages indépendants.
+  On note $X_i$ le numéro obtenu au tirage $i$.
+
+  + Quelle est la loi de $X_1$?
+
+    *Réponse.* Les trois boules sont équiprobables. Les valeurs
+    $1$, $2$ et $3$ ont chacune une probabilité de $1/3$.
+
+  + Quelle est la loi de la somme $S_2=X_1+X_2$?
+
+    *Réponse.* Les neuf couples ordonnés sont équiprobables. Il y a
+    respectivement $1$, $2$, $3$, $2$ et $1$ couples qui donnent
+    les sommes $2$, $3$, $4$, $5$ et $6$. Par exemple, seuls
+    $(1,3)$, $(2,2)$ et $(3,1)$ donnent une somme de $4$.
+    La probabilité de chaque somme est son nombre de couples divisé
+    par $9$.
+
+  #figure(
+    image(
+      "../figures/chapitre-04/lois-somme-tirages-urne.svg",
+      width: 410pt,
+      alt: "Un tirage donne les valeurs 1, 2 et 3 avec des masses égales. Pour deux tirages, les masses de la somme aux valeurs 2 à 6 sont 1, 2, 3, 2 et 1 neuvièmes.",
+    ),
+    caption: [
+      Lois exactes sur des axes communs. La somme de deux tirages
+      atteint sa probabilité maximale en $4$.
+    ],
+  )
+
+  Pour le tirage dans l'urne, $mu=frac((1+2+3), 3, style: "horizontal") = 2$ et
+  $sigma^2=frac((1^2+0^2+1^2), 3, style: "horizontal")=2/3$. La somme standardisée après $n$ tirages s'écrit donc $Z_n=frac((S_n-2n), sqrt(2n/3), style: "horizontal")$. Au seuil $z=0$, la probabilité cumulée vaut $2/3$ après deux
+  tirages et environ $0.5443$ après trente tirages. La normale
+  centrée réduite donne $Phi(0)=0.5$.
+
+  #figure(
+    image(
+      "../figures/chapitre-04/convergence-normale-tirages-urne.svg",
+      width: 350pt,
+      alt: "À gauche pour deux tirages et à droite pour trente, la fonction de répartition exacte de la somme standardisée est en escalier. Avec trente tirages, les marches sont plus petites et la courbe exacte suit de plus près celle de la normale centrée réduite.",
+    ),
+    caption: [
+      Les escaliers représentent les fonctions de répartition exactes.
+      Après trente tirages, les marches sont plus petites et la
+      répartition de la somme standardisée est plus proche de $Phi$.
+    ],
+  )
 ]
 
-// slides/Module_04/04_tcl_approximation.typ · pages 55
-#block(breakable: false)[
-  *Quiz sur les tirages dans des urnes*
+// slides/Module_04/04_tcl_approximation.typ · pages 56–57
+#example(title: [Demande totale en électricité de cent usines])[
+  On modélise les demandes quotidiennes en électricité de $100$
+  usines par des variables $X_i$ indépendantes et de même loi.
+  Chaque demande a une moyenne de $10$ kWh et un écart-type de
+  $5$ kWh. On note $S$ la demande totale du réseau.
 
-  On tire au hasard une boule dans une urne contenant trois boules
-  numérotées 1, 2 et 3.
+  + Quelle loi normale peut-on utiliser pour approcher la loi de $S$?
 
-  + Le premier graphique donne-t-il la loi de la valeur tirée?
+    *Réponse.* On additionne les moyennes et les variances des
+    $100$ demandes indépendantes.
+    $ expect(S)=100 times 10=1000, quad Var(S)=100 times 5^2=2500. $
+    Le théorème central limite permet d'approcher la loi de $S$
+    par $cal(N)\(1000,2500\)$. L'écart-type de cette loi est de $50$ kWh.
 
-    #illustration(image("../slides/Module_04/figures/urne_1.png"), w: 55%, h: 120pt)
+  + Quelle est la probabilité approximative que $S$ dépasse
+    la capacité du réseau de $1100$ kWh?
 
-    *Réponse.* Oui. Chaque boule, donc chaque valeur, a une probabilité de $1/3$.
-
-  + On remet la boule dans l'urne, puis on tire de nouveau au hasard. Le
-    second graphique donne-t-il la loi de la somme des deux valeurs?
-
-    #illustration(image("../slides/Module_04/figures/urne_2.png"), w: 55%, h: 120pt)
-
-    *Réponse.* Non. Les neuf couples sont équiprobables. Les sommes
-    $2, 3, 4, 5, 6$ ont respectivement $1, 2, 3, 2, 1$ couples favorables,
-    ce qui donne les probabilités $1/9, 2/9, 3/9, 2/9, 1/9$.
+    *Réponse.* On standardise le seuil de capacité, puis on
+    calcule l'aire à droite.
+    $
+      z &= frac(1100-1000,50)=2, \
+      prob(S>1100) &approx 1-Phi\(2\) approx 0.02275.
+    $
 ]
 
-// slides/Module_04/04_tcl_approximation.typ · pages 56
-#example(title: [Demande totale en électricité de cent usines], breakable: false)[
-  Supposons que les demandes quotidiennes en électricité de 100 usines peuvent être vues comme des v.a. indépendantes de moyenne 10 kWh et d'écart-type 5 kWh. Quelle est la probabilité approximative que la demande quotidienne totale en électricité de ces 100 usines excède la capacité de 1100 kWh du réseau qui les alimente?
+== Approximation normale de la loi binomiale
 
-  *Réponse.*
+Le nombre de succès dans $n$ essais indépendants de même probabilité
+de succès $p$ suit une loi binomiale. Comme ce nombre est une somme
+d'indicateurs, on peut lui appliquer le théorème central limite.
 
-  $X_i$ : demande de l'usine $i$ en kWh, de loi inconnue, avec $upright(E)\[X_i\]= 10$ et $upright(V)\[X_i\]= 5^2 = 25$. Le manuscrit relève $n = 100 gt.eq 30$. $ Y = X_1 + dots.h.c + X_100 approx cal(N)\(100 times 10 thin\;100 times 25\)= cal(N)\(1000 thin\;2500\). $ $ upright(P)\(Y > 1100\)approx upright(P) (frac(Y - 1000, sqrt(2500)) > frac(1100 - 1000, 50)) . $
+// slides/Module_04/04_tcl_approximation.typ · page 59
+#block(breakable: true)[
+  #property(title: [Approximation normale d'un nombre de succès])[
+    Soit $X tilde.op "Binomiale"\(n,p\)$ avec $0<p<1$. Pour $n$
+    assez grand, on approche la loi de $X$ par celle d'une variable $Y$
+    qui a la même espérance et la même variance.
+    $ Y tilde.op cal(N)\(n p,n p(1-p)\). $
+  ]
 
-  // slides/Module_04/04_tcl_approximation.typ · pages 57
-
-  $  & = upright(P)\(Z > 2\)= 1 - Phi\(2\)\
-   & = 1 - 0\,97725 = #box(stroke: black, inset: 3pt, [$ 0\,02275 $]) $ où $Z tilde.op cal(N)\(0\,1\)$.
-
-  Approximation car TCL (loi des $X_i$ inconnue, mais $n = 100 gt.eq 30$).
+  #proof[
+    On note $B_i$ l'indicateur du succès au $i$-ième essai. Les $B_i$
+    sont indépendants et suivent la loi $"Bernoulli"\(p\)$, de moyenne
+    $p$ et de variance $p(1-p)$. Leur somme $X=B_1+dots.h+B_n$ a donc
+    pour espérance $n p$ et pour variance $n p(1-p)$. Le
+    @theorem-module-04-48[théorème] justifie l'approximation normale
+    de cette somme.
+  ]
 ]
 
-== Application : approximation de la loi binomiale par la loi normale
+En pratique, on vérifie généralement que le nombre moyen de succès
+$n p$ et le nombre moyen d'échecs $n(1-p)$ valent chacun au moins $5$.
+Même avec un grand nombre d'essais, l'une de ces quantités peut être
+petite si $p$ est proche de $0$ ou de $1$.
 
-// slides/Module_04/04_tcl_approximation.typ · pages 59
-#property(title: [Approximation normale d'une loi binomiale], breakable: false)[
-  Une v.a. binomiale peut être écrite comme une somme de v.a. indépendantes :
-
-  On peut donc approximer sa distribution par une loi normale, pourvu que $n$ soit assez grand (par exemple, $n p gt.eq 5$ et $n\(1 - p\)gt.eq 5$) :
-
-  $X tilde.op upright(B i n)\(n\,p\)$ et $X = Y_1 + dots.h.c + Y_n$ où les $Y_i tilde.op upright(B e r n o u l l i)\(p\)$ sont indépendantes. $upright(E)\[Y_i\]= p$ et $upright(V)\[Y_i\]= p\(1 - p\)$.
-
-  Ainsi $upright(E)\[X\]= n p$ et $upright(V)\[X\]= n p\(1 - p\)$. Par le TCL, $ X approx cal(N) #scale(x: 120%, y: 120%)[\(] n p thin\;n p\(1 - p\)#scale(x: 120%, y: 120%)[\)] . $
+// slides/Module_04/04_tcl_approximation.typ · page 62
+#property(title: [Correction de continuité])[
+  La loi normale est continue, donc $prob(Y=k)=0$ pour tout entier
+  $k$. Pour approcher la masse $prob(X=k)$, on utilise l'aire sous la
+  densité de $Y$ sur l'intervalle de largeur $1$ centré en $k$.
+  $
+    prob(X=k) approx prob(k-0.5 lt.eq Y lt.eq k+0.5).
+  $
+  Les intervalles associés à des entiers consécutifs se touchent.
+  Pour un événement compris entre deux bornes, on retient donc
+  le bord gauche du premier intervalle et le bord droit du dernier.
+  Pour un événement à une seule borne, on corrige cette borne.
+  Ainsi, pour des entiers $a lt.eq b$,
+  $
+    prob(a lt.eq X lt.eq b) &approx prob(a-0.5 lt.eq Y lt.eq b+0.5), \
+    prob(X lt.eq b) &approx prob(Y lt.eq b+0.5), \
+    prob(X gt.eq a) &approx prob(Y gt.eq a-0.5).
+  $
+  En cas d'inégalité stricte, on décale d'abord le seuil à l'entier
+  inclus le plus proche. Ainsi, $X<k$ équivaut à $X lt.eq k-1$
+  et $X>k$ à $X gt.eq k+1$.
 ]
 
-// slides/Module_04/04_tcl_approximation.typ · pages 60
-// slides/Module_04/04_tcl_approximation.typ · pages 61
-#example(title: [Nombre d'erreurs à un examen], breakable: false)[
-  Sur chacun de 100 calculs indépendants, un étudiant risque de se
-  tromper avec une probabilité de 10 %. Le nombre $X$ d'erreurs suit donc
-  une loi binomiale de moyenne 10 et de variance 9.
+On applique la correction aux seuils avant de les standardiser. Un
+seuil corrigé $c$ devient $frac((c-n p), sqrt(n p(1-p)), style: "horizontal")$ sur l'échelle de la normale centrée réduite.
 
-  + Quelle approximation obtient-on pour la probabilité de faire plus de
-    cinq erreurs en utilisant la normale sans correction?
+// slides/Module_04/04_tcl_approximation.typ · pages 60–63
+#example(title: [Nombre d'erreurs à un examen], breakable: true)[
+  Un étudiant effectue $100$ calculs. Il se trompe avec une probabilité
+  de $0.1$ à chaque calcul, indépendamment des autres. Le nombre $X$
+  d'erreurs suit la loi $"Binomiale"\(100,0.1\)$. On attend en moyenne
+  $10$ erreurs et $90$ calculs corrects. Ces deux nombres dépassent
+  $5$. La variance de $X$ vaut $100 times 0.1 times 0.9=9$.
+  On utilise donc $Y tilde.op cal(N)\(10,9\)$, d'écart-type $3$.
 
-    *Réponse.* Avec $Y tilde.op cal(N)(10;9)$,
-    $prob(X>5) approx prob(Y>5) = Phi(5/3) approx 0\,9522$.
-    La probabilité binomiale exacte est environ 0,9424.
+  + Quelle est la probabilité de faire plus de cinq erreurs?
+
+    *Réponse.* Faire plus de cinq erreurs signifie en faire au moins
+    six. L'intervalle associé à $6$ commence à $5.5$, qui est donc
+    la borne inférieure à standardiser. On obtient
+    $
+      prob(X>5) approx prob(Y gt.eq 5.5)
+        = 1-Phi(frac(5.5-10,3))
+        = Phi(1.5) approx 0.9332.
+    $
+    En utilisant directement le seuil $5$, on obtiendrait
+    $prob(Y>5)=Phi\(5/3\) approx 0.9522$. La probabilité exacte
+    s'obtient en retranchant de $1$ la probabilité de faire au plus
+    cinq erreurs :
+    $
+      prob(X>5) = 1 - sum_(k=0)^5 binom(100,k) 0.1^k 0.9^(100-k)
+        approx 0.9424.
+    $
 
   + Quelle est la probabilité de faire exactement cinq erreurs?
 
-    *Réponse.* La loi binomiale donne
-    $binom(100,5) (0\,1)^5 (0\,9)^95 approx 0\,0339$.
-    La normale donne une aire nulle sur un point. En utilisant la bande
-    $[4\,5; 5\,5]$, on obtient
-    $Phi(-1\,5)-Phi(-11/6) approx 0\,0334$.
-]
-
-// slides/Module_04/04_tcl_approximation.typ · pages 62
-#property(title: [Correction de continuité], breakable: false)[
-  Si la variable entière $X$ est approchée par une variable normale $Y$,
-  on représente chaque entier $a$ par la bande de largeur 1 centrée en $a$.
-
-  $
-  prob(X = a) &approx prob(a - 0\,5 <= Y <= a + 0\,5), \
-  prob(X <= a) &approx prob(Y <= a + 0\,5), \
-  prob(X < a) &approx prob(Y <= a - 0\,5), \
-  prob(X >= a) &approx prob(Y >= a - 0\,5), \
-  prob(X > a) &approx prob(Y >= a + 0\,5).
-  $
-]
-
-// slides/Module_04/04_tcl_approximation.typ · pages 63
-#example(title: [Recalcul avec correction de continuité], breakable: false)[
-  Reprenons le nombre $X$ d'erreurs sur 100 calculs. Quelle
-  approximation de $prob(X>5)$ donne la correction de continuité?
-
-  *Réponse.* L'événement $X>5$ commence à l'entier 6. On approche
-  sa probabilité par l'aire au-dessus de 5,5 sous $cal(N)(10;9)$.
-  $
-  prob(X>5) approx prob(Z > frac(5\,5-10, 3))
-  = Phi(1\,5) approx 0\,9332.
-  $
-  La probabilité binomiale exacte vaut environ 0,9424.
-]
-
-// slides/Module_04/05_reponses.typ · pages 68
-#text(size: 10pt)[
-  Le support d'origine a été rédigé avec Beamer et une classe fournie par Jérôme Soucy. Les diapositives sont adaptées des diapositives créées par Anne-Sophie Charest pour le cours STT-1000 ainsi que celles créées par Thierry Duchesne et Emmanuelle Reny-Nolin pour le cours STT-1900. Les graphiques proviennent de ces mêmes diapositives.
+    *Réponse.* L'intervalle centré en $5$ va de $4.5$ à $5.5$.
+    Après standardisation, ses bornes sont $(4.5-10)/3=-11/6$ et
+    $(5.5-10)/3=-1.5$. On calcule l'aire entre ces deux bornes.
+    $
+      prob(X=5) approx prob(4.5 lt.eq Y lt.eq 5.5)
+        = Phi(-1.5)-Phi(-11/6) approx 0.0334.
+    $
+    La loi binomiale donne la probabilité exacte :
+    $ prob(X=5)=binom(100,5) 0.1^5 0.9^95 approx 0.0339. $
 ]
