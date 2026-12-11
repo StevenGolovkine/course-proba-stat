@@ -1,454 +1,921 @@
 #import "../styles/notes.typ": *
-#import "../styles/lecture-assets.typ": illustration, fit-table, fit-equation
+#import "../styles/lecture-assets.typ": fit-table, fit-equation
 
-// Contenu repris des diapositives et de leurs notes pédagogiques.
-// Source : slides/Module_05/cours.typ ; apparitions intermédiaires regroupées.
+// Contenu adapté des diapositives de slides/Module_05/cours.typ.
 
 #show table: fit-table
 #show math.equation.where(block: true): fit-equation
 #show heading.where(level: 2): block.with(sticky: true)
 #show heading.where(level: 3): block.with(sticky: true)
 
-= Lois conjointes pour variables discrètes <chap-lois-conjointes>
+= Distributions conjointes <chap-lois-conjointes>
 
 == Vecteurs aléatoires
 
-// slides/Module_05/01_conjointes_marginales.typ · pages 3
-#definition(title: [Vecteur aléatoire discret], breakable: false)[
-  Dans bien des situations, on peut s'intéresser au comportement aléatoire de plusieurs variables #strong[simultanément].
+Une même expérience aléatoire peut fournir plusieurs mesures. Lors
+d'une observation du réseau électrique, par exemple, on relève le nombre
+$X$ de maisons sans courant dans un premier secteur et le nombre $Y$
+dans un second. En gardant ces deux nombres dans le couple $(X,Y)$,
+on peut étudier ce qui se produit simultanément dans les deux secteurs.
 
-  - Le réservoir d'un barrage reçoit l'eau de 4 rivières. On sera intéressé par le comportement #strong[conjoint] de $upright(bold(X)) =\(X_1\,X_2\,X_3\,X_4\)$, où $X_i$ est le débit de la $i$-ème rivière.
+// slides/Module_05/01_conjointes_marginales.typ · page 3
+#definition(title: [Vecteur aléatoire discret])[
+  Un *vecteur aléatoire* $(X_1,dots.h,X_n)$ est une liste ordonnée
+  de variables aléatoires définies sur le même espace échantillonnal $cal(U)$.
+  À chaque résultat $e in cal(U)$, il associe une réalisation
+  $(X_1\(e\), dots.h, X_n\(e\))$. Chaque $X_i$ est une *composante*
+  du vecteur.
 
-  - Un système en parallèle fonctionne tant qu'au moins un de ses 3 composants fonctionne. Soit $Y_i$, la variable qui indique si le $i$-ème composant fonctionne. On sera intéressé par le comportement #strong[conjoint] de $upright(bold(Y)) =\(Y_1\,Y_2\,Y_3\)$.
-
-  Dans ce chapitre, on étudie deux variables discrètes.
+  Le vecteur est *discret* si l'ensemble de ses réalisations
+  possibles est fini ou dénombrable. C'est, notamment, le cas lorsque les
+  composantes sont toutes discrètes, car un produit fini
+  d'ensembles au plus dénombrables est au plus dénombrable.
 ]
 
-== Loi conjointe de 2 variables aléatoires
+Dans l'exemple électrique, le couple $(0,2)$ signifie que le premier
+secteur est entièrement alimenté et que deux maisons sont touchées
+dans le second. Le couple $(2,0)$ décrit la situation inverse. Ces deux
+couples donnent le même total $X+Y=2$. L'ordre des composantes permet
+de savoir à quel secteur appartient chaque compte.
 
-// slides/Module_05/01_conjointes_marginales.typ · pages 5
-#definition(title: [Fonction de probabilité conjointe])[
-La #strong[fonction de probabilité conjointe] de deux v.a. discrètes $X$ et $Y$ est la fonction $p\(x\,y\)$ qui associe à toute valeur possible $\(x\,y\)$ de $\(X\,Y\)$ la probabilité $upright(P)\(X = x upright(" et ") Y = y\)$ : $ p\(x\,y\)= upright(P)\(X = x upright(" et ") Y = y\). $
+Si les secteurs comptent respectivement deux et trois maisons,
+les couples de comptes appartiennent à
+$ \{0,1,2\} times \{0,1,2,3\}. $
+Pour déterminer les valeurs possibles d'un vecteur, on vérifie
+quelles valeurs des composantes peuvent se produire lors d'une même
+observation. Par exemple, si l'on relève le compte $X$ du premier
+secteur et le total $T=X+Y$, alors $T gt.eq X$. Les valeurs $X=2$
+et $T=1$ sont possibles séparément. Lorsque $X=2$, le total $T$
+vaut au moins $2$.
 
-Puisque c'est une fonction de probabilité, on a :
+Le même principe s'applique à plus de deux composantes. Les débits
+de quatre rivières relevés au même instant forment un vecteur de
+quatre mesures. Un système en parallèle à trois composants peut être
+décrit par le vecteur $(I_1,I_2,I_3)$, où $I_i$ vaut $1$ si le
+composant $i$ fonctionne et $0$ sinon. Par exemple, $(1,0,1)$ décrit
+un système dont seuls le premier et le troisième composants
+fonctionnent. Le système est en panne exactement lorsque le vecteur
+vaut $(0,0,0)$.
 
-- $0 lt.eq p\(x\,y\)lt.eq 1$ pour tout $\(x\,y\)$
+La section suivante attribue une probabilité à chaque couple de
+valeurs de $(X,Y)$. L'étude des lois conjointes se limite ici aux
+variables discrètes. Les formules de covariance, de corrélation et
+de combinaison linéaire s'appliquent aussi aux variables continues
+qui possèdent les moments nécessaires.
 
-- $sum_x sum_y p\(x\,y\)= 1$
+== Loi conjointe de deux variables discrètes
+
+// slides/Module_05/01_conjointes_marginales.typ · page 5
+#definition(title: [Fonction de masse conjointe])[
+  La *loi conjointe* de deux variables discrètes $X$ et $Y$ est la
+  loi du couple $(X,Y)$. Sa *fonction de masse conjointe* $p$
+  donne la probabilité d'observer une réalisation $(x,y)$.
+  $
+    p(x,y) = prob((X,Y)=(x,y)) = prob(X=x, Y=y).
+  $
+  La virgule dans $prob(X=x, Y=y)$ signifie que les deux conditions
+  sont satisfaites lors de la même observation. Les masses sont
+  positives ou nulles, et leur somme vaut $1$ puisque chaque
+  observation donne exactement un couple :
+  $
+    p(x,y) gt.eq 0, quad sum_x sum_y p(x,y) = 1.
+  $
 ] <definition-module-05-2>
 
-#remark(title: [Complément])[
-Rappel : $p_X\(x\)= upright(P)\(X = x\)$. La somme de toutes les cases du tableau de probabilités conjointes vaut 1.
-]
+Un événement peut regrouper plusieurs couples. On détermine
+l'ensemble $A$ des couples qui satisfont les conditions de
+l'événement, puis on additionne leurs masses. Cette addition est
+possible parce que deux couples distincts correspondent à des
+événements disjoints.
+$
+  prob((X,Y) in A) = sum_((x,y) in A) p(x,y).
+$
 
-// slides/Module_05/01_conjointes_marginales.typ · pages 6
-#example(title: [Loi conjointe des pannes dans deux réseaux])[
-  On considère un réseau d'alimentation électrique divisé en deux parties : le réseau $cal(X)$ alimente 2 maisons et le réseau $cal(Y)$ alimente 3 maisons. Parfois, il y a des problèmes avec le réseau et le courant ne se rend pas à toutes les maisons.
-
-  On définit les variables suivantes : \ $X =$ nombre de maisons du réseau $cal(X)$ sans électricité \ $Y =$ nombre de maisons du réseau $cal(Y)$ sans électricité
-
-  Une fonction de probabilité conjointe possible pour ces variables aléatoires est :
+// slides/Module_05/01_conjointes_marginales.typ · page 6
+#example(title: [Pannes dans deux réseaux], breakable: true)[
+  Le réseau $cal(X)$ alimente deux maisons et le réseau $cal(Y)$ en
+  alimente trois. On note $X$ et $Y$ les nombres de maisons sans
+  électricité dans les deux réseaux. Le tableau donne une loi
+  conjointe possible pour $(X,Y)$.
 
   #figure(
-    align(center)[#table(
-      columns: 7,
-      align: (center,center,center,center,center,center,center,),
-      [$p\(x\,y\)$], [], table.cell(align: center, colspan: 5)[$y$],
-      [], [], [0], [1], [2], [3], [Total],
-      [], [0], [0,2], [0,15], [0,05], [0], [0,4],
-      [$x$], [1], [0,1], [0,1], [0,05], [0,1], [0,35],
-      [], [2], [0,1], [0,05], [0,05], [0,05], [0,25],
-      [], [Total], [0,4], [0,3], [0,15], [0,15], [1],
-    )]
-    , kind: table
-    )
+    table(
+      columns: 6,
+      align: center,
+      table.header([$x$ / $y$], [$0$], [$1$], [$2$], [$3$], [Total]),
+      [$0$], [$0.20$], [$0.15$], [$0.05$], [$0$], [$0.40$],
+      [$1$], [$0.10$], [$0.10$], [$0.05$], [$0.10$], [$0.35$],
+      [$2$], [$0.10$], [$0.05$], [$0.05$], [$0.05$], [$0.25$],
+      table.hline(),
+      [Total], [$0.40$], [$0.30$], [$0.15$], [$0.15$], [$1$],
+    ),
+    kind: table,
+    caption: [La case à la ligne $x$ et à la colonne $y$ contient
+      $p(x,y)$. Les totaux donnent les probabilités marginales.],
+  ) <tab-pannes-reseaux>
 
-  *Réponse.* La case entourée correspond à $p\(0\,2\)= upright(P)\(X = 0\,Y = 2\)= 0\,05$. La dernière colonne donne $p_X\(x\)$, la dernière ligne donne $p_Y\(y\)$ et la dernière case donne le total, 1.
+  Les totaux des trois lignes s'additionnent à $0.40+0.35+0.25=1$.
+
+  + *Lire la masse d'un couple.* La case $(0,2)$ donne
+    $p(0,2)=0.05$. Cette masse correspond à zéro maison touchée
+    dans le premier réseau et deux dans le second. Dans ce modèle,
+    $p(0,3)=0$.
+
+  + *Fixer un total.* Pour qu'une seule maison soit touchée au
+    total, les comptes doivent valoir $(0,1)$ ou $(1,0)$. On
+    additionne les masses de ces deux cases.
+    $
+      prob(X+Y=1) = p(0,1)+p(1,0) = 0.15+0.10 = 0.25.
+    $
+
+  + *Combiner deux conditions.* Pour qu'au plus une maison soit
+    touchée dans le premier réseau et qu'au moins deux le soient
+    dans le second, on retient les lignes $0$ et $1$ ainsi que les
+    colonnes $2$ et $3$. L'événement correspond aux quatre cases
+    situées à leur intersection.
+    $
+      prob(X lt.eq 1, Y gt.eq 2)
+        &= p(0,2)+p(0,3)+p(1,2)+p(1,3) \
+        &= 0.05+0+0.05+0.10 = 0.20.
+    $
 ]
 
 == Lois marginales
 
-// slides/Module_05/01_conjointes_marginales.typ · pages 8
+La loi conjointe décrit les pannes dans les deux réseaux à la fois.
+Pour connaître la probabilité d'observer $x$ maisons touchées dans
+$cal(X)$, on regroupe tous les couples dont la première composante
+vaut $x$. Ce regroupement donne la loi *marginale* de $X$, c'est-à-dire
+la loi de $X$ prise seule.
+
+// slides/Module_05/01_conjointes_marginales.typ · page 8
 #definition(title: [Lois marginales])[
-Soit $p\(x\,y\)$, la fonction de probabilité conjointe de $X$ et $Y$. Alors les #strong[fonctions de probabilité marginales] de $X$ et $Y$ sont respectivement données par $ p_X\(x\)= upright(P)\(X = x\) & = sum_y p\(x\,y\)\
-p_Y\(y\)= upright(P)\(Y = y\) & = sum_x p\(x\,y\). $
+  Les *fonctions de masse marginales* donnent les probabilités
+  des valeurs de $X$ et de $Y$ prises séparément. À partir de la
+  fonction de masse conjointe $p(x,y)$, on obtient
+  $
+    p_X\(x\) &= prob(X=x) = sum_y p(x,y), \
+    p_Y\(y\) &= prob(Y=y) = sum_x p(x,y).
+  $
 ] <definition-module-05-4>
 
-#remark(title: [Complément])[
-Pour $p_X\(x\)$, on additionne la ligne $x$ du tableau. Pour $p_Y\(y\)$, on additionne la colonne $y$.
-]
+Une fois $x$ fixé, l'événement $X=x$ se décompose selon les valeurs
+possibles de $Y$. Chaque observation où $X=x$ appartient à un seul
+des événements $\{X=x, Y=y\}$. On additionne donc leurs probabilités.
+Pour $p_Y\(y\)$, on fixe $y$ et on fait varier $x$.
 
-// slides/Module_05/01_conjointes_marginales.typ · pages 9
+Dans le @tab-pannes-reseaux[tableau], on additionne les cases de
+la *ligne* $x$ pour obtenir $p_X\(x\)$ et celles de la *colonne* $y$
+pour obtenir $p_Y\(y\)$. Les résultats apparaissent aux marges du
+tableau, dans la dernière colonne pour $X$ et dans la dernière
+ligne pour $Y$. La somme des masses de chaque loi marginale vaut
+$1$, car chaque case de la loi conjointe est comptée une fois.
+
+// slides/Module_05/01_conjointes_marginales.typ · pages 9–10
 #example(title: [Probabilités marginales des pannes])[
-  On peut calculer les deux fonctions de probabilité marginales :
+  Pour calculer la probabilité que toutes les maisons de $cal(X)$
+  aient du courant, on additionne les masses de la ligne $x=0$.
+  Pour le réseau $cal(Y)$, on additionne celles de la colonne $y=0$.
+  $
+    p_X\(0\) &= 0.20+0.15+0.05+0 = 0.40, \
+    p_Y\(0\) &= 0.20+0.10+0.10 = 0.40.
+  $
+  En faisant de même pour les autres lignes et colonnes, on obtient
+  les deux lois marginales.
 
-  *Réponse.* #figure(
-    align(center)[#table(
+  #align(center, grid(
+    columns: (auto, auto),
+    gutter: 1.2em,
+    table(
       columns: 4,
-      align: (center,center,center,center,),
-      table.header([$x$], [0], [1], [2],),
-      table.hline(),
-      [$p_X\(x\)$], [0,4], [0,35], [0,25],
-    )]
-    , kind: table
-    )
-
-   
-
-  #figure(
-    align(center)[#table(
+      align: center,
+      table.header([$x$], [$0$], [$1$], [$2$]),
+      [$p_X\(x\)$], [$0.40$], [$0.35$], [$0.25$],
+    ),
+    table(
       columns: 5,
-      align: (center,center,center,center,center,),
-      table.header([$y$], [0], [1], [2], [3],),
-      table.hline(),
-      [$p_Y\(y\)$], [0,4], [0,3], [0,15], [0,15],
-    )]
-    , kind: table
-    )
+      align: center,
+      table.header([$y$], [$0$], [$1$], [$2$], [$3$]),
+      [$p_Y\(y\)$], [$0.40$], [$0.30$], [$0.15$], [$0.15$],
+    ),
+  ))
 
-  La note écrit aussi $p_X\(x\)$ par cas : $0\,4$ si $x = 0$, $0\,35$ si $x = 1$, $0\,25$ si $x = 2$ et 0 sinon. $ upright(P)\(X = 0\) & = sum_y p\(0\,y\)= p\(0\,0\)+ p\(0\,1\)+ p\(0\,2\)+ p\(0\,3\)\
-   & = 0\,2 + 0\,15 + 0\,05 + 0 = 0\,4\,\
-  upright(P)\(Y = 0\) & = sum_x p\(x\,0\)= 0\,2 + 0\,1 + 0\,1 = 0\,4 . $
-
-  // slides/Module_05/01_conjointes_marginales.typ · pages 10
-
-  #block(sticky: true)[Quelle est la probabilité qu'il n'y ait aucune maison sans électricité dans le réseau $cal(X)$?]
-
-  *Réponse.* $upright(P)\(X = 0\)= p_X\(0\)= 0\,4$. Pour le calcul ultérieur de la covariance, $ upright(E)\[X\]= sum_(x in R_X) x p_X\(x\)= 0 dot.op 0\,4 + 1 dot.op 0\,35 + 2 dot.op 0\,25 = 0\,85 med upright("maison") . $
+  La probabilité qu'au moins deux maisons soient touchées dans
+  $cal(Y)$ se calcule à partir des masses de $2$ et de $3$.
+  $
+    prob(Y gt.eq 2) = p_Y\(2\)+p_Y\(3\) = 0.15+0.15 = 0.30.
+  $
+  Pour calculer le nombre moyen de maisons touchées dans $cal(X)$,
+  on pondère chaque valeur de $X$ par sa probabilité marginale.
+  $
+    expect(X) = sum_x x p_X\(x\) = 0 times 0.40 + 1 times 0.35
+      + 2 times 0.25 = 0.85.
+  $
 ]
 
 == Lois conditionnelles
 
-// slides/Module_05/02_conditionnelles_independance.typ · pages 12
+Si l'on sait que les deux maisons du réseau $cal(X)$ sont sans
+courant, on s'intéresse aux valeurs que peut prendre $Y$ parmi les
+observations où $X=2$. La distribution de $Y$ dans ces observations
+est sa *loi conditionnelle sachant que $X=2$*.
+
+// slides/Module_05/02_conditionnelles_independance.typ · page 12
 #definition(title: [Lois conditionnelles])[
-Soit $p\(x\,y\)$, la fonction de probabilité conjointe de $X$ et $Y$. Lorsque $p_Y(y)>0$ et $p_X(x)>0$, les fonctions de masse conditionnelles de $X$ sachant $Y=y$ et de $Y$ sachant $X=x$ sont respectivement données par $ p_(X\|y)\(x\)= upright(P)\(X = x divides Y = y\)= frac(upright(P)\(X = x upright(" et ") Y = y\), upright(P)\(Y = y\)) = frac(p\(x\,y\), p_Y\(y\)) $
-
-\(fonction de $x$ pour une valeur de $y$ fixe)
-
-$ p_(Y\|x)\(y\)= upright(P)\(Y = y divides X = x\)= frac(upright(P)\(X = x upright(" et ") Y = y\), upright(P)\(X = x\)) = frac(p\(x\,y\), p_X\(x\)) $
-
-\(fonction de $y$ pour une valeur de $x$ fixe)
+  La *fonction de masse conditionnelle* de $Y$ sachant $X=x$ donne
+  la probabilité de chaque valeur de $Y$ dans les observations où
+  $X=x$. Lorsque $p_X\(x\)>0$, on a
+  $
+    p_(Y divides x)(y) = prob(Y=y divides X=x)
+      = frac(p(x,y),p_X\(x\)).
+  $
+  Pour $p_Y\(y\)>0$, la fonction de masse de $X$ sachant $Y=y$ est
+  $
+    p_(X divides y)(x) = prob(X=x divides Y=y)
+      = frac(p(x,y),p_Y\(y\)).
+  $
 ] <definition-module-05-7>
 
-#remark(title: [Complément])[
-Rappel : $upright(P)\(A divides B\)= upright(P)\(A inter B\)\/upright(P)\(B\)$. Notation manuscrite : $p_(X\|y)\(x\)= p_(X\|Y = y)\(x\)$.
+Ces formules appliquent la règle de probabilité conditionnelle. Le
+numérateur est la masse de la case $(x,y)$, où les deux conditions
+sont réunies. Le dénominateur est la probabilité de l'événement
+connu, indiqué après la barre verticale. Dans le @tab-pannes-reseaux[tableau],
+on divise donc par le total de la *ligne* $x$ quand on connaît $X=x$,
+et par le total de la *colonne* $y$ quand on connaît $Y=y$.
+
+Lorsque $X=x$ est connu, la somme des masses de la ligne est
+$p_X\(x\)$. La division par ce total ramène la somme des masses à $1$.
+$
+  sum_y p_(Y divides x)(y) = frac(sum_y p(x,y),p_X\(x\)) = 1.
+$
+
+// slides/Module_05/02_conditionnelles_independance.typ · pages 13–14
+#example(title: [Probabilités conditionnelles des pannes])[
+  Sachant que les deux maisons de $cal(X)$ sont sans courant,
+  quelle est la probabilité qu'une seule maison de $cal(Y)$ soit
+  touchée?
+
+  *Réponse.* On divise la case $(2,1)$ par le total de la ligne $x=2$.
+  $
+    prob(Y=1 divides X=2) = frac(p(2,1),p_X\(2\))
+      = frac(0.05,0.25) = 0.20.
+  $
+  En divisant toutes les cases de cette ligne par $0.25$, on obtient
+  la loi conditionnelle complète.
+  #align(center, table(
+    columns: 6,
+    align: center,
+    table.header([$y$], [$0$], [$1$], [$2$], [$3$], [Total]),
+    [$p(2,y)$], [$0.10$], [$0.05$], [$0.05$], [$0.05$], [$0.25$],
+    [$p_(Y divides 2)(y)$], [$0.40$], [$0.20$], [$0.20$], [$0.20$], [$1$],
+  ))
+
+  Pour qu'au moins deux maisons de $cal(Y)$ soient touchées sachant
+  $X=2$, on additionne les masses conditionnelles de $2$ et de $3$.
+  $
+    prob(Y gt.eq 2 divides X=2) = 0.20+0.20 = 0.40.
+  $
+
+  Si l'on sait qu'une seule maison de $cal(Y)$ est touchée, on utilise
+  la colonne $y=1$. La même case $(2,1)$ intervient, avec le total
+  de cette colonne au dénominateur.
+  $
+    prob(X=2 divides Y=1) = frac(p(2,1),p_Y\(1\))
+      = frac(0.05,0.30) = 1/6.
+  $
 ]
 
-// slides/Module_05/02_conditionnelles_independance.typ · pages 13
-#example(title: [Loi de $Y$ sachant le nombre de pannes dans $cal(X)$], breakable: true)[
-  On peut calculer les fonctions de probabilité conditionnelles :
-
-  *Réponse.* #figure(
-    align(center)[#table(
-      columns: 5,
-      align: (center,center,center,center,center,),
-      table.header([$y$], [0], [1], [2], [3],),
-      table.hline(),
-      [$p_(Y\|2)\(y\)$], [0,4], [0,2], [0,2], [0,2],
-    )]
-    , kind: table
-    )
-
-  $ p_(Y\|2)\(0\) & = upright(P)\(Y = 0 divides X = 2\)= p\(2\,0\)\/p_X\(2\)= 0\,1\/0\,25 = 0\,4\,\
-  p_(Y\|2)\(1\) & = p\(2\,1\)\/p_X\(2\)= 0\,05\/0\,25 = 0\,2\,\
-  p_(Y\|2)\(2\) & = p\(2\,2\)\/p_X\(2\)= 0\,05\/0\,25 = 0\,2\,\
-  p_(Y\|2)\(3\) & = p\(2\,3\)\/p_X\(2\)= 0\,05\/0\,25 = 0\,2 . $ Vérification : $0\,4 + 0\,2 + 0\,2 + 0\,2 = 1$.
-
-  // slides/Module_05/02_conditionnelles_independance.typ · pages 14
-
-  #block(sticky: true)[Quelle est la probabilité qu'il y ait une maison du réseau $cal(Y)$ sans électricité s'il y a 2 maisons du réseau $cal(X)$ sans électricité?]
-
-  *Réponse.* $ upright(P)\(Y = 1 divides X = 2\)= p_(Y\|2)\(1\)= frac(p\(2\,1\), p_X\(2\)) = frac(0\,05, 0\,25) = 0\,2 . $ On divise la ligne $x = 2$ du tableau par $p_X\(2\)= 0\,25$.
+// slides/Module_05/02_conditionnelles_independance.typ · page 15
+#definition(title: [Espérance conditionnelle], breakable: true)[
+  L'*espérance conditionnelle* de $Y$ sachant $X=x$ est la moyenne
+  calculée à partir de la loi conditionnelle de $Y$. Si $p_X\(x\)>0$
+  et que cette espérance existe, on a
+  $
+    expect(Y divides X=x) = sum_y y p_(Y divides x)(y).
+  $
+  Plus généralement, pour une fonction $g$ dont l'espérance
+  conditionnelle existe,
+  $
+    expect(g(Y) divides X=x) = sum_y g(y) p_(Y divides x)(y).
+  $
 ]
 
-// slides/Module_05/02_conditionnelles_independance.typ · pages 15
-#definition(title: [Espérance et variance conditionnelles], breakable: false)[
-  Puisque la fonction de probabilité conditionnelle d'une v.a. est une fonction de probabilité en bonne et due forme, on peut s'en servir pour calculer des espérances, variances, etc.
-
-  #strong[Définition.] Les #strong[espérances conditionnelles] de $X$ sachant $Y$ et de $Y$ sachant $X$ sont respectivement données par $ upright(E)\[X\|y\]= sum_x x thin p_(X\|y)\(x\)#h(2em) upright(E)\[Y\|x\]= sum_y y thin p_(Y\|x)\(y\). $
-
-  Nous avons donc également
-
-  - $upright(E)\[g\(X\)\|y\]= sum_x g\(x\)p_(X\|y)\(x\)$
-
-  - $upright(E)\[g\(Y\)\|x\]= sum_y g\(y\)p_(Y\|x)\(y\)$
-
-  Rappel : $upright(E)\[X\]= sum_x x p_X\(x\)$. Exemple : $upright(E)\[Y^2\|x\]= sum_y y^2 p_(Y\|x)\(y\)$.
+#definition(title: [Variance conditionnelle])[
+  La *variance conditionnelle* de $Y$ sachant $X=x$ mesure la
+  dispersion de $Y$ autour de son espérance conditionnelle.
+  Si $p_X\(x\)>0$ et que le moment conditionnel d'ordre deux
+  est fini, on calcule
+  $
+    Var(Y divides X=x) = expect(Y^2 divides X=x)
+      - (expect(Y divides X=x))^2.
+  $
+  On obtient le moment d'ordre deux en prenant $g(y)=y^2$.
 ]
 
-// slides/Module_05/02_conditionnelles_independance.typ · pages 16
-// slides/Module_05/02_conditionnelles_independance.typ · pages 17
-#example(title: [Moments conditionnels du nombre de pannes], breakable: false)[
-  Sachant que deux maisons du réseau $cal(X)$ sont sans électricité,
-  $Y$ prend les valeurs $0, 1, 2, 3$ avec probabilités $0\,4$, $0\,2$,
-  $0\,2$ et $0\,2$.
+Pour les moments de $X$ sachant $Y=y$, on utilise les masses
+$p_(X divides y)(x)$.
 
-  + Quelle est l'espérance de $Y$ dans ce cas?
+// slides/Module_05/02_conditionnelles_independance.typ · pages 16–17
+#example(title: [Moments conditionnels du nombre de pannes])[
+  Sachant que les deux maisons de $cal(X)$ sont sans courant, on
+  utilise la loi de $Y$ conditionnelle à $X=2$.
 
-    *Réponse.* $expect(Y divides X=2) = 0 times 0\,4 + (1+2+3) times 0\,2
-    = 1\,2$ maison.
+  + Combien de maisons sont touchées en moyenne dans $cal(Y)$?
 
-  + Quelle est sa variance conditionnelle?
+    *Réponse.* On multiplie chaque compte par sa masse conditionnelle,
+    puis on additionne.
+    $
+      expect(Y divides X=2) = 0 times 0.40+1 times 0.20
+        +2 times 0.20+3 times 0.20 = 1.20.
+    $
 
-    *Réponse.* Le moment d'ordre deux vaut
-    $expect(Y^2 divides X=2) = (1^2+2^2+3^2) times 0\,2 = 2\,8$.
-    On soustrait le carré de la moyenne, soit $2\,8 - (1\,2)^2 = 1\,36$
-    maison carrée.
+  + Quelle est la variance de ce nombre?
+
+    *Réponse.* On pondère les carrés des comptes par les mêmes
+    masses. On soustrait ensuite le carré de la moyenne conditionnelle.
+    $
+      expect(Y^2 divides X=2) &= 0^2 times 0.40+(1^2+2^2+3^2)
+        times 0.20 = 2.80, \
+      Var(Y divides X=2) &= 2.80-1.20^2 = 1.36.
+    $
 ]
 
 == Indépendance de variables aléatoires
 
-// slides/Module_05/02_conditionnelles_independance.typ · pages 19
-#property(title: [Indépendance et probabilité conditionnelle], breakable: false)[
-  Rappel :
-
-  #strong[Définition.] Soient $A$ et $B$ deux événements de $S$. On dit que $A$ et $B$ sont #strong[indépendants], dénoté $A perp B$, si, et seulement si, $ upright(P)\(A inter B\)= upright(P)\(A\)upright(P)\(B\). $
-
-  Supposons que $upright(P)\(B\)> 0$, de sorte que $upright(P)\(A\|B\)$ est bien définie.
-
-  - Si $A perp B$, alors $upright(P)\(A\|B\)= upright(P)\(A\)$.
-
-  - Si $upright(P)\(A\)> 0$ aussi, alors $upright(P)\(A\|B\)= upright(P)\(A\)arrow.l.r.double A perp B$.
-
-  L'annotation précise que $B$ n'influence pas la probabilité de $A$.
+// slides/Module_05/02_conditionnelles_independance.typ · page 19
+#property(title: [Indépendance de deux événements])[
+  Deux événements $A$ et $B$ sont indépendants si et seulement si
+  $
+    prob(A inter B)=prob(A)prob(B).
+  $
+  Lorsque $prob(B)>0$, on peut diviser cette égalité par $prob(B)$.
+  Elle équivaut alors à $prob(A divides B)=prob(A)$. Autrement dit,
+  apprendre que $B$ s'est produit laisse la probabilité de $A$
+  à la même valeur.
 ]
 
-// slides/Module_05/02_conditionnelles_independance.typ · pages 20
-#example(title: [Indépendance de deux événements liés aux pannes], breakable: false)[
-  Est-ce que les événements suivants sont indépendants : \ $E_1 =$ Il y a deux maisons sans électricité dans le réseau $cal(X)$. \ $E_2 =$ Il y a au moins une maison sans électricité dans le réseau $cal(Y)$?
+// slides/Module_05/02_conditionnelles_independance.typ · page 20
+#example(title: [Indépendance de deux événements liés aux pannes])[
+  On note $E_1=\{X=2\}$ l'événement où les deux maisons du réseau
+  $cal(X)$ sont sans électricité, et $E_2=\{Y gt.eq 1\}$ l'événement
+  où au moins une maison du réseau $cal(Y)$ est sans électricité.
+  Ces événements sont-ils indépendants?
 
-  *Réponse.* On vérifie si $upright(P)\(E_1 inter E_2\)= upright(P)\(E_1\)upright(P)\(E_2\)$. $ upright(P)\(E_1\) & = upright(P)\(X = 2\)= p_X\(2\)= 0\,25\,\
-  upright(P)\(E_2\) & = upright(P)\(Y gt.eq 1\)= 1 - upright(P)\(Y = 0\)= 1 - 0\,4 = 0\,6\,\
-  upright(P)\(E_1 inter E_2\) & = upright(P)\(X = 2\,Y gt.eq 1\)= p\(2\,1\)+ p\(2\,2\)+ p\(2\,3\)\
-   & = 0\,05 + 0\,05 + 0\,05 = 0\,15 . $ Comme $0\,25 dot.op 0\,6 = 0\,15$, $E_1 perp E_2$.
+  *Réponse.* À partir du @tab-pannes-reseaux[tableau], on obtient
+  $
+    prob(E_1) &= prob(X=2) = sum_y p(2,y)
+      = 0.10+0.05+0.05+0.05 = 0.25, \
+    prob(E_2) &= prob(Y gt.eq 1) = 1-prob(Y=0) = 1-0.40 = 0.60.
+  $
+  L'intersection correspond aux colonnes $y=1,2,3$ de la ligne $x=2$.
+  $
+    prob(E_1 inter E_2) = 0.05+0.05+0.05 = 0.15.
+  $
+  Le produit $0.25 times 0.60$ coïncide avec la probabilité de
+  l'intersection, donc $E_1$ et $E_2$ sont indépendants. On peut
+  aussi faire le calcul sur la ligne $x=2$ et retrouver
+  $prob(E_2 divides E_1)=0.15/0.25=0.60$, la probabilité de $E_2$.
 ]
 
-// slides/Module_05/02_conditionnelles_independance.typ · pages 21
-#definition(title: [Indépendance de variables aléatoires])[
-Deux v.a. $X$ et $Y$ sont #strong[indépendantes] si, et seulement si, $ p\(x\,y\)= p_X\(x\)p_Y\(y\)\,med forall x\,y $
+Chaque case du tableau correspond à une paire d'événements de la
+forme $\{X=x\}$ et $\{Y=y\}$. L'indépendance des variables exige
+que la règle du produit s'applique à chacune de ces paires.
 
-- Si on a $p\(x\,y\)$ et que l'on veut savoir si $X perp Y$, on doit obtenir $p_X\(x\)$ et $p_Y\(y\)$ et ensuite on vérifie si $p\(x\,y\)= p_X\(x\)p_Y\(y\)$ pour toutes les paires de valeurs possibles.
-
-- Si on a $p_X\(x\)$ et $p_Y\(y\)$ et que l'on nous demande de calculer $p\(x\,y\)$, il n'est pas possible de le faire … sauf si on nous dit que $X perp Y$, auquel cas $p\(x\,y\)= p_X\(x\)p_Y\(y\)$.
+// slides/Module_05/02_conditionnelles_independance.typ · page 21
+#definition(title: [Indépendance de deux variables discrètes])[
+  Les variables $X$ et $Y$ sont *indépendantes*, ce qu'on note
+  $X perp Y$, si et seulement si, pour tout couple $(x,y)$,
+  $ p(x,y)=p_X\(x\)p_Y\(y\). $
 ] <definition-module-05-15>
 
-#remark(title: [Complément])[
-S'il existe au moins un couple $\(x\,y\)$ où $p\(x\,y\)eq.not p_X\(x\)p_Y\(y\)$, alors $X ⟂̸ Y$.
-]
+Pour vérifier l'indépendance à partir du tableau, on compare donc
+chaque masse au produit du total de sa ligne par le total de sa
+colonne. Une seule case où l'égalité échoue établit la dépendance.
 
-// slides/Module_05/02_conditionnelles_independance.typ · pages 22
-#theorem(title: [Conséquence de l'indépendance])[
-Deux v.a. $X$ et $Y$ sont indépendantes si, et seulement si $ p_(Y\|x)\(y\)= p_Y\(y\)quad upright("et") quad p_(X\|y)\(x\)= p_X\(x\) $ pour toutes les valeurs possibles de $x$ et $y$.
-] <theorem-module-05-16>
-
-// slides/Module_05/02_conditionnelles_independance.typ · pages 23
-#example(title: [Indépendance des nombres de pannes], breakable: false)[
-  Le nombre de maisons sans électricité dans le réseau $cal(X)$ est-il indépendant du nombre de maisons sans électricité dans le réseau $cal(Y)$?
-
-  *Réponse.* On doit vérifier $p\(x\,y\)= p_X\(x\)p_Y\(y\)$ pour tout $\(x\,y\)$. Comme $p\(0\,3\)= 0$, $p_X\(0\)eq.not 0$ et $p_Y\(3\)eq.not 0$, $ p\(0\,3\)eq.not p_X\(0\)p_Y\(3\)\,#h(2em) 0 eq.not 0\,4 dot.op 0\,15 = 0\,06 . $ Ainsi $X ⟂̸ Y$. « Un seul couple suffit ! » Autre contre-exemple : $ p\(0\,0\)= 0\,2 eq.not p_X\(0\)p_Y\(0\)= 0\,4 dot.op 0\,4 = 0\,16 . $
-]
-
-// slides/Module_05/02_conditionnelles_independance.typ · pages 24
-#example(title: [Déterminer une loi conjointe à partir de lois marginales], breakable: false)[
-  Soient $X$ et $Y$ de lois marginales données par $p_X(1)=p_X(2)=1/3$,
-  $p_X(3)=p_X(4)=1/6$ et $p_Y(4)=p_Y(5)=1/2$.
-  Ces lois suffisent-elles à déterminer la loi conjointe?
-
-  *Réponse.* Les sommes des lignes et des colonnes laissent plusieurs
-  répartitions possibles. Si on suppose de plus que $X$ et $Y$ sont
-  indépendantes, on obtient la loi conjointe par $p(x,y)=p_X(x)p_Y(y)$.
-]
-
-== La covariance et la corrélation
-
-// slides/Module_05/03_covariance_correlation.typ · pages 26
-#definition(title: [Covariance], breakable: false)[
-  Si $X$ et $Y$ ne sont pas indépendantes, on peut mesurer leur association linéaire.
-
-  #strong[Définition.] La covariance entre deux v.a. $X$ et $Y$, dénotée $sigma_(X\,Y)$ ou $"Cov"\(X\,Y\)$, est donnée par $ sigma_(X Y) = "Cov"\(X\,Y\)= upright(E)\[\(X - upright(E)\(X\)\)\(Y - upright(E)\(Y\)\)\]. $
-
-  On peut également écrire la covariance sous la forme suivante : $ "Cov"\(X\,Y\)= upright(E)\[X Y\]- upright(E)\[X\]upright(E)\[Y\]. $ La preuve est similaire à celle de $upright(V)\(X\)= upright(E)\(X^2\)- upright(E)\(X\)^2$.
-
-  Rappel : $upright(V)\(X\)= upright(E)\[\(X - upright(E)\(X\)\)^2\]= upright(E)\[X X\]- upright(E)\[X\]upright(E)\[X\]$.
-]
-
-// slides/Module_05/03_covariance_correlation.typ · pages 27
-#property(title: [Interprétation et règles de calcul de la covariance], breakable: true)[
-  - #strong[Association positive :] Une valeur $sigma_(X Y) > 0$ signifie que les deux v.a. ont tendance à prendre des valeurs supérieures (ou inférieures) à leur moyenne respective en même temps.
-
-  - #strong[Association négative :] Une valeur $sigma_(X Y) < 0$ signifie que $X$ a tendance à prendre des valeurs supérieures à sa moyenne quand $Y$ prend des valeurs inférieures à sa moyenne et vice-versa.
-
-  #strong[Unités :] l'unité de mesure de $"Cov"\(X\,Y\)$ est l'unité de mesure de $X$ multipliée par l'unité de mesure de $Y$. C'est donc assez difficile à interpréter…
-
-  Les deux croquis placent en pointillés les droites $x = mu_X$ et $y = mu_Y$ pour illustrer les tendances positive et négative. Exemple d'unité : degrés Celsius multipliés par des secondes.
-
-  // slides/Module_05/03_covariance_correlation.typ · pages 28
-
-  - $"Cov"\(X\,X\)= "Var"\(X\)$
-
-  - $"Cov"\(a X\,b Y\)= a b "Cov"\(X\,Y\)$
-
-  - $"Cov"\(X + c\,Y + d\)= "Cov"\(X\,Y\)$
-
-  - $upright(V)\(X + Y\)= upright(V)\(X\)+ upright(V)\(Y\)+ 2 "Cov"\(X\,Y\)$
-
-  - $upright(V)\(X - Y\)= upright(V)\(X\)+ upright(V)\(Y\)- 2 "Cov"\(X\,Y\)$
-
-  - $upright(V)\(a_0 + a_1 X + dots.h.c + a_k X_k\)= a_1^2 sigma_1^2 + dots.h.c + a_k^2 sigma_k^2 + 2 sum_(i < i') a_i a_(i') "Cov"\(X_i\,X_(i')\)$
-]
-
-// slides/Module_05/03_covariance_correlation.typ · pages 29
 #block(breakable: false)[
-  *Quiz sur les propriétés et les unités de la covariance*
-
-  + Que vaut $Cov(5,X)$?
-
-    *Réponse.* Elle vaut 0, puisque l'écart de la constante 5 à sa propre
-    moyenne est nul.
-
-  + A-t-on $Cov(X,3Y)=Cov(Y,3X)$?
-
-    *Réponse.* Oui. Par homogénéité et symétrie, les deux expressions
-    valent $3 Cov(X,Y)$.
-
-  + Si $X$ est mesurée en degrés Celsius et $Y$ en secondes, quelle est
-    l'unité de leur covariance?
-
-    *Réponse.* Le degré Celsius multiplié par la seconde.
+  Si $X$ et $Y$ sont indépendantes, la règle du produit vaut aussi
+  pour des événements qui regroupent plusieurs valeurs de chaque
+  variable. Pour des ensembles de valeurs $C$ et $D$, on a
+  $
+    prob(X in C, Y in D)
+      &= sum_(x in C) sum_(y in D) p_X\(x\)p_Y\(y\) \
+      &= (sum_(x in C) p_X\(x\)) (sum_(y in D) p_Y\(y\)) \
+      &= prob(X in C)prob(Y in D).
+  $
 ]
 
-// slides/Module_05/03_covariance_correlation.typ · pages 30
-#definition(title: [Coefficient de corrélation], breakable: false)[
-  Mesure standardisée de la covariance :
+// slides/Module_05/02_conditionnelles_independance.typ · page 22
+#block(breakable: true)[
+  #theorem(title: [Indépendance et lois conditionnelles])[
+    Les variables $X$ et $Y$ sont indépendantes exactement lorsque
+    $p_(Y divides x)(y)=p_Y\(y\)$ pour tout $y$ et tout $x$ tel que
+    $p_X\(x\)>0$. On peut aussi vérifier la condition symétrique
+    $p_(X divides y)(x)=p_X\(x\)$ pour tout $x$ et tout $y$ tel que
+    $p_Y\(y\)>0$.
+  ] <theorem-module-05-16>
 
-  #strong[Définition.] Le coefficient de corrélation entre deux variables aléatoires $X$ et $Y$ est défini lorsque les deux variances sont finies et strictement positives. On pose $ rho = frac("Cov"\(X\,Y\), sqrt(upright(V)\[X\]upright(V)\[Y\])) = frac(sigma_(X Y), sigma_X sigma_Y) . $
-
-  - $- 1 lt.eq rho lt.eq 1$
-
-  - Si $X$ et $Y$ sont indépendantes, leur covariance est nulle. Leur corrélation l’est aussi si les deux variances sont positives.
-
-  Le coefficient n'a pas d'unité. Les deux croquis montrent une droite de pente négative lorsque $rho = - 1$ et positive lorsque $rho = 1$.
+  #proof[
+    Lorsque $p_X\(x\)>0$, la masse conditionnelle s'obtient en
+    divisant $p(x,y)$ par $p_X\(x\)$. Elle vaut $p_Y\(y\)$
+    exactement lorsque $p(x,y)=p_X\(x\)p_Y\(y\)$. Si $p_X\(x\)=0$,
+    toutes les masses de la ligne valent $0$, donc cette dernière
+    égalité est satisfaite pour tout $y$. Le même raisonnement
+    s'applique aux colonnes.
+  ]
 ]
 
-// slides/Module_05/03_covariance_correlation.typ · pages 31
-#align(center)[#illustration(image("../slides/Module_05/figures/figure-01.svg"), w: 100%, h: 361pt)]
+// slides/Module_05/02_conditionnelles_independance.typ · page 23
+#example(title: [Dépendance des nombres de pannes])[
+  Les événements $E_1$ et $E_2$ du premier exemple sont indépendants.
+  Les nombres de maisons touchées $X$ et $Y$ le sont-ils aussi?
 
-// slides/Module_05/03_covariance_correlation.typ · pages 32
-#example(title: [Covariance et corrélation pour les deux réseaux], breakable: true)[
-  Calculer la covariance et la corrélation entre le nombre de maisons sans électricité dans le réseau $cal(X)$ et le nombre de maisons sans électricité dans le réseau $cal(Y)$.
+  *Réponse.* La case $(0,3)$ donne $p(0,3)=0$. Le produit du total
+  de sa ligne par celui de sa colonne vaut
+  $p_X\(0\)p_Y\(3\)=0.40 times 0.15=0.06$. Cette seule case suffit
+  à établir que $X$ et $Y$ sont dépendantes.
 
-  *Réponse.* $"Cov"\(X\,Y\)= upright(E)\[X Y\]- upright(E)\[X\]upright(E)\[Y\]$. On a $upright(E)\[X\]= 0\,85$ et $upright(E)\[Y\]= 0\(0\,4\)+ 1\(0\,3\)+ 2\(0\,15\)+ 3\(0\,15\)= 1\,05$. La loi de $W = X Y$ s'obtient en regroupant les paires selon leur produit.
-
-  #figure(
-    align(center)[#table(
-      columns: 7,
-      align: (right,right,right,right,right,right,right,),
-      table.header([$w$], [0], [1], [2], [3], [4], [6],),
-      table.hline(),
-      [$upright(P)\(W = w\)$], [0,6], [0,1], [0,1], [0,1], [0,05], [0,05],
-    )]
-    , kind: table
-    )
-
-  Par exemple : $upright(P)\(W = 0\)= p_X\(0\)+ p\(1\,0\)+ p\(2\,0\)$ et $upright(P)\(W = 2\)= p\(1\,2\)+ p\(2\,1\)$.
-
-  // slides/Module_05/03_covariance_correlation.typ · pages 33
-
-  $ upright(E)\[X Y\] & = upright(E)\[W\]= sum_(w in R_W) w p_W\(w\)\
-   & = 0\(0\,6\)+ 1\(0\,1\)+ 2\(0\,1\)+ 3\(0\,1\)+ 4\(0\,05\)+ 6\(0\,05\)= 1\,1\,\
-  "Cov"\(X\,Y\) & = 1\,1 - 0\,85 dot.op 1\,05 = #box(stroke: black, inset: 3pt, [$ 0\,2075 $])\,\
-  upright(E)\[X^2\] & = 0^2\(0\,4\)+ 1^2\(0\,35\)+ 2^2\(0\,25\)= 1\,35\,\
-  upright(V)\(X\) & = 1\,35 - 0\,85^2 = 0\,6275\,\
-  upright(E)\[Y^2\] & = 0^2\(0\,4\)+ 1^2\(0\,3\)+ 2^2\(0\,15\)+ 3^2\(0\,15\)= 2\,25\,\
-  upright(V)\(Y\) & = 2\,25 - 1\,05^2 = 1\,1475 . $ $rho_(X\,Y) = frac("Cov"\(X\,Y\), sqrt(upright(V)\(X\)upright(V)\(Y\))) = frac(0\,2075, sqrt(0\,6275 dot.op 1\,1475)) approx 0\,2445$  Faible association positive.
+  On peut aussi voir l'effet de l'information $X=0$ sur la
+  probabilité que les trois maisons de $cal(Y)$ soient touchées.
+  $
+    prob(Y=3 divides X=0)=frac(0,0.40)=0,
+    quad prob(Y=3)=0.15.
+  $
+  Ces valeurs diffèrent, donc la loi conditionnelle de $Y$ sachant
+  $X=0$ diffère de sa loi marginale.
 ]
 
-// slides/Module_05/03_covariance_correlation.typ · pages 34
-*Deux limites de l'interprétation de la corrélation*
+// slides/Module_05/02_conditionnelles_independance.typ · page 24
+#example(title: [Deux lois conjointes pour les mêmes marges])[
+  Supposons que $X$ prenne les valeurs $1,2,3,4$ avec probabilités
+  $1/3,1/3,1/6,1/6$ et que $Y$ prenne les valeurs $4$ et $5$ avec
+  probabilité $1/2$ chacune. Ces marges déterminent-elles la loi
+  conjointe?
 
-Deux pièges à éviter au sujet de la corrélation :
+  *Réponse.* Ces marges permettent plusieurs répartitions.
+  Sous l'hypothèse d'indépendance, le produit $p_X\(x\)p_Y\(y\)$
+  répartit la masse de chaque ligne en deux parts égales.
+  Dans un modèle dépendant, on peut poser $Y=4$ quand $X$ vaut $1$
+  ou $3$, et $Y=5$ quand $X$ vaut $2$ ou $4$. Chaque ligne place
+  alors toute sa masse dans une seule colonne.
 
-- $rho\(X\,Y\)= 0 med arrow.r.double.not X perp Y$
-
-- $rho\(X\,Y\)$ mesure la corrélation linéaire. Deux variables peuvent être reliées sans que $rho\(X\,Y\)$ ne puisse le détecter.
-
-#remark(title: [Complément])[
-#figure(
-  align(center)[#table(
-    columns: 4,
-    align: (center,center,center,center,),
-    table.header([$p\(x\,y\)$], [$0$], [$1$], [$2$],),
+  #align(center, table(
+    columns: 6,
+    align: center,
+    table.header(
+      table.cell(rowspan: 2)[$x$],
+      table.cell(colspan: 2)[Modèle indépendant],
+      table.cell(colspan: 2)[Modèle dépendant],
+      table.cell(rowspan: 2)[$p_X\(x\)$],
+      [$y=4$], [$y=5$], [$y=4$], [$y=5$],
+    ),
+    [$1$], [$1/6$], [$1/6$], [$1/3$], [$0$], [$1/3$],
+    [$2$], [$1/6$], [$1/6$], [$0$], [$1/3$], [$1/3$],
+    [$3$], [$1/12$], [$1/12$], [$1/6$], [$0$], [$1/6$],
+    [$4$], [$1/12$], [$1/12$], [$0$], [$1/6$], [$1/6$],
     table.hline(),
-    [0], [0], [1/4], [0],
-    [1], [1/4], [0], [1/4],
-    [2], [0], [1/4], [0],
-  )]
-  , kind: table
-  )
+    [$p_Y\(y\)$], [$1/2$], [$1/2$], [$1/2$], [$1/2$], [$1$],
+  ))
 
-$upright(E)\[X\]= upright(E)\[Y\]= 1$, $upright(E)\[X Y\]= 2\(1\/4\)+ 2\(1\/4\)= 1$, donc $"Cov"\(X\,Y\)= 0$ et $rho = 0$. Or $p\(0\,0\)= 0 eq.not p_X\(0\)p_Y\(0\)= 1\/16$. Les variables sont dépendantes. Le second croquis illustre un nuage en U avec $rho approx 0$.
+  Les deux modèles redonnent les marges indiquées dans la dernière
+  colonne et la dernière ligne. La masse du couple $(1,4)$ vaut
+  $1/6$ dans le premier modèle et $1/3$ dans le second.
+]
+
+== Covariance et corrélation
+
+=== Covariance
+
+Pour étudier comment $X$ et $Y$ varient ensemble, on compare chaque
+valeur à la moyenne de sa variable. Dans une même observation, les
+écarts $X-mu_X$ et $Y-mu_Y$ indiquent de quel côté de sa moyenne
+se trouve chaque variable et à quelle distance.
+
+// slides/Module_05/03_covariance_correlation.typ · pages 26–27
+#definition(title: [Covariance])[
+  Soient $X$ et $Y$ de variances finies, et de moyennes $mu_X$ et
+  $mu_Y$. La *covariance* de $X$ et de $Y$ est l'espérance du
+  produit de leurs écarts à la moyenne.
+  $ Cov(X,Y) = expect((X-mu_X)(Y-mu_Y)). $
+]
+
+#block(breakable: false)[
+  #property(title: [Formule de calcul de la covariance])[
+    Si $X$ et $Y$ ont des variances finies, alors
+    $ Cov(X,Y) = expect(X Y)-expect(X)expect(Y). $
+  ]
+
+  #proof[
+    Posons $mu_X=expect(X)$ et $mu_Y=expect(Y)$. Comme
+    $2 abs(X Y) lt.eq X^2+Y^2$, le produit $X Y$ est intégrable.
+    On développe le produit des écarts et on applique la linéarité
+    de l'espérance.
+    $
+      Cov(X,Y) &= expect((X-mu_X)(Y-mu_Y)) \
+        &= expect(X Y)-mu_Y expect(X)-mu_X expect(Y)+mu_X mu_Y \
+        &= expect(X Y)-mu_X mu_Y \
+        &= expect(X Y)-expect(X)expect(Y).
+    $
+  ]
+]
+
+Le produit des écarts est positif si les deux valeurs sont du
+même côté de leur moyenne et négatif si elles sont de côtés
+opposés. Il vaut zéro si l'une des valeurs est égale à sa moyenne.
+
+#figure(
+  image(
+    "../figures/chapitre-05/signe-produit-ecarts.svg",
+    width: 320pt,
+    alt: "Le produit des écarts est positif en haut à droite et en bas à gauche des axes centrés. Il est négatif en haut à gauche et en bas à droite.",
+  ),
+  caption: [Signe du produit $(x-mu_X)(y-mu_Y)$ selon la position du
+    couple $(x,y)$ par rapport aux moyennes.],
+)
+
+Dans le cas discret, chaque couple $(x,y)$ contribue à la covariance
+par le produit $(x-mu_X)(y-mu_Y)$ pondéré par sa probabilité $p(x,y)$.
+Une covariance positive indique que les contributions positives
+dominent. Les deux variables tendent alors à s'écarter de leur
+moyenne dans le même sens. Une covariance négative indique que
+les écarts en sens opposés dominent. L'ampleur des écarts et la
+probabilité des couples déterminent le poids de chaque contribution.
+
+Les deux moyennes proviennent des lois marginales. Dans le cas
+discret, on utilise la loi conjointe pour $expect(X Y)$. On multiplie
+les coordonnées de chaque couple et on pondère le produit par la
+masse de sa case.
+$
+  expect(X Y) = sum_x sum_y x y p(x,y).
+$
+
+// slides/Module_05/03_covariance_correlation.typ · pages 28–29
+#block(breakable: false)[
+  #property(title: [Changement d'origine et d'échelle])[
+    Soient $X$ et $Y$ de variances finies, et de moyennes $mu_X$ et
+  $mu_Y$. Pour des constantes $a,b,c,d$, on a
+    $ Cov(a X+c,b Y+d)=a b Cov(X,Y). $
+  ]
+
+  #proof[
+    Par linéarité, les moyennes de $a X+c$ et de $b Y+d$ valent
+    $a mu_X+c$ et $b mu_Y+d$. Les écarts à ces moyennes sont
+    donc $a(X-mu_X)$ et $b(Y-mu_Y)$. En prenant l'espérance de
+    leur produit, on obtient
+    $
+      Cov(a X+c,b Y+d) = a b expect((X-mu_X)(Y-mu_Y))
+        = a b Cov(X,Y).
+    $
+  ]
+]
+
+#block(breakable: false)[
+  #property(title: [Symétrie de la covariance])[
+    Soient $X$ et $Y$ de variances finies, et de moyennes $mu_X$ et
+  $mu_Y$.
+    $ Cov(X,Y)=Cov(Y,X). $
+  ]
+
+  #proof[
+    Le produit $(X-mu_X)(Y-mu_Y)$ est égal à
+    $(Y-mu_Y)(X-mu_X)$. Les espérances de ces produits sont les
+    deux covariances.
+  ]
+]
+
+#block(breakable: false)[
+  #property(title: [Covariance d'une variable avec elle-même])[
+    Soit $X$ de variance finie et de moyenne $mu_X$.
+    $ Cov(X,X)=Var(X). $
+  ]
+
+  #proof[
+    Les deux écarts à la moyenne sont égaux, donc leur produit
+    est le carré de cet écart.
+    $ Cov(X,X)=expect((X-mu_X)^2)=Var(X). $
+  ]
+]
+
+#block(breakable: true)[
+  #property(title: [Covariance de variables indépendantes])[
+    Soient $X$ et $Y$ de variances finies, et de moyennes $mu_X$ et
+  $mu_Y$. Si $X$ et $Y$ sont indépendantes, alors $Cov(X,Y)=0$.
+  ]
+
+  #proof[
+    Par indépendance, la loi conjointe est le produit des lois
+    marginales. L'espérance de $X Y$ se factorise en intégrant
+    séparément les deux coordonnées. Dans le cas discret, cela
+    revient à séparer les sommes.
+    $
+      expect(X Y) &= sum_x sum_y x y p_X\(x\)p_Y\(y\) \
+        &= (sum_x x p_X\(x\)) (sum_y y p_Y\(y\)) \
+        &= expect(X)expect(Y).
+    $
+    La formule de calcul de la covariance donne alors $Cov(X,Y)=0$.
+  ]
+]
+
+L'unité de la covariance est le produit des unités de $X$ et $Y$.
+Par exemple, pour une température en degrés Celsius et un temps en
+secondes, elle s'exprime en degrés Celsius multipliés par des secondes.
+Exprimer ce même temps en minutes divise sa covariance avec la
+température par $60$.
+
+=== Corrélation
+
+On peut exprimer chaque écart à la moyenne en nombre d'écarts-types.
+La covariance calculée avec ces écarts standardisés donne le
+coefficient de corrélation.
+
+// slides/Module_05/03_covariance_correlation.typ · pages 30–31
+#definition(title: [Coefficient de corrélation])[
+  Si $X$ et $Y$ ont des variances finies et strictement positives,
+  et des écarts-types $sigma_X$ et $sigma_Y$, leur *coefficient de
+  corrélation* vaut
+  $
+    rho = Corr(X,Y) = frac(Cov(X,Y), sigma_X sigma_Y),
+    quad -1 lt.eq rho lt.eq 1.
+  $
+  Les unités de $sigma_X sigma_Y$ se simplifient avec celles de
+  la covariance. Le coefficient est donc sans unité et a le même
+  signe que la covariance.
+]
+
+On ramène les deux variables à la même échelle en soustrayant leur
+moyenne et en divisant par leur écart-type.
+$
+  U=frac(X-mu_X,sigma_X), quad V=frac(Y-mu_Y,sigma_Y).
+$
+Le centrage donne des moyennes nulles. Les variances sont
+$Var(U)=Var(X)/sigma_X^2=1$ et $Var(V)=Var(Y)/sigma_Y^2=1$.
+Comme $U$ et $V$ sont centrées, on a donc
+$expect(U^2)=expect(V^2)=1$. L'espérance de leur produit est
+précisément la covariance divisée par les deux écarts-types.
+$
+  expect(U V) = frac(expect((X-mu_X)(Y-mu_Y)),sigma_X sigma_Y)
+    = rho.
+$
+
+#block(breakable: false)[
+  Les carrés de $U+V$ et de $U-V$ sont positifs ou nuls. En les
+  développant, on fait apparaître le terme $2 expect(U V)$ avec
+  un signe différent dans chaque calcul.
+  $
+    0 lt.eq expect((U+V)^2) &= expect(U^2)+2 expect(U V)+expect(V^2)
+      = 2+2 rho, \
+    0 lt.eq expect((U-V)^2) &= expect(U^2)-2 expect(U V)+expect(V^2)
+      = 2-2 rho.
+  $
+  La première inégalité donne $rho gt.eq -1$. La seconde donne
+  $rho lt.eq 1$.
+]
+
+Une variable positive ou nulle dont l'espérance vaut $0$ est
+nulle avec probabilité $1$. Si $rho=1$, c'est le cas de $(U-V)^2$,
+donc $V=U$. Si $rho=-1$, c'est le cas de $(U+V)^2$, donc $V=-U$.
+En remplaçant $U$ et $V$ par leurs expressions, on obtient, dans
+ces deux cas, la relation suivante avec probabilité $1$.
+$
+  Y=mu_Y+rho frac(sigma_Y,sigma_X)(X-mu_X).
+$
+Les couples $(X,Y)$ se trouvent alors sur une droite passant par
+$(mu_X,mu_Y)$. Sa pente est positive pour $rho=1$ et négative
+pour $rho=-1$.
+
+#figure(
+  image(
+    "../figures/chapitre-05/nuages-correlation.svg",
+    width: 405pt,
+    alt: "Quatre nuages sur les mêmes axes. En haut, une tendance décroissante de corrélation moins 0,8 et une tendance croissante de corrélation 0,8. En bas, une grille et une courbe en U, toutes deux de corrélation nulle.",
+  ),
+  caption: [Les axes ont la même échelle dans les quatre panneaux.
+    Les couples d'un même panneau sont équiprobables.],
+) <fig-nuages-correlation>
+
+Le coefficient mesure l'association *linéaire*. Une valeur absolue
+proche de $1$ correspond à des points proches d'une droite, au sens
+des écarts quadratiques sur les axes standardisés. Dans la
+@fig-nuages-correlation[figure], les deux nuages du haut montrent
+des tendances linéaires de sens opposés.
+
+#block(breakable: false)[
+  Dans la grille du bas, chaque valeur de $X$ est combinée à chaque
+  valeur de $Y$ avec la même probabilité. Les deux variables sont
+  indépendantes, donc leur corrélation est nulle. La courbe en U a
+  aussi une corrélation nulle. Les valeurs opposées de $X$ ont la
+  même probabilité et donnent la même valeur de $Y$, ce qui annule
+  leurs contributions à la covariance. Sur cette courbe, $X$ détermine
+  entièrement $Y$.
+]
+
+// slides/Module_05/03_covariance_correlation.typ · pages 32–33
+#example(title: [Covariance et corrélation pour les deux réseaux])[
+  Le @tab-pannes-reseaux[tableau] donne la loi conjointe de $X$ et
+  $Y$, les nombres de maisons sans électricité dans les réseaux
+  $cal(X)$ et $cal(Y)$.
+
+  + Quelle est la covariance entre $X$ et $Y$?
+
+    *Réponse.* Pour calculer
+    $Cov(X,Y)=expect(X Y)-expect(X)expect(Y)$, on trouve d'abord
+    les deux moyennes à partir des lois marginales.
+    $
+      expect(X) = 1 times 0.35+2 times 0.25 = 0.85,
+      quad expect(Y) = 1 times 0.30+2 times 0.15+3 times 0.15 = 1.05.
+    $
+    Dans la loi de $W=X Y$, chaque masse est la somme de celles
+    des cases qui donnent le même produit. On obtient par exemple
+    $
+      prob(W=0) &= prob(X=0)+p(1,0)+p(2,0)
+        = 0.40+0.10+0.10 = 0.60, \
+      prob(W=2) &= p(1,2)+p(2,1) = 0.05+0.05 = 0.10.
+    $
+
+    #align(center, table(
+      columns: 7,
+      align: center,
+      table.header([$w$], [$0$], [$1$], [$2$], [$3$], [$4$], [$6$]),
+      [$prob(W=w)$], [$0.60$], [$0.10$], [$0.10$], [$0.10$],
+      [$0.05$], [$0.05$],
+    ))
+
+    On pondère chaque produit par sa masse pour calculer $expect(X Y)$.
+    $
+      expect(X Y) &= 1 times 0.10 + 2 times 0.10 + 3 times 0.10
+        + 4 times 0.05 + 6 times 0.05 = 1.10, \
+      Cov(X,Y) &= 1.10-0.85 times 1.05 = 0.2075.
+    $
+
+  + Quelle est la corrélation?
+
+    *Réponse.* Pour obtenir la variance de chaque compte, on soustrait
+    le carré de sa moyenne à son moment d'ordre deux.
+    $
+      Var(X) &= (1^2 times 0.35 + 2^2 times 0.25)-0.85^2 = 0.6275, \
+      Var(Y) &= (1^2 times 0.30 + 2^2 times 0.15 + 3^2 times 0.15)
+        -1.05^2 = 1.1475.
+    $
+    On divise ensuite la covariance par le produit des écarts-types.
+    $
+      Corr(X,Y) = frac(Cov(X,Y),sqrt(Var(X) Var(Y)))
+        = frac(0.2075,sqrt(0.6275 times 1.1475))
+        approx 0.2445.
+    $
+    Le signe positif indique que les nombres de maisons touchées
+    tendent à s'écarter de leurs moyennes dans le même sens.
+]
+
+// slides/Module_05/03_covariance_correlation.typ · page 34
+#example(title: [Corrélation nulle et dépendance])[
+  Supposons que les quatre couples $(0,1)$, $(1,0)$, $(1,2)$ et $(2,1)$
+  aient chacun une probabilité de $1/4$. Les deux lois marginales
+  attribuent les masses $1/4$, $1/2$ et $1/4$ aux valeurs $0$, $1$
+  et $2$. Ainsi, $expect(X)=expect(Y)=1$ et les deux variances
+  valent $1/2$. La loi conjointe donne
+  $
+    expect(X Y)=frac(0+0+2+2,4)=1,
+    quad Cov(X,Y)=1-1 times 1=0.
+  $
+  La corrélation vaut donc $0$. Pour vérifier l'indépendance,
+  considérons la loi de $Y$ sachant $X=0$. Le seul couple possible
+  dans ce cas est $(0,1)$, ce qui donne
+  $
+    prob(Y=1 divides X=0)=1,
+    quad prob(Y=1)=1/2.
+  $
+  Ces probabilités diffèrent, donc les variables sont dépendantes.
 ]
 
 == Combinaisons linéaires
 
-// slides/Module_05/04_combinaisons_reponses.typ · pages 36
-#property(title: [Linéarité de l'espérance], breakable: true)[
-  Supposons deux v.a. $X$ et $Y$. Soit $W = a_1 X + a_2 Y$. $ upright(E)\(W\)= upright(E)\[a_1 X + a_2 Y\] $ …
+Une *combinaison linéaire* consiste à multiplier chaque variable
+par un coefficient fixé, puis à additionner les termes. On peut
+aussi ajouter une constante $a_0$. Le résultat s'écrit
+$
+  W=a_0+a_1 X_1+dots.h+a_n X_n.
+$
+Dans un total, chaque coefficient vaut $1$. Dans la moyenne de
+$n$ variables, chacun vaut $1/n$. Une différence $X-Y$ donne les
+coefficients $1$ et $-1$.
 
-  $ upright(E)\(W\) & = sum_x sum_y\(a_1 x + a_2 y\)p\(x\,y\)\
-   & = sum_x sum_y\[a_1 x p\(x\,y\)+ a_2 y p\(x\,y\)\]\
-   & = sum_x sum_y a_1 x p\(x\,y\)+ sum_x sum_y a_2 y p\(x\,y\)\
-   & = sum_x a_1 x sum_y p\(x\,y\)+ sum_y a_2 y sum_x p\(x\,y\). $ Les deux sommes intérieures donnent les lois marginales.
+=== Espérance
 
-  // slides/Module_05/04_combinaisons_reponses.typ · pages 37
+// slides/Module_05/04_combinaisons_reponses.typ · pages 36–37
+#block(breakable: true)[
+  #property(title: [Linéarité de l'espérance])[
+    Si $X$ et $Y$ sont intégrables et $a_0,a,b$ sont des constantes,
+    alors
+    $
+      expect(a_0+a X+b Y)=a_0+a expect(X)+b expect(Y).
+    $
+    Plus généralement, soient $X_1,dots.h,X_n$ des variables
+    intégrables et $a_0,a_1,dots.h,a_n$ des constantes. Alors
+    $
+      expect(a_0+sum_(i=1)^n a_i X_i)
+        = a_0+sum_(i=1)^n a_i expect(X_i).
+    $
+    Chaque coefficient multiplie l'espérance de la variable
+    correspondante. La formule s'applique aussi lorsque les
+    variables sont dépendantes.
+  ]
 
-  $  & = sum_x a_1 x p_X\(x\)+ sum_y a_2 y p_Y\(y\)\
-   & = a_1 sum_x x p_X\(x\)+ a_2 sum_y y p_Y\(y\)\
-   & = #box(stroke: black, inset: 3pt, [$ a_1 upright(E)\[X\]+ a_2 upright(E)\[Y\] $]) . $ Ce résultat est vrai peu importe si $X$ et $Y$ sont indépendantes ou non.
+  #proof[
+    Dans le cas discret, on développe la somme sur les couples
+    $(x,y)$. Pour les termes en $x$, on somme $p(x,y)$ sur $y$
+    pour obtenir $p_X\(x\)$. Pour les termes en $y$, on somme
+    sur $x$ pour obtenir $p_Y\(y\)$.
+    $
+      expect(a X+b Y) &= sum_x sum_y (a x+b y)p(x,y) \
+        &= a sum_x x p_X\(x\) + b sum_y y p_Y\(y\) \
+        &= a expect(X)+b expect(Y).
+    $
+    La constante $a_0$ ajoute $a_0$ à l'espérance. Pour une
+    espérance définie par une intégrale, la formule découle de
+    la linéarité de l'intégrale.
 
-  En général : $ upright(E)\[a_0 + a_1 X + a_2 Y\]= a_0 + a_1 upright(E)\[X\]+ a_2 upright(E)\[Y\]. $
+    Pour $n$ variables, on applique la formule à deux variables
+    en ajoutant chaque terme $a_i X_i$ à la somme des termes
+    précédents.
+  ]
 ]
 
-// slides/Module_05/04_combinaisons_reponses.typ · pages 38
-*Calcul de la variance pour deux variables*
+=== Variance
 
-$ upright(V)\(W\) & = upright(E)\(W^2\)-\(upright(E)\(W\)\)^2\
- & = upright(E)\[\(a_1 X + a_2 Y\)^2\]-\[upright(E)\(a_1 X + a_2 Y\)\]^2\
- & = upright(E)\(a_1^2 X^2 + 2 a_1 a_2 X Y + a_2^2 Y^2\)-\[a_1 upright(E)\(X\)+ a_2 upright(E)\(Y\)\]^2\
- & = dots.h\
- & = a_1^2 upright(V)\(X\)+ 2 a_1 a_2 "Cov"\(X\,Y\)+ a_2^2 upright(V)\(Y\). $ $ upright(V)\(a_1 X + a_2 Y\)= a_1^2 upright(V)\(X\)+ a_2^2 upright(V)\(Y\)+ 2 a_1 a_2 "Cov"\(X\,Y\) $
+// slides/Module_05/04_combinaisons_reponses.typ · pages 38–39
+#block(breakable: false)[
+  #property(title: [Variance d'une combinaison linéaire])[
+    Si $X$ et $Y$ ont des variances finies et si $a_0,a,b$ sont
+    des constantes, alors
+    $
+      Var(a_0+a X+b Y)=a^2 Var(X)+b^2 Var(Y)+2 a b Cov(X,Y).
+    $
+    Plus généralement, soient $X_1,dots.h,X_n$ des variables de
+    variances finies et $a_0,a_1,dots.h,a_n$ des constantes. Alors
+    $
+      Var(a_0+sum_(i=1)^n a_i X_i) = sum_(i=1)^n a_i^2 Var(X_i)
+        + 2 sum_(1 lt.eq i<j lt.eq n) a_i a_j Cov(X_i,X_j).
+    $
+    Chaque variance est pondérée par le carré de son coefficient.
+    Chaque covariance est pondérée par deux fois le produit des
+    coefficients de la paire. Si les covariances entre variables
+    distinctes sont nulles, notamment lorsque les variables sont
+    indépendantes, la variance se réduit à $sum_(i=1)^n a_i^2 Var(X_i)$.
+  ]
 
-#remark(title: [Complément])[
-On regroupe les termes en $a_1^2$, $a_1 a_2$ et $a_2^2$. Si $X perp Y$, alors $"Cov"\(X\,Y\)= 0$ et $upright(V)\(a_1 X + a_2 Y\)= a_1^2 upright(V)\(X\)+ a_2^2 upright(V)\(Y\)$.
+  #proof[
+    Posons $W=a_0+sum_(i=1)^n a_i X_i$ et
+    $D_i=X_i-expect(X_i)$. Par linéarité de l'espérance, la constante
+    $a_0$ s'élimine dans la différence $W-expect(W)$, qui vaut
+    $sum_(i=1)^n a_i D_i$. On développe le carré de cette somme.
+    $
+      (W-expect(W))^2 = sum_(i=1)^n a_i^2 D_i^2
+        + 2 sum_(1 lt.eq i<j lt.eq n) a_i a_j D_i D_j.
+    $
+    Pour chaque paire, les produits $a_i D_i a_j D_j$ et
+    $a_j D_j a_i D_i$ sont égaux, d'où le facteur $2$.
+    On prend l'espérance en utilisant $expect(D_i^2)=Var(X_i)$
+    et $expect(D_i D_j)=Cov(X_i,X_j)$. Avec deux variables, la
+    paire $(X,Y)$ fournit le terme $2 a b Cov(X,Y)$.
+  ]
 ]
 
-// slides/Module_05/04_combinaisons_reponses.typ · pages 39
-#theorem(title: [Moments d'une combinaison linéaire], breakable: false)[
-  Soient $X\,dots.h\,X_n$, des variables aléatoires et $a_0\,a_1\,dots.h\,a_n$, des constantes. Soit $Y = a_0 + a_1 X + dots.h + a_n X_n$. Alors $ upright(E)\[Y\] & = a_0 + sum_(i = 1)^n a_i upright(E)\[X_i\]\,\
-  upright(V)\[Y\] & = sum_(i = 1)^n a_i^2 "Var"\[X_i\]+ 2 sum_j sum_(i < j) a_i a_j "Cov"\(X_i\,X_j\) $ (où $sigma_i^2 = "Var"\(X_i\)$, comme vu précédemment.) \ Si $X\,dots.h\,X_n$ sont des v.a. indépendantes, alors $"Cov"\(X_i\,X_j\)= 0$ et $ upright(V)\[Y\]= sum_(i = 1)^n a_i^2 upright(V)\[X_i\]. $
-
-  Le second terme de la variance est deux fois la somme de toutes les paires de covariances pondérées.
-]
-
-// slides/Module_05/04_combinaisons_reponses.typ · pages 40
-// slides/Module_05/04_combinaisons_reponses.typ · pages 41
-#example(title: [Débits des rivières et niveau du lac], breakable: false)[
-  La hausse du niveau d'un lac est $Y = 0\,6 X_1 + 0\,5 X_2 - 1\,6 X_3$,
-  où les $X_i$ sont les débits de trois rivières. Leurs espérances sont
-  10, 20 et 10, et leurs variances sont 4, 16 et 1. La covariance entre
-  $X_1$ et $X_2$ vaut $1\,6$. Le débit $X_3$ est indépendant des deux
-  autres. Que valent l'espérance et la variance de $Y$?
-
-  *Réponse.* Par linéarité, $expect(Y) = 0\,6 times 10 + 0\,5 times 20 -
-  1\,6 times 10 = 0$. Les deux covariances avec $X_3$ sont nulles, donc
+#block(breakable: false)[
+  Pour une somme $X+Y$, les deux coefficients valent $1$. Pour une
+  différence $X-Y$, le coefficient de $Y$ vaut $-1$. Le terme de
+  covariance change donc de signe.
   $
-  Var(Y) &=
-    (0\,6)^2 times 4 + (0\,5)^2 times 16 + (1\,6)^2 times 1 \
-    & quad + 2 times 0\,6 times 0\,5 times 1\,6 = 8\,96.
+    Var(X+Y) &= Var(X)+Var(Y)+2 Cov(X,Y), \
+    Var(X-Y) &= Var(X)+Var(Y)-2 Cov(X,Y).
   $
 ]
 
-// slides/Module_05/04_combinaisons_reponses.typ · pages 47
-#text(size: 10pt)[
-  Le support d'origine a été rédigé avec Beamer et une classe fournie par Jérôme Soucy. Les diapositives sont adaptées des diapositives créées par Anne-Sophie Charest pour le cours STT-1000 ainsi que celles créées par Thierry Duchesne et Emmanuelle Reny-Nolin pour le cours STT-1900.
+// slides/Module_05/04_combinaisons_reponses.typ · pages 40–41
+#example(title: [Débits des rivières et niveau d'un lac])[
+  La variation du niveau d'un lac est modélisée par
+  $Y=0.6 X_1+0.5 X_2-1.6 X_3$, où les $X_i$ sont les débits des rivières.
+
+  #align(center, table(
+    columns: 4,
+    align: center,
+    table.header([Débit], [$X_1$], [$X_2$], [$X_3$]),
+    [Espérance], [$10$], [$20$], [$10$],
+    [Variance], [$4$], [$16$], [$1$],
+  ))
+
+  On sait que $Cov(X_1,X_2)=1.6$ et que $X_3$ est indépendant de
+  chacun des deux autres débits. Que valent $expect(Y)$ et $Var(Y)$?
+
+  *Espérance.* On applique aux moyennes les coefficients du modèle.
+  $ expect(Y)=0.6 times 10+0.5 times 20-1.6 times 10=0. $
+
+  *Variance.* On multiplie chaque variance par le carré de son
+  coefficient. L'indépendance de $X_3$ avec chacun des deux autres
+  débits donne $Cov(X_1,X_3)=Cov(X_2,X_3)=0$. Le seul terme croisé
+  qui contribue est celui de la paire $(X_1,X_2)$.
+  $
+    Var(Y) &= 0.6^2 times 4+0.5^2 times 16+(-1.6)^2 times 1 \
+      &quad +2 times 0.6 times 0.5 times 1.6 \
+      &= 1.44+4+2.56+0.96=8.96.
+  $
 ]
+
