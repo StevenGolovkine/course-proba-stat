@@ -1,8 +1,7 @@
 #import "../styles/notes.typ": *
-#import "../styles/lecture-assets.typ": illustration, fit-table, fit-equation
+#import "../styles/lecture-assets.typ": fit-table, fit-equation
 
-// Contenu repris des diapositives et de leurs notes pédagogiques.
-// Source : slides/Module_06/cours.typ ; apparitions intermédiaires regroupées.
+// Contenu adapté des diapositives de slides/Module_06/cours.typ.
 
 #show table: fit-table
 #show math.equation.where(block: true): fit-equation
@@ -13,534 +12,596 @@
 
 == Jeu de données et types de variables
 
-// slides/Module_06/01_introduction.typ · pages 3
+Dans un procédé de production, on peut relever la température,
+la luminosité et les réglages du mélangeur pour chaque lot. Le
+type de chaque variable détermine les résumés qu'on peut calculer.
+
+// slides/Module_06/01_introduction.typ · page 3
 #definition(title: [Observations et variables d'un jeu de données])[
-  Un jeu de données est habituellement constitué de \ plusieurs observations de plusieurs variables.
-
-  Exemple d'informations recueillies lors d'un processus de production :
-
-  #figure(
-    align(center)[#table(
-      columns: 5,
-      align: (center,center,center,center,center,),
-      table.header([Lot], [Luminosité ($l u x$)], [Catalyseur], [Vitesse du mélangeur], [Température ($""^compose$C)],),
-      table.hline(),
-      [1], [12,0], [Oui], [Basse], [17],
-      [2], [13,5], [Non], [Moyenne], [15],
-      [3], [11,5], [Non], [Haute], [14],
-      [4], [13,0], [Oui], [Moyenne], [18],
-      [5], [14,0], [Non], [Basse], [21],
-      [$dots.v$], [$dots.v$], [$dots.v$], [$dots.v$], [$dots.v$],
-    )]
-    , kind: table
-    )
-
-  - Variables qualitatives ou quantitatives (traitées différemment en statistique).
-
-  - Nous étudierons les variables #strong[quantitatives] dans ce cours.
-
-  Les lignes du tableau sont les observations. Les en-têtes de colonnes désignent les variables.
+  Une *unité statistique* est un élément sur lequel on recueille
+  de l'information, par exemple un lot. Une *variable* est une
+  caractéristique relevée sur ces unités. Dans le tableau, une
+  ligne rassemble les valeurs observées sur une unité, et chaque
+  colonne décrit une caractéristique ou identifie l'unité.
 ]
 
-// slides/Module_06/01_introduction.typ · pages 4–5
-Une bonne analyse est précédée d'un #strong[résumé] des principales caractéristiques de la distribution des observations.
-
-- mesures de #strong[position]
-
-  - moyenne
-
-  - médiane
-
-  - autres quantiles
-
-  - mode
-
-- mesures de #strong[dispersion]
-
-  - variance et écart-type
-
-  - écart interquartile
-
-  - étendue
-
-- représentations #strong[graphiques]
-
-  - histogramme
-
-  - diagramme en boîte
-
-  - diagramme quantile-quantile
+#figure(
+  table(
+    columns: 5,
+    align: center,
+    table.header([Lot], [Luminosité (lx)], [Catalyseur],
+      [Vitesse du mélangeur], [Température (°C)]),
+    [1], [12.0], [Oui], [Basse], [17],
+    [2], [13.5], [Non], [Moyenne], [15],
+    [3], [11.5], [Non], [Haute], [14],
+    [4], [13.0], [Oui], [Moyenne], [18],
+    [5], [14.0], [Non], [Basse], [21],
+  ),
+  kind: table,
+  caption: [Extrait des données relevées sur des lots de production.],
+)
 
 // slides/Module_06/01_introduction.typ · pages 6–8
-#definition(title: [Types de variables statistiques], breakable: true)[
-  Les variables observées sont généralement de l'un de trois types :
-
-  - #strong[Variable quantitative] : variable dont la valeur est un nombre entier ou un nombre réel (p.ex., masse, température, nombre de craques)
-
-  - #strong[Variable qualitative] :
-
-    - #strong[Variable qualitative ordinale] : Variable dont la valeur n'est #strong[pas une mesure continue ou un dénombrement], mais pour laquelle les modalités peuvent être #strong[ordonnées] (p.ex. une variable « revenu » avec modalités « faible », « moyen », « élevé »)
-
-    - #strong[Variable qualitative catégorielle] : Variable dont la valeur n'est #strong[pas une mesure continue ou un dénombrement] et pour laquelle les modalités #strong[ne peuvent pas être ordonnées] (p.ex. une variable « Couleur » avec valeurs « Bleu », « Rouge », « Noir », ou une variable « Région administrative » qui prend les valeurs 1, 2, 3, 4 ou 5)
-
-  - « Luminosité » et « Température » sont des variables quantitatives
-
-  - « Lot » et « Catalyseur » sont des variables qualitatives catégorielles
-
-  - « Vitesse du mélangeur » est une variable qualitative ordinale
-
-  Une variable quantitative peut être continue ou discrète. Les chiffres qui codent les régions administratives ne rendent pas la variable quantitative.
+#definition(title: [Types de variables statistiques])[
+  - Une variable *quantitative* exprime une mesure, comme une
+    température, ou un dénombrement, comme un nombre de fissures.
+    Elle peut être continue ou discrète.
+  - Une variable *qualitative ordinale* prend des modalités qui
+    se rangent dans un ordre naturel, comme « basse », « moyenne »
+    et « haute » pour le réglage du mélangeur.
+  - Une variable *qualitative nominale* prend des modalités qu'on
+    peut présenter dans n'importe quel ordre, comme la présence
+    ou l'absence d'un catalyseur.
 ]
+
+Le numéro du lot sert d'identifiant. Un nombre utilisé comme code,
+par exemple pour une région administrative, désigne une catégorie.
+Pour le catalyseur, on peut compter la fréquence de chaque modalité.
+Pour la température, on peut aussi calculer une moyenne et mesurer
+la dispersion autour de cette moyenne. Ce chapitre porte surtout
+sur les résumés des variables quantitatives.
 
 == Description numérique
 
-// slides/Module_06/02_position.typ · pages 10
 === Mesures de position
 
-Mesure de position la plus commune : #strong[moyenne échantillonnale] (version empirique de la moyenne théorique d'une population, $mu$).
+Les mesures de position situent les données sur leur échelle.
+La moyenne sert de point d'équilibre, la médiane se lit au milieu
+de l'échantillon ordonné et le mode indique les valeurs les plus
+fréquentes. Les quantiles généralisent la lecture par rang.
 
-*Moyenne échantillonnale*
-
-Soit un échantillon observé $x_1\,dots.h\,x_n$. \ Sa moyenne échantillonnale est donnée par $ macron(x) = frac(x_1 + x_2 + dots.h + x_n, n) = 1 / n sum_(i = 1)^n x_i . $
-
-#remark(title: [Complément])[
-$mu$ est l'espérance. $macron(x)$ est la moyenne des $n$ données.
+// slides/Module_06/02_position.typ · pages 10–11
+#definition(title: [Moyenne échantillonnale])[
+  Pour $n gt.eq 1$ observations $x_1,dots.h,x_n$, la *moyenne
+  échantillonnale* est
+  $
+    overline(x)=frac(x_1+dots.h+x_n,n)=frac(1,n) sum_(i=1)^n x_i.
+  $
+  La moyenne $overline(x)$ se calcule sur les données observées.
+  La moyenne théorique $mu=expect(X)$ est un paramètre de la loi
+  de la population.
 ]
 
-// slides/Module_06/02_position.typ · pages 11
-#property(title: [Caractéristiques de la moyenne échantillonnale], breakable: true)[
-  - Point d'équilibre du diagramme de points
+La somme des écarts $x_i-overline(x)$ vaut zéro. Sur un diagramme
+de points, la moyenne est donc le point d'équilibre. Une observation
+très éloignée des autres peut déplacer ce point, car sa valeur
+intervient directement dans la somme.
 
-  - Fait intervenir toutes les données dans le calcul
-
-  - Sensible aux valeurs extrêmes
-
-  - Peut être représentative du groupe…~ou non
-
-  #align(center)[#illustration(image("../slides/Module_06/figures/figure-01.svg"), w: 95%, h: 235pt)]
-
-  À gauche, la moyenne est représentative. À droite, 6 des 8 observations valent 20. La médiane vaut 20, mais les valeurs 100 et 150 tirent la moyenne vers la droite.
-]
-
-// slides/Module_06/02_position.typ · pages 12
-#block(breakable: true)[
-  *Quiz sur la moyenne après suppression des extrêmes*
-
-  La moyenne d'un échantillon de taille $n = 30$ vaut $macron(x) = 112$. \ On retire la plus grande et la plus petite observations.
-
-  La moyenne échantillonnale vaut nécessairement toujours 112.
-
-  *Réponse.* Faux. La somme vaut $30 times 112 = 3360$. Après le retrait, $macron(x)' =\(3360 - x_(\(1\)) - x_(\(30\))\)\/28$. La moyenne vaut 112 seulement si $x_(\(1\)) + x_(\(30\)) = 224$. Par exemple, avec 2 et 500, $macron(x)' = 2858\/28 tilde.eq 102\,1$.
-]
-
-// slides/Module_06/02_position.typ · pages 13–14
-#definition(title: [Médiane dans la population], breakable: false)[
-  Autre mesure de tendance centrale : la médiane.
-
-  - #strong[Médiane théorique] : associée à la distribution de $X$, au modèle probabiliste de la population.
-
-  - #strong[Médiane échantillonnale] : calculée à partir d'une série d'observations $x_1\,dots.h\,x_n$.
-
-  La médiane de la distribution d'une variable aléatoire $X$ est la valeur $tilde(mu)$ telle que $ upright(P)\(X lt.eq tilde(mu)\)= upright(P)\(X > tilde(mu)\)= 1 / 2 . $
-
-  La note indique « si $X$ continue : $F\(tilde(mu)\)= 0\,5$ ». Les deux aires sous la densité sont identifiées à $0\,5$.
-]
-
-// slides/Module_06/02_position.typ · pages 15
-#block(breakable: true)[
-  *Quiz sur la comparaison entre moyenne et médiane*
-
-  Comment se comparent $mu$ et $tilde(mu)$ dans chacune des deux distributions suivantes?
-
-  *Réponse.*
-
-  #align(center)[#illustration(image("../slides/Module_06/figures/loi-uniforme.png"), w: 40%, h: 160pt)]
-
-  #align(center)[#illustration(image("../slides/Module_06/figures/loi-beta.png"), w: 40%, h: 160pt)]
-
-  Uniforme sur $\[10\,12\]$ : $mu =\(10 + 12\)\/2 = 11 = tilde(mu)$. L'annotation ajoute « vrai pour toute distribution symétrique ». Pour la loi bêta illustrée, l'asymétrie est à droite : la longue queue tire $mu$ vers la droite. Ici, $mu = 0\,25$ et $tilde(mu) tilde.eq 0\,23$.
-]
+#figure(
+  image(
+    "../figures/chapitre-06/moyenne-diagrammes-points.svg",
+    width: 410pt,
+    alt: "Deux diagrammes de points sur des échelles différentes. À gauche, les valeurs 1, 2, 3, 4, 4 et 10 donnent une moyenne de 4. À droite, six points sont empilés à 20, avec un point à 100 et un à 150. Le trait pointillé indique la moyenne de 46,25.",
+  ),
+  caption: [Les traits pointillés indiquent les moyennes sur deux
+    échelles différentes. À droite, six observations valent $20$.
+    Les valeurs $100$ et $150$ portent la moyenne de l'échantillon
+    à $46.25$.],
+)
 
 // slides/Module_06/02_position.typ · pages 16–17
 #definition(title: [Échantillon ordonné et statistiques d'ordre])[
-  Pour définir les quantiles échantillonnaux (mesures de position dont la médiane fait partie), on doit introduire les statistiques d'ordre.
-
-  La $i$-ème statistique d'ordre, notée $x_(\(i\))$, est la $i$-ème observation de l'échantillon ordonné (en ordre croissant).
-
-  #figure(
-    align(center)[#table(
-      columns: 9,
-      align: (left,center,center,center,center,center,center,center,center,),
-      [], table.cell(align: center, colspan: 4)[Échantillon dans], table.cell(align: center, colspan: 4)[Échantillon],
-      [], table.cell(align: center, colspan: 4)[l'ordre de collecte], table.cell(align: center, colspan: 4)[ordonné],
-      [Données :], [$x_1$], [$x_2$], [$x_3$], [$x_4$], [$x_(\(1\))$], [$x_(\(2\))$], [$x_(\(3\))$], [$x_(\(4\))$],
-      [], [8], [17], [2], [11], [2], [8], [11], [17],
-    )]
-    , kind: table
-    )
-
-  $x_(\(1\))$ est le minimum et $x_(\(n\))$ le maximum. La partie droite du tableau se complète par $2\,8\,11\,17$.
+  En rangeant les observations par ordre croissant, on obtient
+  $x_(\(1\)) lt.eq dots.h lt.eq x_(\(n\))$. La valeur
+  $x_(\(i\))$ est l'observation de rang $i$, appelée
+  *statistique d'ordre*. Les valeurs répétées occupent chacune
+  un rang. Les rangs $1$ et $n$ donnent le minimum et le maximum.
 ]
 
 #example(title: [Ordonner les observations d'un échantillon])[
-  Quel échantillon ordonné obtient-on à partir de $8, 17, 2, 11$?
-
-  *Réponse.* Dans l'ordre croissant, les observations sont $2, 8, 11, 17$.
-  Le minimum est donc 2 et le maximum 17.
+  Dans l'ordre de collecte, les valeurs sont $8,17,2,11$.
+  En les ordonnant, on obtient $2,8,11,17$. Ainsi,
+  $x_(\(1\))=2$, $x_(\(2\))=8$, $x_(\(3\))=11$ et $x_(\(4\))=17$.
 ]
 
-// slides/Module_06/02_position.typ · pages 18
-#definition(title: [Médiane échantillonnale], breakable: true)[
-  Valeur centrale de l'échantillon ordonné, ou la moyenne des deux valeurs centrales dans le cas d'un nombre pair d'observations. $ tilde(x) = x_((frac(n + 1, 2))) = x_(\(0\,5 n + 0\,5\)) $
-
-  - Fait intervenir 1 ou 2 données dans le calcul
-
-  - Peu (pas) sensible aux valeurs extrêmes
-
-  - Peut être représentative du groupe…~ou non
-
-  #align(center)[#illustration(image("../slides/Module_06/figures/figure-02.svg"), w: 95%, h: 235pt)]
-
-  Pour $n = 21$, $tilde(x) = x_(\(11\))$. Pour $n = 22$, $tilde(x) = x_(\(11\,5\)) =\(x_(\(11\)) + x_(\(12\))\)\/2$. Dans le graphique de droite, $tilde(x) =\(20 + 60\)\/2 = 40$ et $macron(x) = 49$.
+// slides/Module_06/02_position.typ · pages 18–19
+#definition(title: [Médiane échantillonnale])[
+  La *médiane échantillonnale* $tilde(x)$ est la valeur centrale
+  si l'effectif est impair, et la moyenne des deux valeurs
+  centrales si l'effectif est pair.
+  $
+    tilde(x)=cases(
+      x_(\(k+1\)) & "si " n=2k+1,
+      frac(x_(\(k\))+x_(\(k+1\)),2) & "si " n=2k.
+    )
+  $
 ]
 
-// slides/Module_06/02_position.typ · pages 19
-#block(breakable: true)[
-  *Quiz sur la médiane après suppression des extrêmes*
+Avec $21$ observations, on lit le rang $11$. Avec $22$ observations,
+on prend la moyenne des rangs $11$ et $12$. La médiane dépend des
+valeurs centrales et de leur rang. Déplacer des observations
+éloignées du centre sans changer ces valeurs laisse la médiane
+inchangée.
 
-  La médiane d'un échantillon de taille $n = 30$ vaut $tilde(x) = 114$. \ On retire la plus grande et la plus petite observations.
+#figure(
+  image(
+    "../slides/Module_06/figures/figure-02.svg",
+    width: 380pt,
+    alt: "Deux diagrammes de points. La médiane du premier vaut 3,5. Dans le second, les deux valeurs centrales sont 20 et 60 et leur moyenne vaut 40.",
+  ),
+  caption: [Dans l'échantillon de droite, les deux valeurs centrales
+    sont $20$ et $60$. La médiane vaut $40$ et la moyenne vaut $49$.],
+)
 
-  La médiane échantillonnale vaut nécessairement toujours 114.
+// slides/Module_06/02_position.typ · pages 12 et 19
+#example(title: [Retirer le minimum et le maximum])[
+  Un échantillon de $30$ observations a une moyenne de $112$ et une
+  médiane de $114$. Quels calculs faut-il refaire si on retire une
+  observation à chaque extrémité de l'échantillon ordonné?
 
-  *Réponse.* Vrai. Initialement, $tilde(x) =\(x_(\(15\)) + x_(\(16\))\)\/2 = 114$. Après les deux retraits, les rangs 14 et 15 des 28 observations restantes correspondent aux anciens rangs 15 et 16.
+  *Moyenne.* La somme initiale vaut $30 times 112=3360$.
+  La moyenne des $28$ observations restantes est
+  $
+    frac(3360-x_(\(1\))-x_(\(30\)),28).
+  $
+  Elle vaut $112$ exactement si les deux valeurs retirées
+  totalisent $224$. Avec un minimum de $2$ et un maximum de
+  $500$, elle vaut $2858/28 approx 102.1$.
+
+  *Médiane.* Les rangs $14$ et $15$ des $28$ valeurs restantes
+  correspondent aux anciens rangs $15$ et $16$. Ce sont les
+  mêmes valeurs centrales, donc la médiane vaut encore $114$.
 ]
 
-// slides/Module_06/02_position.typ · pages 20
-#definition(title: [Mode], breakable: false)[
-  #strong[Mode] : valeur la plus fréquente dans l'échantillon. Dénoté $m$.
-
-  Note : Il peut y avoir plus d'un mode. S'il n'y a qu'un mode, on dit que la distribution est unimodale.
-
-  Deux modes : bimodale. Plus de deux : multimodale. Pour l’échantillon de onze observations, les valeurs 2, 4 et 15 apparaissent deux fois chacune : il y a trois modes. Mode théorique : valeur de $x$ qui maximise la densité $f\(x\)$ ou la masse $p\(x\)$. Pour une loi normale, le mode vaut $mu$. Pour $p\(1\)= 1\/3$ et $p\(2\)= 2\/3$, le mode vaut 2.
+// slides/Module_06/02_position.typ · pages 13–15
+#definition(title: [Médiane dans la population])[
+  Une *médiane* $m$ de la loi de $X$ vérifie
+  $
+    prob(X lt.eq m) gt.eq 1/2, quad prob(X gt.eq m) gt.eq 1/2.
+  $
+  Si la fonction de répartition est continue, une médiane
+  vérifie $F_X\(m\)=0.5$.
 ]
 
-// slides/Module_06/02_position.typ · pages 21
-#definition(title: [Quantiles théoriques et échantillonnaux], breakable: false)[
-  Pour $0 < a < 1$, le quantile théorique d'ordre $a$ est
-  $c_a = inf {x in bb(R) : prob(X <= x) >= a}$.
-  Lorsque la fonction de répartition est continue et strictement croissante
-  au quantile, on peut le trouver en résolvant $prob(X <= c_a) = a$.
+Le centre d'une loi symétrique est une médiane. Il donne aussi
+la moyenne lorsque celle-ci existe. Par exemple, pour la loi
+uniforme sur $[10,12]$, la moyenne et la médiane valent $11$.
+Dans la loi bêta illustrée, la queue à droite déplace la moyenne
+vers les grandes valeurs. La moyenne vaut $0.25$ et la médiane
+vaut environ $0.23$.
 
-  Il existe plusieurs définitions des quantiles échantillonnaux. Voici celle que nous utiliserons pour le quantile échantillonnal d'ordre $a$ : $ q_a = x_(\(a n + 0\,5\)) $
+#figure(
+  grid(
+    columns: (1fr, 1fr),
+    gutter: 1em,
+    image("../slides/Module_06/figures/loi-uniforme.png", width: 100%,
+      alt: "Densité uniforme constante entre 10 et 12."),
+    image("../slides/Module_06/figures/loi-beta.png", width: 100%,
+      alt: "Densité bêta dont le sommet est près de la borne inférieure et la queue s'étire à droite."),
+  ),
+  caption: [Densités d'une loi uniforme et d'une loi bêta asymétrique à droite.],
+)
 
-  On prend le minimum si le rang est inférieur à 1 et le maximum s'il dépasse $n$. Entre deux rangs entiers, on interpole : $q_a =\(1 - w\)x_(\(\[a n + 0\,5\]\)) + w x_(\(\[a n + 0\,5\]+ 1\))$, où $\[u\]$ est la partie entière de $u$ et $w = a n + 0\,5 -\[a n + 0\,5\]$ le poids de la valeur supérieure.
-
-  L'aire à gauche de $c_a$ vaut $a$ sur le dessin. Pour $a n + 0\,5 = 3\,25$, la partie entière vaut 3 et $w = 0\,25$, d'où $q_a = 0\,75 x_(\(3\)) + 0\,25 x_(\(4\))$.
+// slides/Module_06/02_position.typ · page 20
+#definition(title: [Mode])[
+  Dans un échantillon, un *mode* est une valeur d'effectif maximal.
+  Dans une population, c'est une valeur où la fonction de masse
+  ou la densité atteint son maximum. Une répartition est
+  *unimodale* si elle a un seul mode et *bimodale* si elle en a
+  deux. Le terme *multimodale* désigne une répartition à plusieurs modes.
 ]
 
-// slides/Module_06/02_position.typ · pages 22
-#example(title: [Calcul de deux quantiles échantillonnaux], breakable: false)[
-  L'échantillon $4, 3, 8, 9, 6$ s'ordonne $3, 4, 6, 8, 9$.
+Dans l'échantillon $1,2,2,4,4,5,9,11,15,15,17$, les valeurs
+$2$, $4$ et $15$ sont les trois modes. Pour une loi normale, la
+densité atteint son maximum en $mu$. Pour une loi qui attribue
+la masse $1/3$ à $1$ et $2/3$ à $2$, le mode est $2$.
 
-  + Quel est le quantile empirique d'ordre $0\,3$?
+// slides/Module_06/02_position.typ · pages 21–22
+#definition(title: [Quantiles théoriques et échantillonnaux])[
+  Pour $0<a<1$, le *quantile théorique* d'ordre $a$ est le seuil
+  auquel la fonction de répartition atteint ou dépasse $a$ pour
+  la première fois.
+  $ c_a=inf {x in bb(R) mid(|) F_X\(x\) gt.eq a}. $
+  Si $F_X$ est continue et strictement croissante près de ce seuil,
+  on le trouve en résolvant $F_X\(c_a\)=a$.
 
-    *Réponse.* Le rang vaut $5 times 0\,3 + 0\,5 = 2$, donc $q_(0\,3) = 4$.
-
-  + Quel est le quantile empirique d'ordre $0\,65$?
-
-    *Réponse.* Le rang vaut $3\,75$. On interpole entre les valeurs 6 et 8
-    avec un poids de 0,75 pour la seconde. Ainsi $q_(0\,65) = 7\,5$.
+  Le calcul d'un *quantile échantillonnal* $q_a$ dépend de la
+  convention de rang. Dans ce cours, on utilise $r=n a+0.5$.
+  On prend le minimum si $r lt.eq 1$ et le maximum si $r gt.eq n$.
+  Entre ces bornes, on interpole entre les rangs $k=floor(r)$ et
+  $k+1$, avec un poids $w=r-k$ pour le rang supérieur.
+  $
+    q_a=(1-w)x_(\(k\))+w x_(\(k+1\)).
+  $
+  Pour un rang entier, $w=0$ et on lit directement la valeur de
+  ce rang.
 ]
 
-// slides/Module_06/02_position.typ · pages 23
-#definition(title: [Quartiles échantillonnaux], breakable: false)[
-  Les #strong[3 quartiles] séparent l'échantillon en 4 parties de fréquences égales.
+#example(title: [Calcul de deux quantiles échantillonnaux])[
+  Les cinq observations $4,3,8,9,6$ s'ordonnent $3,4,6,8,9$.
 
-  - Le $1^(upright(e r))$ quartile est le quantile d'ordre 0,25 ($25^(upright(e))$ centile) : $Q_1 = q_(0\,25)$.
-
-  - Le $2^(upright(e))$ quartile est le quantile d'ordre 0,50 ($50^(upright(e))$ centile) : $Q_2 = tilde(x) = q_(0\,50)$ (oui, c'est la médiane!)
-
-  - Le $3^(upright(e))$ quartile est le quantile d'ordre 0,75 ($75^(upright(e))$ centile) : $Q_3 = q_(0\,75)$.
-
-  Le schéma place successivement $x_(\(1\))\,Q_1\,Q_2\,Q_3\,x_(\(n\))$ sur une ligne et indique 25 % dans chacun des quatre intervalles.
+  - Pour $a=0.30$, le rang vaut $5 times 0.30+0.5=2$, donc
+    $q_(0.30)=x_(\(2\))=4$.
+  - Pour $a=0.65$, le rang vaut $3.75$. Les rangs $3$ et $4$
+    contiennent $6$ et $8$, d'où
+    $q_(0.65)=0.25 times 6+0.75 times 8=7.5$.
 ]
 
-// slides/Module_06/02_position.typ · pages 24
-#example(title: [Quartiles de onze observations], breakable: true)[
-  Soit l'échantillon $x_1\,dots.h\,x_11$ suivant : $5\,15\,17\,15\,9\,2\,2\,11\,4\,1\,4$. \ #illustration(image("../slides/Module_06/figures/figure-03.svg"), w: 83%, h: 175pt) \ Calculer ses trois quartiles.
-
-  *Réponse.* Ordre croissant : $1\,2\,2\,4\,4\,5\,9\,11\,15\,15\,17$. $ Q_1 & = x_(\(3\,25\)) = 0\,75\(2\)+ 0\,25\(4\)= 2\,5\,\
-  Q_2 & = x_(\(6\)) = 5\,\
-  Q_3 & = x_(\(8\,75\)) = 0\,25\(11\)+ 0\,75\(15\)= 14 . $
+// slides/Module_06/02_position.typ · pages 23–24
+#definition(title: [Quartiles échantillonnaux])[
+  Les *quartiles* sont les quantiles d'ordres $0.25$, $0.50$ et
+  $0.75$. Ils donnent des repères pour situer les quarts de
+  l'échantillon ordonné.
+  $
+    Q_1=q_(0.25), quad Q_2=q_(0.50)=tilde(x), quad Q_3=q_(0.75).
+  $
+  Lorsque des observations sont égales, plusieurs rangs peuvent
+  correspondre à une même valeur de quartile.
 ]
 
-// slides/Module_06/03_dispersion.typ · pages 25
+#example(title: [Quartiles de onze observations])[
+  Les observations ordonnées sont $1,2,2,4,4,5,9,11,15,15,17$.
+  Les rangs $11a+0.5$ associés aux trois quartiles sont $3.25$,
+  $6$ et $8.75$.
+  $
+    Q_1 &= 0.75 times 2 + 0.25 times 4 = 2.5, \
+    Q_2 &= x_(\(6\)) = 5, \
+    Q_3 &= 0.25 times 11 + 0.75 times 15 = 14.
+  $
+] <ex-quartiles-onze>
+
+// slides/Module_06/03_dispersion.typ · page 25
 === Mesures de dispersion
 
-Deux types d'asphalte peuvent avoir des durées de vie moyennes ou médianes très similaires, mais la durée de vie d'un type d'asphalte serait beaucoup plus variable que l'autre.
+Deux matériaux peuvent avoir la même durée de vie moyenne et
+présenter des durées de vie plus ou moins régulières. Une mesure
+de dispersion indique à quel point les observations sont
+réparties sur l'échelle.
 
-En plus des mesures de position, une autre caractéristique importante d'une distribution est la #strong[dispersion des valeurs autour du centre de la distribution]. #illustration(image("../slides/Module_06/figures/figure-04.svg"), w: 95%, h: 235pt)
+#figure(
+  image(
+    "../slides/Module_06/figures/figure-04.svg",
+    width: 380pt,
+    alt: "Deux diagrammes de points sur la même échelle. Les deux ont une moyenne de 20. Les valeurs du premier vont de 18 à 22 et celles du second de 10 à 30.",
+  ),
+  caption: [Les deux échantillons ont pour moyenne $20$. Les valeurs
+    sont plus étalées dans le diagramme de droite.],
+)
 
-// slides/Module_06/03_dispersion.typ · pages 26
-#definition(title: [Étendue échantillonnale], breakable: false)[
-  La mesure la plus simple de la dispersion des données :
-
-  Différence entre les valeurs maximale et minimale d'un échantillon : $ R = x_(\(n\)) - x_(\(1\)) $
-
-  - Ne tient compte que des 2 valeurs les plus extrêmes
-
-  - Pas de lien avec les mesures de tendance centrale
-
-  $R = max - min$. Cette mesure est très sensible aux valeurs extrêmes. Pour l’échantillon de onze observations, $R = x_(\(11\)) - x_(\(1\)) = 17 - 1 = 16$.
+// slides/Module_06/03_dispersion.typ · page 26
+#definition(title: [Étendue échantillonnale])[
+  L'*étendue* mesure la distance entre le minimum et le maximum.
+  $ R=x_(\(n\))-x_(\(1\)). $
+  Elle dépend uniquement de ces deux observations et varie
+  lorsqu'une valeur très éloignée déplace l'une des extrémités.
 ]
 
-// slides/Module_06/03_dispersion.typ · pages 27
-#definition(title: [Variance et écart-type échantillonnaux], breakable: false)[
-  La #strong[variance échantillonnale] d'un échantillon $x_1\,dots.h\,x_n$ est donnée par $ s^2 = frac(1, n - 1) sum_(i = 1)^n\(x_i - macron(x)\)^2. $ L'#strong[écart-type échantillonnal] est $s = sqrt(s^2)$.
-
-  Un truc pour calculer $s^2$ plus rapidement : $ s^2 = frac(1, n - 1) sum_(i = 1)^n\(x_i - macron(x)\)^2= frac(1, n - 1) [sum_(i = 1)^n x_i^2 - n \( macron(x)^(thin 2) \)] . $
-
-  Le dénominateur est $n - 1$, et non $n$ (l'annotation renvoie à l'absence de biais de $s^2$, module 7). $s$ a les mêmes unités que les $x_i$.
+// slides/Module_06/03_dispersion.typ · page 27
+#definition(title: [Variance et écart-type échantillonnaux])[
+  Pour $n gt.eq 2$, la *variance échantillonnale* et l'*écart-type
+  échantillonnal* sont
+  $
+    s^2=frac(1,n-1) sum_(i=1)^n (x_i-overline(x))^2,
+    quad s=sqrt(s^2).
+  $
+  Les carrés donnent davantage de poids aux observations éloignées
+  de la moyenne. L'écart-type exprime la dispersion dans les mêmes
+  unités que les observations.
 ]
 
-// slides/Module_06/03_dispersion.typ · pages 28
-#definition(title: [Écart interquartile], breakable: false)[
-  Une mesure alternative de dispersion est l'#strong[écart interquartile].
+En développant les carrés et en utilisant $sum_i x_i=n overline(x)$,
+on obtient la formule de calcul suivante.
+$
+  s^2=frac(sum_(i=1)^n x_i^2-n overline(x)^2,n-1).
+$
+Pour un échantillon aléatoire de variables indépendantes et de
+même loi, le dénominateur $n-1$ donne un estimateur sans biais
+de la variance de la population. Ce résultat est établi au
+chapitre sur l'estimation ponctuelle.
 
-  L'écart interquartile d'un échantillon est la distance entre le $1^(upright(e r))$ et le $3^(upright(e))$ quartiles : $ upright(E I Q) = Q_3 - Q_1 = q_(0\,75) - q_(0\,25) $
-
-  - L'EIQ est l'étendue de la moitié centrale des données
-
-  - Loi normale : l'EIQ vaut environ $1\,34 sigma$ \ (à vérifier en exercice!)
-
-  - Dans l’échantillon de onze observations, l'étendue vaut $R = 16$, \ l'écart-type échantillonnal est de $s = 5\,9$, \ l'écart interquartile est $upright(E I Q) = 14 - 2\,5 = 11\,5$
-
-  Les annotations donnent $Q_1 = mu - 0\,6745 sigma$, $Q_3 = mu + 0\,6745 sigma$, puis $upright(E I Q) = 1\,349 sigma$.
+// slides/Module_06/03_dispersion.typ · page 28
+#definition(title: [Écart interquartile])[
+  L'*écart interquartile* mesure la largeur de l'intervalle des
+  valeurs centrales délimité par $Q_1$ et $Q_3$.
+  $ upright("EIQ")=Q_3-Q_1. $
 ]
 
-// slides/Module_06/03_dispersion.typ · pages 29
-#example(title: [Dispersion de onze observations], breakable: false)[
-  Pour l'échantillon ordonné $1\,2\,2\,4\,4\,5\,9\,11\,15\,15\,17$,
-  calculez l'étendue, l'écart-type et l'écart interquartile.
+Pour une loi normale, les quartiles théoriques $Q_1$ et $Q_3$
+sont proches de $mu-0.6745 sigma$ et de $mu+0.6745 sigma$.
+Leur écart vaut donc environ $1.349 sigma$.
 
-  *Réponse.* Avec $n = 11$ et les quartiles déjà calculés, on obtient $ R & = x_(\(11\)) - x_(\(1\)) = 17 - 1 = 16\
-  macron(x) & = 85 / 11 = 7\,727 &  & \(tilde(x) = 5 < macron(x) : med upright("asymétrie à droite")\)\
-  sum x_i^2 & = 1^2 + 2^2 + 2^2 + dots.h.c + 17^2 = 1007\
-  s^2 & = frac(1, n - 1) [sum x_i^2 - n macron(x)^2] = 1 / 10 [1007 - 11 \( 7 \, 727 \)^2]\
-   & = frac(1007 - 656\,82, 10) = 35\,02\
-  s & = sqrt(35\,02) = 5\,92 tilde.eq 5\,9 &  & upright("Sensible aux données extrêmes")\
-  upright(E I Q) & = Q_3 - Q_1 = 14 - 2\,5 = 11\,5 $
+// slides/Module_06/03_dispersion.typ · page 29
+#example(title: [Dispersion de onze observations])[
+  Reprenons les onze observations de l'@ex-quartiles-onze[exemple].
+  Leur minimum vaut $1$ et leur maximum $17$, donc l'étendue
+  vaut $R=17-1=16$. Les quartiles donnent
+  $upright("EIQ")=14-2.5=11.5$.
+
+  Pour l'écart-type, on utilise la somme des valeurs, $85$, et
+  la somme de leurs carrés, $1007$.
+  $
+    overline(x) &= frac(85,11), \
+    s^2 &= frac(1007-11 (85/11)^2,10) approx 35.02, \
+    s &= sqrt(s^2) approx 5.92.
+  $
+  La moyenne $overline(x) approx 7.73$ dépasse la médiane $5$.
+  Les plus grandes valeurs contribuent à relever la moyenne et
+  à accroître les écarts à celle-ci.
 ]
 
 == Représentation graphique
 
-// slides/Module_06/04_graphiques.typ · pages 31
 === Histogrammes et choix des classes
 
-#grid(
-  columns: (1fr, 1fr, 1fr), gutter: 10pt,
-  illustration(image("../slides/Module_06/figures/forme-histo-1.png"), w: 100%, h: 105pt),
-  illustration(image("../slides/Module_06/figures/forme-histo-2.png"), w: 100%, h: 105pt),
-  illustration(image("../slides/Module_06/figures/forme-histo-3.png"), w: 100%, h: 105pt),
+Un histogramme regroupe les observations quantitatives en
+intervalles. Il montre où les valeurs se concentrent et dans
+quel sens s'étendent les queues. Une forme en cloche, avec un
+sommet et deux côtés à peu près symétriques, est compatible
+avec un modèle normal.
+
+#figure(
+  grid(
+    columns: (1fr, 1fr, 1fr),
+    gutter: 0.8em,
+    image("../slides/Module_06/figures/forme-histo-1.png", width: 100%,
+      alt: "Histogramme à peu près symétrique et concentré vers le centre."),
+    image("../slides/Module_06/figures/forme-histo-2.png", width: 100%,
+      alt: "Histogramme dont les fréquences sont concentrées à gauche, avec une queue à droite."),
+    image("../slides/Module_06/figures/forme-histo-3.png", width: 100%,
+      alt: "Histogramme dont les fréquences sont concentrées à droite, avec une queue à gauche."),
+  ),
+  caption: [De gauche à droite, une forme à peu près symétrique,
+    une asymétrie à droite et une asymétrie à gauche.],
 )
 
-- L'histogramme sert à #strong[estimer une fonction de densité à partir d'un échantillon].
-
-- Utile pour déterminer si un certain modèle probabiliste est approprié pour la population d'où provient l'échantillon.
-
-- Si l'histogramme est en forme de cloche (#strong[unimodal] et #strong[symétrique]), nous serons à l'aise avec le postulat de normalité de la population.
-
-#remark(title: [Complément])[
-Les annotations tracent l'allure de chaque densité. Le deuxième histogramme est asymétrique à droite, le troisième à gauche. Les deux sont indiqués comme trop asymétriques pour la loi normale.
+// slides/Module_06/04_graphiques.typ · pages 32–35
+#definition(title: [Classes, effectifs et fréquences relatives])[
+  On choisit des classes qui couvrent les observations et on
+  attribue chaque observation à une seule classe. Pour la classe
+  $j$, on note $ell_j$ sa largeur, $n_j$ son effectif et
+  $f_j=n_j/n$ sa fréquence relative. Les effectifs totalisent
+  $n$ et les fréquences relatives totalisent $1$.
 ]
 
-// slides/Module_06/04_graphiques.typ · pages 32–34
-#definition(title: [Classes, fréquences et hauteurs des rectangles], breakable: false)[
-  Soit un échantillon $x_1\,dots.h\,x_n$.
+On peut comparer plusieurs découpages. Des classes larges
+regroupent davantage d'observations et lissent la forme du
+graphique. Des classes étroites montrent plus de détails. Avec
+quelques dizaines d'observations, cinq à dix classes constituent
+un point de départ.
 
-  - On divise l'ensemble des valeurs possibles de $X$ en environ 5 à 10 classes (intervalles de même largeur ou non).
+#block(breakable: false)[
+  #property(title: [Aire d'un histogramme de densité])[
+    On donne au rectangle de la classe $j$ la hauteur
+    $h_j=f_j/ell_j$. Son aire est $f_j$ et l'aire totale de
+    l'histogramme vaut $1$.
+  ]
 
-  - Soit $K$, le nombre de classes. On construit le tableau de fréquences contenant : \ $n_j$ : fréquence (absolue), soit le nombre d'observations qui tombent dans la classe $j$, et \ $f_j = n_j\/n$ : fréquence relative de la classe $j$, pour $j = 1\,dots.h\,K$.
-
-  - La surface d'un rectangle doit être proportionnelle à sa fréquence relative. Soit $ell_j$, la largeur de la classe $j$, alors $ell_j dot.op h_j = c dot.op f_j$, avec $c$ constant.
-
-  - Classes égales : hauteurs égales aux fréquences absolues ou relatives.
-
-  - Classes inégales : histogramme de densité ($c = 1$), où $ h_j = f_j\/ell_j $
-
-  $sum f_j = 1$. L'aire est proportionnelle à $f_j$. Dans l'histogramme de densité, l'aire totale est $sum_j ell_j h_j = sum_j f_j = 1$.
+  #proof[
+    Le rectangle a pour largeur $ell_j$ et pour hauteur
+    $f_j/ell_j$. Son aire vaut donc
+    $ell_j h_j=f_j$. En additionnant les aires, on obtient
+    $sum_j f_j=1$.
+  ]
 ]
 
-// slides/Module_06/04_graphiques.typ · pages 35
-#theorem(title: [L'aire d'un histogramme de densité vaut un])[
-  #align(center)[#illustration(image("../slides/Module_06/figures/hauteur-histogramme.jpeg"), w: 100%, h: 361pt)]
+Pour des classes de même largeur, les effectifs, les fréquences
+relatives et les hauteurs de densité sont proportionnels. On
+peut utiliser l'une de ces échelles pour comparer les classes
+du même graphique. Si les largeurs diffèrent, on divise chaque
+fréquence relative par la largeur correspondante pour obtenir
+une aire égale à la fréquence.
 
-  Chaque barre a pour largeur $ell_j$ et hauteur $h_j =\(n_j\/n\)\/ell_j$. Son aire est $ell_j h_j = n_j\/n = f_j$. Comme chaque observation appartient à une seule classe, la somme des aires vaut $sum_j f_j = 1$.
-]
-
-// slides/Module_06/04_graphiques.typ · pages 36
-#example(title: [Deux histogrammes de concentrations de phosphates])[
-  Cinquante mesures de la concentration de phosphates (en % du poids total) sont prises lors de recherches sur de nouvelles façons de produire des détergents. On obtient les observations suivantes :
+// slides/Module_06/04_graphiques.typ · pages 36–37
+#example(title: [Concentrations de phosphates et choix des classes], breakable: true)[
+  On dispose de $50$ mesures de concentration de phosphates,
+  exprimées en pourcentage du poids total.
 
   #figure(
-    align(center)[#table(
+    table(
       columns: 10,
-      align: (right,right,right,right,right,right,right,right,right,right,),
-      [4,0], [4,6], [5,4], [5,4], [5,7], [5,7], [5,8], [5,9], [6,5], [6,6],
-      [6,6], [6,7], [6,8], [6,8], [7,0], [7,0], [7,1], [7,1], [7,2], [7,3],
-      [7,4], [7,5], [7,5], [7,5], [7,8], [7,8], [8,1], [8,2], [8,2], [8,3],
-      [8,7], [8,8], [8,8], [8,9], [8,9], [9,1], [9,3], [9,4], [9,5], [9,6],
-      [9,6], [9,7], [9,7], [10,4], [10,4], [10,5], [11,1], [11,4], [11,5], [12,3],
-    )]
-    , kind: table
-    )
+      align: right,
+      fill: none,
+      [4.0], [4.6], [5.4], [5.4], [5.7], [5.7], [5.8], [5.9], [6.5], [6.6],
+      [6.6], [6.7], [6.8], [6.8], [7.0], [7.0], [7.1], [7.1], [7.2], [7.3],
+      [7.4], [7.5], [7.5], [7.5], [7.8], [7.8], [8.1], [8.2], [8.2], [8.3],
+      [8.7], [8.8], [8.8], [8.9], [8.9], [9.1], [9.3], [9.4], [9.5], [9.6],
+      [9.6], [9.7], [9.7], [10.4], [10.4], [10.5], [11.1], [11.4], [11.5], [12.3],
+    ),
+    kind: table,
+    caption: [Concentrations de phosphates, en pourcentage, rangées en ordre croissant.],
+  ) <tab-phosphates>
 
-  Quelles sont les valeurs extrêmes de l'échantillon et quels découpages peut-on comparer pour construire les histogrammes?
-
-  *Réponse.* Les 50 observations vont de 4,0 à 12,3. On peut les
-  répartir en classes successives de largeur 1 ou de largeur 2. Pour le
-  découpage en classes inégales, on calcule la densité de chaque classe
-  à l'aide du tableau de fréquences ci-dessous.
-]
-
-// slides/Module_06/04_graphiques.typ · pages 37
-#property(title: [Histogramme à classes de même largeur])[
-  Avec des classes de même largeur de la forme $\(x_(m i n)\,x_(m a x)\]$, l'histogramme aura l'allure suivante :
-
-  #illustration(image("../slides/Module_06/figures/figure-05.svg"), w: 83%, h: 175pt)  ou  #illustration(image("../slides/Module_06/figures/figure-06.svg"), w: 83%, h: 175pt)
-
-  À gauche (largeur 1, rouge), $h_j = f_j = n_j\/50$. Les effectifs inscrits sont $2\,6\,8\,10\,9\,8\,3\,3\,1$. À droite (largeur 2, bleu), $h_j = n_j$ et les effectifs valent $8\,18\,17\,6\,1$. Dans les deux cas, $sum n_j = 50$. L'annotation précise que 4,0 est compté dans la première classe : $\[4\;5\]$ et $\[4\;6\]$ respectivement.
-]
-
-// slides/Module_06/04_graphiques.typ · pages 38
-#example(title: [Tableau de fréquences des phosphates])[
-  Compléter le tableau de fréquences qui définit 8 classes de valeurs.
-
-  *Réponse.*
+  Le minimum vaut $4.0$ et le maximum $12.3$. Pour des classes
+  de largeur $1$, on prend d'abord $\[4,5\]$, puis $\]5,6\]$,
+  $\]6,7\]$ et ainsi de suite. La première classe inclut le
+  minimum. Les effectifs successifs sont $2,6,8,10,9,8,3,3,1$.
+  Avec des classes de largeur $2$, on commence par $\[4,6\]$
+  et on obtient les effectifs $8,18,17,6,1$.
 
   #figure(
-    align(center)[#table(
-      columns: 5,
-      align: (center,center,center,center,center,),
-      table.header([Classe ($j$)], [Largeur ($ell_j$)], [Fréq. ($n_j$)], [Fréq. rel. ($f_j$)], [Hauteur ($h_j$)],),
-      table.hline(),
-      [$\[4\,0\;6\,0\]$], [2], [8], [0,16], [0,08],
-      [$\(6\,0\;7\,0\]$], [1], [8], [0,16], [0,16],
-      [$\(7\,0\;8\,0\]$], [1], [10], [0,20], [0,20],
-      [$\(8\,0\;8\,5\]$], [0,5], [4], [0,08], [0,16],
-      [$\(8\,5\;9\,0\]$], [0,5], [5], [0,10], [0,20],
-      [$\(9\,0\;10\,0\]$], [1], [8], [0,16], [0,16],
-      [$\(10\,0\;11\,0\]$], [1], [3], [0,06], [0,06],
-      [$\(11\,0\;13\,0\]$], [2], [4], [0,08], [0,04],
-    )]
-    , kind: table
-    )
-
-  Les trois premières lignes sont complétées par $\(ell_j\,n_j\,f_j\,h_j\)=\(2\,8\,0\,16\,0\,08\)$, $\(1\,8\,0\,16\,0\,16\)$, $\(1\,10\,0\,20\,0\,20\)$. L'annotation entoure la parenthèse ouvrante et précise « attention : 4,0 est compté ici ». Totaux inscrits : 50 et 1. Exemple de hauteur : $0\,16\/2 = 0\,08$.
+    image(
+      "../figures/chapitre-06/phosphates-classes-egales.svg",
+      width: 425pt,
+      alt: "Deux histogrammes de densité des mêmes concentrations de phosphates. Le premier utilise des classes de largeur 1, le second des classes de largeur 2, sur les mêmes axes.",
+    ),
+    caption: [Les classes de largeur $2$ regroupent celles de
+      largeur $1$. Les deux graphiques utilisent la même échelle
+      de densité.],
+  )
 ]
 
-// slides/Module_06/04_graphiques.typ · pages 39
-#property(title: [Histogramme à classes de largeurs différentes])[
-  #align(center)[#illustration(image("../slides/Module_06/figures/figure-07.svg"), w: 83%, h: 175pt)]
+// slides/Module_06/04_graphiques.typ · pages 38–39
+#example(title: [Histogramme à classes de largeurs différentes], breakable: true)[
+  On répartit les mêmes mesures en huit classes. Dans
+  $\[4,6\]$, huit mesures sur cinquante donnent une fréquence
+  relative de $0.16$. La classe est large de $2$, donc son
+  rectangle a pour hauteur $0.16/2=0.08$.
 
-  \(Vous devriez être capable de produire un tel histogramme à la main à partir d'un échantillon.)
+  #align(center, table(
+    columns: 5,
+    align: center,
+    table.header([Classe], [Largeur $ell_j$], [Effectif $n_j$],
+      [Fréq. relative $f_j$], [Hauteur $h_j$]),
+    [$\[4,6\]$], [2], [8], [0.16], [0.08],
+    [$\]6,7\]$], [1], [8], [0.16], [0.16],
+    [$\]7,8\]$], [1], [10], [0.20], [0.20],
+    [$\]8,8.5\]$], [0.5], [4], [0.08], [0.16],
+    [$\]8.5,9\]$], [0.5], [5], [0.10], [0.20],
+    [$\]9,10\]$], [1], [8], [0.16], [0.16],
+    [$\]10,11\]$], [1], [3], [0.06], [0.06],
+    [$\]11,13\]$], [2], [4], [0.08], [0.04],
+    table.hline(),
+    [Total], [], [50], [1], [],
+  ))
 
-  Aire de chaque rectangle : $f_j$. Exemples manuscrits : $\(4\;6\]$ donne $2 times 0\,08 = 0\,16$, $\(8\;8\,5\]$ donne $0\,5 times 0\,16 = 0\,08$ et $\(11\;13\]$ donne $2 times 0\,04 = 0\,08$. Aire totale : 1. Avec $h_j = f_j$, les classes larges seraient visuellement trop importantes.
+  #figure(
+    image(
+      "../figures/chapitre-06/phosphates-classes-inegales.svg",
+      width: 360pt,
+      alt: "Histogramme de densité des phosphates à huit classes de largeurs inégales. Les rectangles de 6 à 7 et de 8 à 8,5 ont la même hauteur, mais des aires de 0,16 et 0,08.",
+    ),
+    caption: [Les classes $\]6,7\]$ et $\]8,8.5\]$ ont toutes
+      deux une hauteur de $0.16$. Leurs largeurs donnent
+      des aires de $0.16$ et de $0.08$, respectivement.],
+  )
 ]
 
-// slides/Module_06/04_graphiques.typ · pages 40
+// slides/Module_06/04_graphiques.typ · pages 40–45
 === Diagrammes en boîte
 
-Le #strong[diagramme en boîte] (#emph[boxplot] ou diagramme de quartiles) permet aussi d'illustrer la distribution d'une série d'observations. \ Un diagramme en boîte a l'allure suivante :
+Le *diagramme en boîte*, ou _boxplot_, situe la médiane, montre
+la largeur de la partie centrale des données et repère les
+observations éloignées. Des diagrammes sur une échelle commune
+facilitent la comparaison de plusieurs groupes.
 
-#align(center)[#illustration(image("../slides/Module_06/figures/schema-boite.png"), w: 57%, h: 160pt)]
-
-#remark(title: [Complément])[
-Les bords et la ligne centrale de la boîte désignent $Q_1\,Q_2\,Q_3$. À gauche, la moustache atteint la plus petite valeur $gt.eq b_(upright(i n f))$ (ici le minimum). À droite, elle atteint la plus grande valeur $lt.eq b_(upright(s u p))$. Les points au-delà de $b_(upright(s u p))$ sont les observations extrêmes. La borne supérieure se situe entre la moustache et le premier point extrême.
+#definition(title: [Boîte, moustaches et valeurs extrêmes])[
+  La boîte s'étend de $Q_1$ à $Q_3$. Un trait à l'intérieur marque
+  la médiane $Q_2$. À partir de l'écart interquartile, on calcule
+  deux bornes.
+  $
+    b_"inf" = Q_1-1.5 upright("EIQ"),
+    quad
+    b_"sup" = Q_3+1.5 upright("EIQ").
+  $
+  Les moustaches atteignent la plus petite et la plus grande
+  observation comprises entre ces bornes, bornes incluses.
+  Chaque observation située au-delà des bornes est représentée
+  par un point. Le diagramme peut être horizontal ou vertical.
 ]
 
-// slides/Module_06/04_graphiques.typ · pages 41–43
-#definition(title: [Quartiles, moustaches et observations extrêmes], breakable: true)[
-  Un diagramme en boîte peut être tracé à la verticale ou à l'horizontale. Il est constitué :
+#figure(
+  image(
+    "../figures/chapitre-06/lecture-diagramme-en-boite.svg",
+    width: 400pt,
+    alt: "Diagramme en boîte horizontal avec deux moustaches, les repères Q1, Q2 et Q3 et une observation extrême à droite.",
+  ),
+  caption: [La longueur de la boîte donne l'écart interquartile.
+    Les extrémités des moustaches correspondent à des observations.],
+)
 
-  - d'un axe gradué
-
-  - d'une boîte aux extrémités en $Q_1 = q_(0\,25)$ et $Q_3 = q_(0\,75)$
-
-  - d'une ligne centrale au niveau de la médiane $Q_2$
-
-  - on calcule (on ne trace PAS) des bornes théoriques inférieure et supérieure : $ b_(upright(i n f)) & = q_(0\,25) - 1\,5 upright(E I Q)\
-    b_(upright(s u p)) & = q_(0\,75) + 1\,5 upright(E I Q) $
-
-  - d'un trait (« moustache ») de $Q_3$ jusqu'à #strong[la plus grande valeur de l'échantillon inférieure ou égale à $b_(upright(s u p))$]
-
-  - d'un trait (« moustache ») de $Q_1$ jusqu'à #strong[la plus petite valeur de l'échantillon supérieure ou égale à $b_(upright(i n f))$]
-
-  $upright(E I Q) = Q_3 - Q_1$. L'annotation réécrit les deux bornes sous la forme $Q_1 - 1\,5\(Q_3 - Q_1\)$ et $Q_3 + 1\,5\(Q_3 - Q_1\)$.
-
-  // slides/Module_06/04_graphiques.typ · pages 44
-
-  - de points pour chaque observation à l'extérieur de l'intervalle $\[b_(upright(i n f))\,b_(upright(s u p))\]$
-
-  Les observations représentées par des points sur un boxplot sont parfois appelées #emph[données aberrantes] ou #emph[données extrêmes], puisqu'elles sont très peu plausibles sous une loi normale.
-
-]
+Sur des boîtes juxtaposées, on compare les positions des
+médianes et les longueurs des boîtes. Une médiane d'un côté de
+sa boîte ou des moustaches de longueurs différentes peuvent
+signaler une asymétrie. Les points isolés repèrent les
+observations signalées par la règle des $1.5 upright("EIQ")$.
 
 #example(title: [Fréquence théorique des valeurs extrêmes])[
-  Si les quartiles d'une loi normale servent à fixer les bornes du
-  diagramme en boîte, quelle proportion de valeurs se situe hors de ces
-  bornes?
-
-  *Réponse.* $Q_1 = mu - 0\,6745 sigma$, $Q_3 = mu + 0\,6745 sigma$ et $upright(E I Q) tilde.eq 1\,349 sigma$. Les bornes sont approximativement $mu - 2\,70 sigma$ et $mu + 2\,70 sigma$. Avec $Z$ normale centrée réduite, $upright(P)\(\|Z\|> 2\,70\)= 2 Phi\(- 2\,70\)tilde.eq 2\(0\,0035\)= 0\,007$. Compter environ 0,35 % par queue.
+  Si on utilise les quartiles théoriques d'une loi normale,
+  l'écart interquartile vaut environ $1.349 sigma$. Les bornes
+  sont donc proches de $mu-2.70 sigma$ et $mu+2.70 sigma$.
+  Après standardisation, avec $Z tilde.op cal(N)\(0,1\)$, la
+  proportion de la population au-delà de ces bornes est
+  $
+    prob(abs(Z)>2.70)=2 Phi\(-2.70\) approx 0.007.
+  $
+  Cela représente environ $0.35$ % dans chaque queue.
 ]
 
-// slides/Module_06/04_graphiques.typ · pages 45
-#property(title: [Lire la position, la dispersion et l'asymétrie], breakable: false)[
-  Le diagramme en boîte permet d'évaluer en un coup d'œil certaines propriétés de la distribution des observations :
-
-  - le centre de la distribution (mesuré par la médiane);
-
-  - la dispersion (mesurée par l'écart interquartile);
-
-  - la symétrie (l'écart entre le $1^(upright(e r))$ quartile et la médiane est-il le même que l'écart entre la médiane et le $3^(upright(e))$ quartile? les moustaches sont-elles de même longueur?);
-
-  - la présence d'observations peu plausibles sous la loi normale (trop extrêmes);
-
-  Mais surtout idéal pour comparer plusieurs échantillons simultanément .
-
-  Les croquis comparent deux médianes puis deux écarts interquartiles. Les trois croquis du bas illustrent une distribution symétrique, une asymétrie à droite et des valeurs extrêmes.
-]
-
-// slides/Module_06/04_graphiques.typ · pages 46
+// slides/Module_06/04_graphiques.typ · page 46
 #example(title: [Comparer des groupes par leurs diagrammes en boîte])[
-  #align(center)[#illustration(image("../slides/Module_06/figures/boites-juxtaposees.svg"), w: 100%, h: 361pt)]
+  Quels groupes ont les médianes les plus élevées? Quel groupe
+  a le plus grand écart interquartile?
 
-  Quels groupes ont les médianes les plus élevées et où observe-t-on la plus grande dispersion?
+  #align(center, image(
+    "../slides/Module_06/figures/boites-juxtaposees.svg",
+    width: 260pt,
+    alt: "Diagrammes en boîte des groupes A à E sur un axe vertical commun. B et E ont les médianes les plus hautes, D a la boîte la plus longue et A a un point isolé.",
+  ))
 
-  *Réponse.* B et E ont les centres les plus élevés. E est très peu dispersé. Pour A, un point est repéré comme extrême. D a le centre le plus bas et la plus grande dispersion.
+  *Réponse.* Les médianes de B et E sont les plus élevées. La
+  boîte de D est la plus longue, donc son écart interquartile
+  est le plus grand. E a une boîte courte et A présente un
+  point signalé comme extrême.
 ]
 
-// slides/Module_06/04_graphiques.typ · pages 47
-#example(title: [Diagramme en boîte des concentrations de phosphates], breakable: true)[
-  Construire à la main le diagramme en boîte des concentrations de phosphates, et montrer qu'il a l'allure suivante :
+// slides/Module_06/04_graphiques.typ · pages 47–48
+#example(title: [Diagramme en boîte des concentrations de phosphates])[
+  Les $50$ mesures du @tab-phosphates[tableau] sont déjà
+  ordonnées. Les rangs des quartiles sont $13$, $25.5$ et $38$.
+  $
+    Q_1 &= x_(\(13\))=6.8, \
+    Q_2 &= frac(x_(\(25\))+x_(\(26\)),2)=frac(7.8+7.8,2)=7.8, \
+    Q_3 &= x_(\(38\))=9.4.
+  $
+  L'écart interquartile vaut $9.4-6.8=2.6$. Les bornes sont
+  $6.8-1.5 times 2.6=2.9$ et $9.4+1.5 times 2.6=13.3$.
+  Toutes les mesures sont dans cet intervalle. Les moustaches
+  atteignent donc $4.0$ et $12.3$.
 
-  *Réponse.*
-
-  #align(center)[#illustration(image("../slides/Module_06/figures/figure-08.svg"), w: 83%, h: 175pt)]
-
-  $Q_1 = 6\,8$, $Q_2 = 7\,8$, $Q_3 = 9\,4$. Les bornes vérifient $b_(upright(i n f)) = 2\,9 < 4\,0$ (min.) et $b_(upright(s u p)) = 13\,3 > 12\,3$ (max.). Aucune donnée extrême : les moustaches vont du minimum au maximum.
-
-  // slides/Module_06/04_graphiques.typ · pages 48
-
-  $n = 50$ (données déjà ordonnées, voir le tableau des concentrations) $ Q_1 & = q_(0\,25) = x_(\(0\,25 dot.op 50 + 0\,5\)) = x_(\(13\)) = 6\,8\
-  Q_2 & = q_(0\,5) = x_(\(25\,5\)) = frac(x_(\(25\)) + x_(\(26\)), 2) = frac(7\,8 + 7\,8, 2) = 7\,8\
-  Q_3 & = q_(0\,75) = x_(\(0\,75 dot.op 50 + 0\,5\)) = x_(\(38\)) = 9\,4\
-  upright(E I Q) & = Q_3 - Q_1 = 9\,4 - 6\,8 = 2\,6\
-  b_(upright(i n f)) & = Q_1 - 1\,5 thin upright(E I Q) = 6\,8 - 3\,9 = 2\,9\
-  b_(upright(s u p)) & = Q_3 + 1\,5 thin upright(E I Q) = 9\,4 + 3\,9 = 13\,3 $ Aucun point (aucune donnée extrême). \ Moustache gauche : plus petite valeur $gt.eq 2\,9$ $arrow.r x_(\(1\)) = 4\,0$. \ Moustache droite : plus grande valeur $lt.eq 13\,3$ $arrow.r x_(\(50\)) = 12\,3$.
+  #figure(
+    image(
+      "../figures/chapitre-06/phosphates-diagramme-en-boite.svg",
+      width: 360pt,
+      alt: "Diagramme en boîte des phosphates. Les moustaches sont à 4,0 et 12,3, les bords à 6,8 et 9,4, et la médiane à 7,8.",
+    ),
+    caption: [La boîte contient les valeurs centrales, entre
+      $6.8$ % et $9.4$ %. Les moustaches couvrent le reste des mesures.],
+  )
 ]
 
-// slides/Module_06/05_reponses.typ · pages 54
+=== Diagramme quantile-quantile normal
+
+#block(breakable: false)[
+  Le diagramme quantile-quantile normal compare les observations
+  ordonnées aux quantiles d'une loi normale. Pour l'observation
+  de rang $i$, on pose $a_i=(i-0.5)/n$ et on place le point
+  $(Phi^(-1)\(a_i\),x_(\(i\)))$. Le choix de $a_i$ donne bien
+  le rang $i$ avec la convention $n a_i+0.5$. L'axe horizontal
+  donne le quantile de la normale centrée réduite et l'axe
+  vertical donne la valeur observée.
+
+  Si la loi des observations est proche d'une normale, les points
+  suivent approximativement une droite. Une courbure systématique
+  signale que les espacements entre les quantiles observés
+  diffèrent de ceux d'une normale. Les extrémités du graphique
+  permettent d'examiner ces écarts dans les queues.
+
+  #figure(
+    image(
+      "../figures/chapitre-06/phosphates-quantile-quantile.svg",
+      width: 350pt,
+      alt: "Diagramme quantile-quantile normal des phosphates. Les points suivent une tendance croissante et sont comparés à une droite de référence passant par les quartiles.",
+    ),
+    caption: [Pour les phosphates, la droite de référence aligne
+      les quartiles de la normale centrée réduite sur $Q_1$ et
+      $Q_3$ de l'échantillon.],
+  )
+]
+
+// slides/Module_06/05_reponses.typ · page 54
 #text(size: 10pt)[
-  Le support d'origine a été rédigé avec Beamer et une classe fournie par Jérôme Soucy. Les diapositives sont adaptées des diapositives créées par Thierry Duchesne et Emmanuelle Reny-Nolin pour le cours STT-1900.
+  Le support d'origine a été rédigé avec Beamer et une classe
+  fournie par Jérôme Soucy. Les diapositives sont adaptées de
+  celles de Thierry Duchesne et Emmanuelle Reny-Nolin pour le
+  cours STT-1900.
 ]
