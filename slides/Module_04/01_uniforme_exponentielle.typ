@@ -1,7 +1,7 @@
 #import "../theme.typ": *
 #let contenu(notes: false) = [
 // PDF d’origine, p. 1
-#title-slide(extra: [Département de mathématiques et de statistique])
+#title-slide()
 
 // PDF d’origine, p. 2
 #divider[Loi uniforme]
