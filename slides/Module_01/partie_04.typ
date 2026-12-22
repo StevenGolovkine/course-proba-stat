@@ -1,227 +1,151 @@
-#import "../theme.typ": *
-#let contenu(notes: false) = [
-// PDF d’origine, p. 61
-#course-page([])[
-#strong[QUIZ!]
+#import "../theme.typ": divider
+#import "diapositives.typ": page, question, schema, prob
 
-Retournons à l'exemple 8. Un pan de viaduc s'est effondré le mois passé, 8 ans après la construction. Quelle est la probabilité que ce viaduc soit fait de béton de type B?
-]
-#if notes [
-#teacher-note([Page 61])[
-#strong[PDF d'origine, p.~61]
+#let contenu(corriges: false) = [
+  #divider[Partitions, probabilités totales et théorème de Bayes]
 
-Annotation d'origine : $overline(R)$ : n'a pas résisté 10 ans (effondré après 8 ans). $"P"\(B divides overline(R)\)= "P"\(B inter overline(R)\)\/"P"\(overline(R)\)$ $= "P"\(B\)"P"\(overline(R) divides B\)\/\(1 - "P"\(R\)\)$ $=\(0\,3 times 0\,2\)\/\(1 - 0\,83\)= 0\,06\/0\,17 = 6\/17 tilde.eq 0\,353$. Rappels : $"P"\(R\)= 0\,83$\; $"P"\(overline(R) divides B\)= 1 - 0\,8 = 0\,2$.
-]
-]
+  #page([Définition · Partition de l'espace échantillonnal])[
+    Une famille $B_1, dots.h, B_k$ d'événements forme une *partition* de
+    $cal(U)$ si elle satisfait deux conditions.
 
-// PDF d’origine, p. 62
-#divider[Permutation et combinaison]
+    + Les événements sont disjoints deux à deux, c'est-à-dire
+      $B_i inter B_j = emptyset$ pour $1 <= i < j <= k$.
+    + Leur union couvre tout l'espace, soit $union.big_(i=1)^k B_i = cal(U)$.
 
-// PDF d’origine, p. 63
-#course-page([Principe de multiplication])[
-Si les ensembles $A_1\,A_2\,dots.h\,A_k$ comptent respectivement $n_1\,n_2\,dots.h\,n_k$ éléments, alors il existe $ n_1 dot.op n_2 dots.h.c n_k $ façons de choisir un élément dans chaque ensemble.
+    Chaque issue appartient alors à un seul $B_i$.
+  ]
 
-Ex. : codes postaux canadiens (lettre chiffre lettre chiffre lettre chiffre) $ 26 dot.op 10 dot.op 26 dot.op 10 dot.op 26 dot.op 10 = 17 thin 576 thin 000 upright(" codes") $
-]
-#if notes [
-#teacher-note([Principe de multiplication])[
-#strong[PDF d'origine, p.~63]
+  #page([Théorème · Décomposition selon une partition])[
+    Soient $B_1, dots.h, B_k$ une partition de $cal(U)$ et $A$ un événement.
+    Les morceaux $A inter B_i$ sont deux à deux disjoints et
+    $ A = union.big_(i=1)^k (A inter B_i). $
 
-Page manuscrite transcrite. Le dénombrement des codes postaux est reproduit tel quel, sans correction. Voir le relevé séparé.
-]
-]
+    L'additivité donne
+    $ prob(A) = sum_(i=1)^k prob(A inter B_i). $
+  ]
 
-// PDF d’origine, p. 64–65
-#if not notes [
-#course-page([Permutation])[
-#strong[Définition.] Une permutation est un arrangement ordonné d'objets distincts.
-]
-]
-#course-page([Permutation])[
-#strong[Définition.] Une permutation est un arrangement ordonné d'objets distincts.
+  #question(corriges, [Découper un événement selon une partition], espace: 145pt)[
+    #grid(
+      columns: (1fr, 1.35fr),
+      column-gutter: 20pt,
+      align: horizon,
+      [Décomposez l'événement $A$ dessiné en violet selon les bandes
+      $B_1, dots.h, B_5$. Quelles probabilités faut-il additionner ?],
+      schema("decomposition-partition",
+        "Le rectangle est divisé en cinq bandes. L'ovale A traverse seulement B2, B3 et B4.",
+        largeur: 330pt,
+      ),
+    )
+  ][
+    Les intersections avec $B_1$ et $B_5$ sont vides. Les trois autres
+    morceaux sont disjoints et leurs probabilités s'additionnent.
+    $
+      A &= (A inter B_2) union (A inter B_3) union (A inter B_4), \
+      prob(A) &= prob(A inter B_2) + prob(A inter B_3) + prob(A inter B_4).
+    $
+  ]
 
-Exemple : \ Il reste 3 gâteaux sur la table : chocolat, vanille et café. Deux personnes souhaitent en manger un. De combien de façons différentes peut-on assigner les gâteaux aux 2 personnes?
-]
-#if notes [
-#teacher-note([Permutation])[
-#strong[PDF d'origine, p.~64 et 65]
+  #page([Théorème · Loi des probabilités totales])[
+    Soit $B_1, dots.h, B_k$ une partition de $cal(U)$ telle que
+    $prob(B_i) > 0$ pour tout $i$. Pour tout événement $A$,
+    $ prob(A) = sum_(i=1)^k prob(B_i) prob(A divides B_i). $
 
-« café » est rayé et remplacé à la main par « fraise » : le texte imprimé « café » est conservé. Tableau $C\,V\,F$ : personne 1 : $C\,C\,V\,V\,F\,F$\; personne 2 : $V\,F\,C\,F\,C\,V$. $C V eq.not V C$ : l'ordre compte. 6 façons : $3 times 2$ (3 choix pour la personne 1, puis 2 pour la personne 2).
-]
-]
+    Pour la partition $B,B^c$, avec $0 < prob(B) < 1$, la somme se réduit à
+    $ prob(A) = prob(B)prob(A divides B) + prob(B^c)prob(A divides B^c). $
+  ]
 
-// PDF d’origine, p. 66–68
-#if not notes [
-#course-page([Permutations - Formule générale])[
-#strong[Permutation]
+  #question(corriges, [Humeur et enseignement])[
+    Une personne enseigne bien 90 % du temps lorsqu'elle est de bonne humeur
+    et 20 % du temps autrement. Elle est de bonne humeur 75 % du temps.
+    Notons $H$ l'événement « être de bonne humeur » et $E$ l'événement « bien enseigner ».
 
-Le nombre de permutations possibles de $n$ objets pris $r$ à la fois est donné par $ upright(P)_r^n = n\(n - 1\)dots.h.c\(n - r + 1\)= frac(n !, \(n - r\)!) . $
-]
-]
-#if not notes [
-#course-page([Permutations - Formule générale])[
-#strong[Permutation]
+    + Quelle est la probabilité qu'elle soit de mauvaise humeur et enseigne mal ?
+    + Quelle est la probabilité qu'elle enseigne bien ?
+  ][
+    + On multiplie le poids de $H^c$ par la probabilité d'enseigner mal
+      une fois dans ce cas, ce qui donne
+      $ prob(H^c inter E^c) = 0.25 times (1 - 0.20) = 0.20. $
+    + La partition formée de $H$ et de $H^c$ donne
+      $ prob(E) = 0.75 times 0.90 + 0.25 times 0.20 = 0.725. $
+  ]
 
-Le nombre de permutations possibles de $n$ objets pris $r$ à la fois est donné par $ upright(P)_r^n = n\(n - 1\)dots.h.c\(n - r + 1\)= frac(n !, \(n - r\)!) . $
+  #question(corriges, [Durée de vie des viaducs], espace: 145pt)[
+    Dans un pays, 50 % des viaducs sont en béton A, 30 % en béton B et
+    20 % en d'autres matériaux C. Dans ces catégories, respectivement 90 %,
+    80 % et 70 % résistent plus de dix ans sans travaux majeurs. Soit $R$
+    l'événement « résister plus de dix ans sans travaux majeurs ».
 
-Ce résultat vient du principe de multiplication : nous avons $n$ choix d'objets pour la première position, $n - 1$ choix d'objets pour la seconde position, \..., $n - r + 1$ choix d'objets pour la $r$-ème position.
-]
-]
-#course-page([Permutations - Formule générale])[
-#strong[Permutation]
+    + Tracez l'arbre, puis représentez les intersections dans un diagramme de Venn.
+    + Calculez $prob(R)$.
+  ][
+    #grid(
+      columns: (1.15fr, 1fr),
+      column-gutter: 20pt,
+      align: horizon,
+      schema("viaducs-arbre",
+        "L'arbre distingue trois matériaux. Les branches de R donnent, après multiplication, 0.45, 0.24 et 0.14.",
+        largeur: 335pt,
+      ),
+      schema("viaducs-venn",
+        "L'ovale R recoupe les trois bandes de matériaux. Les régions de R valent 0.45, 0.24 et 0.14.",
+        largeur: 305pt,
+      ),
+    )
 
-Le nombre de permutations possibles de $n$ objets pris $r$ à la fois est donné par $ upright(P)_r^n = n\(n - 1\)dots.h.c\(n - r + 1\)= frac(n !, \(n - r\)!) . $
+    Sur la branche $A$, on calcule #box[$prob(A inter R) = 0.50 times 0.90 = 0.45$].
+    On additionne les trois feuilles de $R$ pour obtenir
+    $ prob(R) = 0.45 + 0.24 + 0.14 = 0.83. $
+  ]
 
-Ce résultat vient du principe de multiplication : nous avons $n$ choix d'objets pour la première position, $n - 1$ choix d'objets pour la seconde position, \..., $n - r + 1$ choix d'objets pour la $r$-ème position.
+  #page([Théorème de Bayes · Inverser le conditionnement])[
+    Soient $B_1, dots.h, B_k$ une partition de $cal(U)$ avec $prob(B_i)>0$
+    pour tout $i$ et $A$ un événement tel que $prob(A)>0$.
+    Pour chaque $j in {1, dots.h, k}$,
+    $
+      prob(B_j divides A)
+        = frac(prob(A inter B_j), prob(A))
+        = frac(prob(A divides B_j) prob(B_j),
+          sum_(i=1)^k prob(A divides B_i) prob(B_i)).
+    $
 
-\[Rappel : $n ! = n\(n - 1\)\(n - 2\)dots.h.c 1$ et $0 ! = 1 ! = 1$ donc $upright(P)_n^n = n !$\]
-]
-#if notes [
-#teacher-note([Permutations - Formule générale])[
-#strong[PDF d'origine, p.~66 à 68]
+    La règle de multiplication donne le numérateur. La loi des probabilités
+    totales donne le dénominateur.
+  ]
 
-Notation de calculatrice : $zws_n P_r = upright(P)_r^n$. Ex. gâteaux : $upright(P)_2^3 = 3 !\/1 ! = 3 times 2 = 6$.
-]
-]
+  #question(corriges, [Bonne humeur après un cours réussi])[
+    La personne est de bonne humeur 75 % du temps. Elle enseigne bien 90 %
+    du temps si elle est de bonne humeur et 20 % du temps autrement.
 
-// PDF d’origine, p. 69–70
-#if not notes [
-#course-page([Exemples])[
-- Dix pilotes sont disponibles pour assurer quatre liaisons aériennes. Combien d'options d'assignation de ces pilotes à ces liaisons a-t-on?
-]
-]
-#course-page([Exemples])[
-- Dix pilotes sont disponibles pour assurer quatre liaisons aériennes. Combien d'options d'assignation de ces pilotes à ces liaisons a-t-on?
+    Quelle est la probabilité qu'elle soit de bonne humeur sachant qu'elle enseigne bien ?
+    Comparez cette probabilité à 75 %.
+  ][
+    Le théorème de Bayes permet de conditionner sur l'événement observé $E$.
+    $
+      prob(H divides E) =
+        frac(0.75 times 0.90, 0.75 times 0.90 + 0.25 times 0.20)
+        = frac(0.675, 0.725) = 27/29 approx 0.931.
+    $
+    La connaissance d'un cours réussi fait passer de 75 % à environ 93 %
+    la probabilité que la personne soit de bonne humeur.
+  ]
 
-- Pour les mêmes 4 liaisons aériennes, on doit choisir 4 équipages de bord parmi 12 équipages disponibles. \ De combien de façons différentes peut-on assigner les pilotes ET les équipages de bord aux 4 liaisons?
-]
-#if notes [
-#teacher-note([Exemples])[
-#strong[PDF d'origine, p.~69 et 70]
+  #question(corriges, [Matériau d'un viaduc])[
+    Reprenez la répartition des matériaux et les durées de vie du
+    premier exemple sur les viaducs.
 
-$upright(P)_4^10 = 10 !\/6 ! = 10 times 9 times 8 times 7 = 5 thin 040$. Équipages : $upright(P)_4^12 = 12 !\/8 ! = 12 times 11 times 10 times 9 = 11 thin 880$. Principe de multiplication : $upright(P)_4^10 upright(P)_4^12 = 5 thin 040 times 11 thin 880 = 59 thin 875 thin 200$.
-]
-]
-
-// PDF d’origine, p. 71–73
-#if not notes [
-#course-page([Combinaisons])[
-#strong[Définition.] Une combinaison est un arrangement non ordonné d'objets distincts.
-]
-]
-#if not notes [
-#course-page([Combinaisons])[
-#strong[Définition.] Une combinaison est un arrangement non ordonné d'objets distincts.
-
-Exemple : \ Je dois choisir 2 de mes 3 meilleurs amis pour aller dans le Sud avec moi. Combien d'options ai-je?
-]
-]
-#course-page([Combinaisons])[
-#strong[Définition.] Une combinaison est un arrangement non ordonné d'objets distincts.
-
-Exemple : \ Je dois choisir 2 de mes 3 meilleurs amis pour aller dans le Sud avec moi. Combien d'options ai-je?
-
-Soient $a\,b\,c$, mes trois meilleurs amis. \ J'aurais $upright(P)_2^3 = 6$ permutations de ces 3 amis pris 2 à la fois \... mais je compterais $\(a\,b\)$ et $\(b\,a\)$ deux fois alors qu'il s'agit d'une seule et même option! \ En fait je dois diviser $upright(P)_2^3$ par 2 pour obtenir 3 choix possibles, soient $\(a\,b\)$, $\(a\,c\)$ ou $\(b\,c\)$.
-]
-#if notes [
-#teacher-note([Combinaisons])[
-#strong[PDF d'origine, p.~71 à 73]
-
-$binom(3, 2) = upright(P)_2^3\/2 ! = 6\/2 = 3$. « non ordonné » est surligné.
-]
-]
-
-// PDF d’origine, p. 74–75
-#if not notes [
-#course-page([Combinaisons : Formule générale])[
-#strong[Définition.] Le nombre de combinaisons possibles de $r$ objets pris parmi $n$ est $ binom(n, r) = upright(C)_r^n = frac(n !, r !\(n - r\)!) . $
-]
-]
-#course-page([Combinaisons : Formule générale])[
-#strong[Définition.] Le nombre de combinaisons possibles de $r$ objets pris parmi $n$ est $ binom(n, r) = upright(C)_r^n = frac(n !, r !\(n - r\)!) . $
-
-D'où vient cette formule?
-
-Soit $x$ le nombre de façons de choisir $r$ objets parmi $n$. \ Alors on a que $upright(P)_r^n = x times upright(P)_r^r = x times r !$, car une permutation consiste tout d'abord à choisir $r$ objets parmi les $n$, ensuite à permuter ces $r$ objets. \ Donc $upright(P)_r^n = x r !$ $ arrow.r.double x = upright(P)_r^n\/r ! = frac(n !, \(n - r\)!) frac(1, r !) = frac(n !, r !\(n - r\)!) . $
-]
-#if notes [
-#teacher-note([Combinaisons : Formule générale])[
-#strong[PDF d'origine, p.~74 et 75]
-
-Notation de calculatrice : $zws_n C_r = binom(n, r) = upright(C)_r^n = upright(P)_r^n\/r !$.
-]
-]
-
-// PDF d’origine, p. 76
-#course-page([Exemples])[
-- #strong[Lotto 6/49 :] On tire au hasard 6 des 49 nombres de 1 à 49, et l'ordre dans lequel les 6 nombres sont tirés ne compte pas. On a donc $ binom(49, 6) = frac(49 !, 6 ! 43 !) = frac(49 times 48 times 47 times 46 times 45 times 44, 6 !) = 13 thin 983 thin 816 $ combinaisons possibles.
-
-  Loto-Québec indique d'ailleurs sur son site web que la probabilité de gagner le gros lot est de $1\/13 thin 983 thin 816$.
-
-  Note : On aurait pu trouver aussi à l'aide de la règle de multiplication : 49 choix pour le 1er nombre, 48 pour le second, \... 44 pour le 6e, et ensuite on doit diviser par $6 !$ car chaque combinaison est comptée $6 !$ fois.
-]
-#if notes [
-#teacher-note([Exemples])[
-#strong[PDF d'origine, p.~76]
-
-L'ordre ne compte pas : combinaison. L'annotation numérique est d'environ $0\,000 thin 000 thin 07$ pour la probabilité.
-]
-]
-
-// PDF d’origine, p. 77
-#course-page([Exemples (suite)])[
-- #strong[Poker :] Au poker, une main consiste en 5 cartes tirées d'un jeu de 52 cartes distinctes. Il y a donc $ binom(52, 5) = frac(52 !, 5 ! 47 !) = frac(52 times 51 times 50 times 49 times 48, 5 !) = 2 thin 598 thin 960 $ mains de poker distinctes.
-]
-#if notes [
-#teacher-note([Exemples (suite)])[
-#strong[PDF d'origine, p.~77]
-
-L'ordre ne compte pas : combinaison.
-]
-]
-
-// PDF d’origine, p. 78
-#course-page([Exemples (suite)])[
-- #strong[Poker, paires :] Quelle est la probabilité que la main obtenue soit une paire?
-]
-#if notes [
-#teacher-note([Exemples (suite)])[
-#strong[PDF d'origine, p.~78]
-
-Principe de multiplication : 1. « chiffre » de la paire : $binom(13, 1) = 13$. 2. Sortes de la paire : $binom(4, 2) = 6$. 3. Trois autres « chiffres » différents : $binom(12, 3) = 220$. 4. Sortes de ces trois cartes : $binom(4, 1) binom(4, 1) binom(4, 1) = 64$. Donc $13 times 6 times 220 times 64 = 1 thin 098 thin 240$ mains avec une paire. $"P"\(upright("paire")\)= 1 thin 098 thin 240\/2 thin 598 thin 960 tilde.eq 0\,423$ (mains équiprobables).
-]
-]
-
-// PDF d’origine, p. 79
-#course-page([Exemples (suite)])[
-- #strong[Comités :] Un groupe de 30 personnes doit choisir 4 représentants.
-
-  - Combien y a-t-il de comités possibles?
-
-  - Et si le comité est formé d'un président, d'un V-P, d'un trésorier, et d'un secrétaire?
-
-  - Et si le comité est formé d'un président et de 3 autres membres?
-]
-#if notes [
-#teacher-note([Exemples (suite)])[
-#strong[PDF d'origine, p.~79]
-
-$upright(P)_1^n = upright(C)_1^n = n$. Ordre pas important : $binom(30, 4) = 30 !\/\(26 ! 4 !\)= 27 thin 405$. Ordre important : $upright(P)_4^30 = 30 !\/26 ! = 30 times 29 times 28 times 27 = 657 thin 720$. Président et 3 autres : $upright(P)_1^30 binom(29, 3) = 30 times 3 thin 654 = 109 thin 620$. Ou $binom(30, 4) upright(P)_1^4 = 27 thin 405 times 4 = 109 thin 620$.
-]
-]
-
-// PDF d’origine, p. 80
-#course-page([Propriété importante])[
-#strong[Théorème.] Soient deux nombres réels $x$ et $y$ et un entier $n$. Alors $ \(x + y\)^n= sum_(r = 0)^n binom(n, r) x^r y^(n - r) . $
-
-On appelle ce théorème le #emph[Théorème du binôme].
-]
-#if notes [
-#teacher-note([Propriété importante])[
-#strong[PDF d'origine, p.~80]
-
-Ex. $n = 2$ : $\(x + y\)^2= binom(2, 0) y^2 + binom(2, 1) x y + binom(2, 2) x^2 = y^2 + 2 x y + x^2$.
-]
-]
-
+    + Sachant qu'un viaduc a résisté plus de dix ans sans travaux majeurs,
+      quelle est la probabilité qu'il soit en béton B ?
+    + Et si l'on sait qu'il n'a pas résisté plus de dix ans sans travaux majeurs ?
+  ][
+    + En conditionnant sur $R$, on obtient
+      $
+        prob(B divides R) = frac(prob(B inter R), prob(R))
+          = frac(0.30 times 0.80, 0.83) = 24/83 approx 0.289.
+      $
+    + En conditionnant sur $R^c$, on obtient
+      $
+        prob(B divides R^c) = frac(prob(B inter R^c), prob(R^c))
+          = frac(0.30 times 0.20, 1 - 0.83) = 6/17 approx 0.353.
+      $
+  ]
 ]

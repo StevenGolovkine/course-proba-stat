@@ -46,8 +46,8 @@
   )
   set text(font: "Libertinus Serif", lang: "fr", size: 20pt, fill: ink)
   set par(justify: false, leading: 0.45em)
-  set list(indent: 1.05em, body-indent: 0.45em, spacing: 0.32em)
-  set enum(indent: 1.05em, body-indent: 0.45em, spacing: 0.3em)
+  set list(indent: 1.05em, body-indent: 0.45em, spacing: 0.44em)
+  set enum(indent: 1.05em, body-indent: 0.45em, spacing: 0.42em)
   show raw: set text(size: 16pt)
   body
 }

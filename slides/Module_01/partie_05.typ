@@ -1,97 +1,187 @@
-#import "../theme.typ": *
-#let contenu(notes: false) = [
-// PDF d’origine, p. 81
-#course-page([Identités utiles])[
-- $binom(n, r) = binom(n, n - r)$
+#import "../theme.typ": divider
+#import "diapositives.typ": page, question
 
-- $binom(n, r) = binom(n - 1, r - 1) + binom(n - 1, r)$
+#let contenu(corriges: false) = [
+  #divider[Dénombrement et coefficients binomiaux]
 
-- $2^n =\(1 + 1\)^n= sum_(r = 0)^n binom(n, r) 1^r 1^(n - r) = binom(n, 0) + binom(n, 1) + dots.h.c + binom(n, n)$
-]
-#if notes [
-#teacher-note([Identités utiles])[
-#strong[PDF d'origine, p.~81]
+  #page([Propriété · Principe de multiplication des choix])[
+    Une sélection complète se fait en $k$ étapes. Si, à l'étape $i$, le nombre
+    de choix possibles est toujours $n_i$, quels que soient les choix
+    effectués aux étapes précédentes, le nombre de sélections complètes est
+    $ n_1 times n_2 times dots.h.c times n_k. $
+  ]
 
-Choisir les $r$ qu'on prend = choisir les $n - r$ qu'on laisse. Deuxième identité : triangle de Pascal. Dernière identité : nombre de sous-ensembles d'un ensemble à $n$ éléments.
-]
-]
+  #question(corriges, [Codes postaux canadiens])[
+    Le format est « ANA NAN », avec une lettre majuscule pour A et un
+    chiffre de 0 à 9 pour N. Les lettres D, F, I, O, Q et U sont exclues à toutes les
+    positions. W et Z sont aussi exclues de la première position.
 
-// PDF d’origine, p. 82
-#divider[Réponses des exemples]
+    Combien de codes respectent ces règles de format ?
+  ][
+    La première lettre admet $26 - 8 = 18$ choix. Les deux autres admettent
+    $26 - 6 = 20$ choix chacune. Les chiffres admettent 10 choix chacun.
 
-// PDF d’origine, p. 83
-#course-page([Réponses des exemples (1/2)])[
-- #strong[Exemple 2 (suite) (aucun des deux problèmes) :] $1 - 0\,23 = 0\,77$.
+    Le principe de multiplication donne
+    $ 18 times 10 times 20 times 10 times 20 times 10 = 7 thin 200 thin 000. $
+  ]
 
-- #strong[Exemple 3 :] (i) $0\,45$\; (ii) #strong[manque d'information]\; (iii) $0\,45$\; (iv) $0\,30$\; (v) #strong[manque d'information]\; \ (vi) $0\,85$\; (vii) $"P"\(L divides S\)= 0\,45\/0\,75 = 0\,6$\; (viii) $"P"\(O divides L\)= 0\,35\/0\,55 tilde.eq 0\,636$.
+  #page([Définition et formule · Permutations])[
+    Une *permutation* de $r$ objets parmi $n$ est une liste ordonnée de
+    $r$ objets distincts choisis parmi les $n$ objets.
 
-- #strong[Exemple 4 :] a) $0\,10\/0\,70 = 1\/7 tilde.eq 0\,143$\; b) $0\,15\/0\,25 = 0\,6$.
+    Pour des entiers $n$ et $r$ tels que $0 <= r <= n$,
+    $ upright(P)_r^n = frac(n!, (n-r)!). $
 
-- #strong[Exemple 5 :] $"P"\(A\)= 0\,30$, $"P"\(B\)= 0\,70$, $"P"\(A\)"P"\(B\)= 0\,21 = "P"\(A inter B\)arrow.r.double$ #strong[$A$ et $B$ sont indépendants].
+    Si $r >= 1$, le principe de multiplication donne
+    $n (n-1) dots.h.c (n-r+1)$ arrangements. En particulier, $upright(P)_n^n=n!$ et
+    $upright(P)_0^n=1$, la liste vide.
+  ]
 
-- #strong[Exemple 6 :] $A\,B\,C$ sont #strong[indépendants deux à deux], mais \ $"P"\(A inter B inter C\)= 0\,25 eq.not "P"\(A\)"P"\(B\)"P"\(C\)= 0\,125$ $arrow.r.double$ #strong[pas mutuellement indépendants].
-]
-#if notes [
-#teacher-note([Réponses des exemples (1/2)])[
-#strong[PDF d'origine, p.~83]
+  #question(corriges, [Attribuer des gâteaux])[
+    On dispose d'un gâteau au chocolat, d'un à la vanille et d'un au café. De combien
+    de façons peut-on en attribuer un à chacune de deux personnes ?
+    Énumérez les attributions.
+  ][
+    Avec $C$, $V$ et $K$ pour les trois saveurs, les couples sont
+    $(C,V)$, $(C,K)$, $(V,C)$, $(V,K)$, $(K,C)$ et $(K,V)$.
+    Le premier élément du couple est le gâteau de la première personne.
 
-Corrigé imprimé d'origine, conservé.
-]
-]
+    Il y a $upright(P)_2^3 = 3 times 2 = 6$ attributions.
+  ]
 
-// PDF d’origine, p. 84
-#course-page([Réponses des exemples (2/2)])[
-- #strong[Exemple 7 :] a) $0\,25 times 0\,80 = 0\,20$\; b) $0\,75 times 0\,90 + 0\,25 times 0\,20 = 0\,725$\; #strong[\(suite, Bayes)] \ $"P"\(upright("bonne humeur") divides upright("enseigne bien")\)= frac(0\,90 times 0\,75, 0\,725) = 27 / 29 tilde.eq 0\,931$.
+  #question(corriges, [Affecter les pilotes et les équipages])[
+    + On dispose de dix pilotes pour assurer quatre liaisons distinctes.
+      Chaque liaison reçoit un pilote différent. Combien d'affectations ?
+    + On dispose aussi de douze équipages et chaque liaison reçoit un
+      équipage différent. Combien d'affectations conjointes des pilotes et
+      des équipages ?
+  ][
+    + Pour les pilotes, $upright(P)_4^10 = 10 times 9 times 8 times 7 = 5 thin 040$.
+    + Pour chaque affectation de pilotes, il y a
+      $upright(P)_4^12 = 11 thin 880$ affectations d'équipages. Le total est
+      $5 thin 040 times 11 thin 880 = 59 thin 875 thin 200$.
+  ]
 
-- #strong[Exemple 8 :] $"P"\(upright("résiste") > 10 upright(" ans")\)= 0\,5 times 0\,9 + 0\,3 times 0\,8 + 0\,2 times 0\,7 = 0\,83$.
+  #page([Définition et formule · Combinaisons])[
+    Une *combinaison* de $r$ objets parmi $n$ est un sous-ensemble de
+    $r$ éléments parmi les $n$ objets. L'ordre de sélection est sans importance.
 
-- #strong[Exemples (pilotes) :] $upright(P)_4^10 = 5 thin 040$\; #strong[avec les équipages :] $5 thin 040 times 11 thin 880 = 59 thin 875 thin 200$.
+    Pour des entiers $n$ et $r$ tels que $0 <= r <= n$,
+    $ binom(n,r) = upright(C)_r^n = frac(n!, r!(n-r)!). $
 
-- #strong[Exemples (poker, paires) :] $1 thin 098 thin 240\/2 thin 598 thin 960 tilde.eq 0\,423$ ($42\,3 %$).
+    Chaque combinaison peut être ordonnée de $r!$ façons, d'où
+    $upright(P)_r^n = r! binom(n,r)$.
+  ]
 
-- #strong[Exemples (comités) :] $27 thin 405$ #strong[comités]\; $upright(P)_4^30 = 657 thin 720$ #strong[\(président, V-P, trésorier, secrétaire)]\; \ $30 times binom(29, 3) = 109 thin 620$ #strong[\(président et 3 autres membres)].
-]
-#if notes [
-#teacher-note([Réponses des exemples (2/2)])[
-#strong[PDF d'origine, p.~84]
+  #question(corriges, [Choisir deux personnes])[
+    Parmi trois amis, de combien de façons peut-on en inviter deux à un voyage ?
+    Énumérez les groupes possibles.
+  ][
+    Il y a $binom(3,2) = 6 / 2! = 3$ groupes. Si les amis se nomment $a$,
+    $b$ et $c$, les groupes sont ${a,b}$, ${a,c}$ et ${b,c}$.
+  ]
 
-Corrigé imprimé d'origine, conservé.
-]
-]
+  #question(corriges, [Tirage de type Lotto 6/49])[
+    On tire six nombres distincts parmi 49. L'ordre est sans importance et
+    les tirages sont équiprobables.
 
-// PDF d’origine, p. 85
-#divider[Réponses des quiz]
+    + Combien de grilles peut-on former ?
+    + Quelle est la probabilité de trouver les six bons nombres avec une grille donnée ?
+  ][
+    + Le nombre de grilles est $binom(49,6) = 13 thin 983 thin 816$.
+    + Une seule combinaison correspond à la grille donnée. Sa probabilité
+      est $frac(1, 13 thin 983 thin 816)$.
+  ]
 
-// PDF d’origine, p. 86
-#course-page([Réponses des quiz])[
-- #strong[Quiz (mutuellement exclusifs) :] $cal(E)_1$ (dé) : #strong[oui, mutuellement exclusifs]\; $cal(E)_4$ (pluie) : #strong[non] ($A inter B =\(150\,175\)eq.not diameter$).
+  #question(corriges, [Mains de poker])[
+    On tire au hasard une main de cinq cartes dans un jeu de 52 cartes.
 
-- #strong[Quiz (téléphone) :] a) $"P"\(overline(B)\)= 1 - 0\,20 = 0\,80$\; b) $"P"\(A inter B\)= 0\,05 + 0\,20 - 0\,23 = 0\,02$.
+    + Combien y a-t-il de mains distinctes ?
+    + Quelle est la probabilité d'obtenir exactement une paire ?
+  ][
+    + Une main est un sous-ensemble de cinq cartes. Il y en a
+      $binom(52,5) = 2 thin 598 thin 960$.
+    + Choisir la valeur de la paire, ses deux enseignes (pique, cœur,
+      carreau, trèfle), les trois autres valeurs distinctes, puis une
+      enseigne pour chacune de celles-ci. Le décompte donne
+      $
+        binom(13,1) times binom(4,2) times binom(12,3) times 4^3
+          = 1 thin 098 thin 240.
+      $
+      Les mains étant équiprobables, la probabilité est
+      $frac(1 thin 098 thin 240, 2 thin 598 thin 960) approx 0.423$.
+  ]
 
-- #strong[Quiz ($"P"\(B\)> 0$) :] $"P"\(A divides B\)= 1$ #strong[si] $B subset A$\; $"P"\(A divides B\)= "P"\(A\)\/"P"\(B\)$ #strong[si] $A subset B$\; $"P"\(A divides B\)= 0$ #strong[si $A$ et $B$ sont mutuellement exclusifs].
+  #question(corriges, [Former un comité])[
+    Un groupe de trente personnes doit choisir quatre représentants.
+    Combien de sélections sont possibles dans chaque cas ?
 
-- #strong[Quiz (viaduc effondré, résiste $< 10$ ans) :] $"P"\(upright("type B") divides upright("ne résiste pas")\)= frac(0\,30 times 0\,20, 1 - 0\,83) = 6 / 17 tilde.eq 0\,353$.
-]
-#if notes [
-#teacher-note([Réponses des quiz])[
-#strong[PDF d'origine, p.~86]
+    + Les quatre membres ont le même rôle.
+    + Les postes de président, vice-président, trésorier et secrétaire sont distincts.
+    + Il y a un président et trois autres membres sans rôle distinct.
+  ][
+    + Il y a $binom(30,4) = 27 thin 405$ comités sans rôles distincts.
+    + Attribuer quatre postes distincts donne $upright(P)_4^30 = 657 thin 720$ comités.
+    + Choisir le président, puis les trois autres membres, donne
+      $30 times binom(29,3) = 109 thin 620$ comités.
+      Choisir d'abord le comité, puis son président, donne aussi
+      $binom(30,4) times 4 = 109 thin 620$ comités.
+  ]
 
-Corrigé d'origine conservé, y compris le calcul associé au viaduc effondré.
-]
-]
+  #page([Propriétés · Symétrie des coefficients et identité de Pascal])[
+    *Symétrie.* Pour $0 <= r <= n$, avec $n$ et $r$ entiers,
+    $ binom(n,r) = binom(n,n-r). $
+    Choisir les $r$ éléments revient à choisir les $n-r$ éléments à exclure.
 
-// PDF d’origine, p. 87
-#course-page([Bibliographie])[
-Ce document est rédigé avec Beamer ainsi qu'une classe \.cls fournie par Jérôme Soucy. Les diapositives sont adaptées des diapositives créées par Anne-Sophie Charest pour le cours STT-1000 ainsi que celles créées par Thierry Duchesne et Emmanuelle Reny-Nolin pour le cours STT-1900. Les graphiques proviennent de ces deux sources.
+    *Identité de Pascal.* Pour $1 <= r < n$, avec $n$ et $r$ entiers,
+    $ binom(n,r) = binom(n-1,r-1) + binom(n-1,r). $
+  ]
 
-Pour signaler une erreur dans ce document, veuillez écrire à l'adresse : #link("mailto:julien.miron@mat.ulaval.ca")[julien.miron\@mat.ulaval.ca].
-]
-#if notes [
-#teacher-note([Bibliographie])[
-#strong[PDF d'origine, p.~87]
+  #page([Théorème · Développement du binôme])[
+    Pour deux réels $x$, $y$ et tout entier $n >= 0$,
+    $ (x+y)^n = sum_(r=0)^n binom(n,r) x^r y^(n-r). $
 
-Crédits et contact d'origine reproduits. Cette reconstruction utilise preambule.tex et figures.tex, sans la classe \.cls originale.
-]
-]
+    Au rang $n=2$, les coefficients $1,2,1$ donnent
+    $ (x+y)^2 = x^2 + 2 x y + y^2. $
+  ]
 
+  #question(corriges, [Passer du rang n au rang n + 1], type: [À développer])[
+    Vérifiez le théorème du binôme au rang $n=0$. Supposons la formule
+    vraie au rang $n$. Après multiplication par $x+y$, quel est le
+    coefficient de $x^r y^(n+1-r)$ pour $1 <= r <= n$ ?
+
+    Traitez aussi les deux termes extrêmes.
+  ][
+    Au rang $0$, les deux expressions valent 1. Au rang $n+1$, supposons
+    la formule vraie au rang $n$ et multiplions par $x+y$.
+
+    - Le facteur $x$ fournit $binom(n,r-1)$ au coefficient de $x^r y^(n+1-r)$.
+    - Le facteur $y$ fournit $binom(n,r)$. La somme vaut $binom(n+1,r)$
+      par l'identité de Pascal.
+    - Les termes extrêmes $x^(n+1)$ et $y^(n+1)$ ont coefficient 1.
+
+    La formule est donc vraie au rang $n+1$.
+  ]
+
+  #page([Propriété · Nombre de sous-ensembles])[
+    Pour tout entier $n >= 0$, un ensemble de $n$ éléments possède $2^n$
+    sous-ensembles. Chaque élément peut être pris ou laissé.
+
+    En comptant les sous-ensembles selon leur taille, on obtient
+    $ sum_(r=0)^n binom(n,r) = 2^n. $
+
+    C'est aussi la valeur du développement du binôme pour $x = y = 1$.
+  ]
+
+  #page([Sources et réalisation])[
+    *Source du contenu.* Ces diapositives reprennent le chapitre 1,
+    « Généralités sur les probabilités », des notes du cours STT-1000
+    révisées par Steven Golovkine. Le chapitre s'appuie sur les supports
+    et les notes pédagogiques de Julien Miron, Anne-Sophie Charest, Thierry Duchesne et Emmanuelle Reny-Nolin.
+
+    *Adaptation et illustrations.* Codex (OpenAI) a servi à adapter le
+    chapitre au format des diapositives. Les diagrammes sont repris des notes de cours.
+
+    *Composition.* Les diapositives sont compilées à partir des mêmes fichiers Typst avec le thème Metropolis de Touying.
+  ]
 ]

@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 132">
+  <defs>
+    <clipPath id="evenement-a">
+      <ellipse cx="210" cy="76" rx="119" ry="37"/>
+    </clipPath>
+  </defs>
+  <rect x="4" y="4" width="412" height="124" rx="2" fill="#fff" stroke="#657a85" stroke-width="1.5"/>
+  <g clip-path="url(#evenement-a)">
+    <rect x="86" y="39" width="82" height="74" fill="#e6f2e9"/>
+    <rect x="168" y="39" width="84" height="74" fill="#c8dfef"/>
+    <rect x="252" y="39" width="82" height="74" fill="#f5dfc8"/>
+  </g>
+  <path d="M86 4v124 M168 4v124 M252 4v124 M334 4v124" fill="none" stroke="#657a85" stroke-width="1.5"/>
+  <ellipse cx="210" cy="76" rx="119" ry="37" fill="none" stroke="#655080" stroke-width="2"/>
+  <text x="14" y="25" fill="#24313a" font-family="STIX Two Math" font-size="18">𝒰</text>
+  <g text-anchor="middle" fill="#24313a" font-family="Palatino, STIX Two Math" font-size="18" font-style="italic">
+    <text x="45" y="25">B<tspan dy="4" font-size="12">1</tspan></text>
+    <text x="127" y="25">B<tspan dy="4" font-size="12">2</tspan></text>
+    <text x="210" y="25">B<tspan dy="4" font-size="12">3</tspan></text>
+    <text x="293" y="25">B<tspan dy="4" font-size="12">4</tspan></text>
+    <text x="375" y="25">B<tspan dy="4" font-size="12">5</tspan></text>
+    <text x="210" y="63">A</text>
+    <text x="127" y="84">A ∩ B<tspan dy="4" font-size="12">2</tspan></text>
+    <text x="210" y="84">A ∩ B<tspan dy="4" font-size="12">3</tspan></text>
+    <text x="293" y="84">A ∩ B<tspan dy="4" font-size="12">4</tspan></text>
+  </g>
+</svg>

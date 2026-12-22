@@ -1,10 +1,10 @@
 # STT-1000 · Probabilités et statistique
 
-Le cours comprend dix modules. Le module 9 est réparti en deux parties. La version de projection conserve les apparitions successives. La version avec notes rassemble les étapes de chaque diapositive avant son commentaire. Les relevés renvoient aux pages du PDF original annoté, fourni dans le dossier `reference/` du module.
+Le cours comprend dix modules. Le module 9 est réparti en deux parties. Le module 1 propose une version avec les énoncés et une version avec les énoncés suivis de leurs corrigés. Pour les modules 2 à 10, la version de projection conserve les apparitions successives et la version avec notes rassemble les étapes de chaque diapositive avant son commentaire. Les relevés renvoient aux PDF originaux annotés, fournis dans les dossiers `reference/`.
 
 | Module | Sujet | Projection | Notes | Points à revoir |
 | --- | --- | --- | --- | --- |
-| 01 | Introduction aux probabilités | [87 pages](Module_01/module1.pdf) | [135 pages](Module_01/module1_notes.pdf) | [Relevé](Module_01/revue_erreurs.md) |
+| 01 | Généralités sur les probabilités | [Énoncés · 70 pages](Module_01/module1_enonces.pdf) | [Énoncés et corrigés · 101 pages](Module_01/module1_corriges.pdf) | [Relevé historique](Module_01/revue_erreurs.md) |
 | 02 | Variables aléatoires à une dimension | [67 pages](Module_02/module2.pdf) | [102 pages](Module_02/module2_notes.pdf) | [Relevé](Module_02/revue_erreurs.pdf) |
 | 03 | Quelques lois de probabilité discrètes | [45 pages](Module_03/module3.pdf) | [79 pages](Module_03/module3_notes.pdf) | [Relevé](Module_03/revue_erreurs.pdf) |
 | 04 | Quelques lois de probabilité continues et théorème central limite | [68 pages](Module_04/module4.pdf) | [112 pages](Module_04/module4_notes.pdf) | [Relevé](Module_04/revue_erreurs.pdf) |
@@ -19,9 +19,11 @@ Le cours comprend dix modules. Le module 9 est réparti en deux parties. La vers
 
 ## Modifier les diapositives
 
-Dans chaque dossier, `cours.typ` donne le titre, le pied de page et l’ordre des sections. Les autres fichiers de section contiennent le texte, les formules, les tableaux et les appels aux figures. Le fichier `correspondance_pages.csv` indique la section Typst à ouvrir pour une page donnée, ainsi que la page correspondante de la version avec notes.
+Dans chaque dossier, `cours.typ` donne le titre, le pied de page et l’ordre des sections. Les fichiers de section contiennent le texte, les formules, les tableaux et les appels aux figures. Les fichiers `correspondance_pages.csv` se rapportent à la pagination des éditions d’origine.
 
-Les deux versions utilisent les mêmes fichiers de section. Un bloc `#course-page` définit une diapositive. Un bloc `#if not notes` contient une étape intermédiaire de projection. Pour modifier du texte répété sur plusieurs étapes, modifier chacune de ses occurrences. Un bloc `#teacher-note`, placé dans `#if notes`, contient les commentaires de la version enseignant.
+Pour le module 1, les cinq fichiers `partie_*.typ` suivent le [chapitre révisé](../lectures/01-introduction.typ). Un appel à `question` contient un énoncé et un corrigé. Les deux versions affichent l’énoncé avec un espace libre pour écrire au stylet dans le PDF. La version corrigée place la solution sur la page suivante. Les figures réutilisées du chapitre sont réunies dans `Module_01/figures/chapitre-01/` pour permettre la compilation depuis `slides/`.
+
+Pour les modules 2 à 10, `#course-page` définit une diapositive, `#if not notes` contient une étape intermédiaire de projection et `#teacher-note` contient les commentaires de la version enseignant.
 
 Le fichier [theme.typ](theme.typ) contient le gabarit Metropolis commun aux modules. Il règle le format 16:9, la police Libertinus Serif, les listes, le pied de page, le nom de l'auteur, l’établissement et la session. La taille de base est de 20 pt. Sur les pages chargées, le contenu est ajusté pour tenir sur une seule diapositive.
 
@@ -29,11 +31,11 @@ Les illustrations se trouvent dans `figures/`. Les diagrammes et les tables de r
 
 ## Compiler un module
 
-Depuis la racine de l’archive décompressée, les commandes suivantes produisent les deux PDF du module 1.
+Depuis le dossier `slides/`, les commandes suivantes produisent les deux PDF du module 1.
 
 ```sh
-typst compile --root . Module_01/module1.typ
-typst compile --root . Module_01/module1_notes.typ
+typst compile --root . Module_01/module1.typ Module_01/module1_enonces.pdf
+typst compile --root . Module_01/module1_notes.typ Module_01/module1_corriges.pdf
 ```
 
-Remplacer le chemin par celui du module souhaité. Le projet a été compilé avec Typst 0.15.1 et Touying 0.7.4. Typst récupère les paquets à la première compilation s’ils sont absents de son cache. Dans l’éditeur web Typst, importer le projet complet, puis choisir le fichier principal du module.
+Pour les autres modules, passer le chemin du fichier Typst en entrée. Le projet a été compilé avec Typst 0.15.1 et Touying 0.7.4. Typst récupère les paquets à la première compilation s’ils sont absents de son cache. Dans l’éditeur web Typst, importer le projet complet, puis choisir le fichier principal du module.

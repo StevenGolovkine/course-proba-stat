@@ -1,308 +1,166 @@
-#import "../theme.typ": *
-#let contenu(notes: false) = [
-// PDF d’origine, p. 22–25
-#if not notes [
-#course-page([Résultats découlant des axiomes])[
-Les résultats qui suivent sont des conséquences des 4 axiomes définissant une probabilité.
-
-- #strong[Théorème 1.1 :] $"P"\(diameter\)= 0$ \ \[$cal(U)$ et $diameter$ sont mutuellement exclusifs, $cal(U) union diameter = cal(U)$ et $"P"\(cal(U)\)= 1$ \...\]
-]
-]
-#if not notes [
-#course-page([Résultats découlant des axiomes])[
-Les résultats qui suivent sont des conséquences des 4 axiomes définissant une probabilité.
-
-- #strong[Théorème 1.1 :] $"P"\(diameter\)= 0$ \ \[$cal(U)$ et $diameter$ sont mutuellement exclusifs, $cal(U) union diameter = cal(U)$ et $"P"\(cal(U)\)= 1$ \...\]
-
-- #strong[Théorème 1.2 :] $"P"\(overline(A)\)= 1 - "P"\(A\)$ \ \[$A$ et $overline(A)$ sont mutuellement exclusifs et $cal(U) = A union overline(A)$ \...\]
-]
-]
-#if not notes [
-#course-page([Résultats découlant des axiomes])[
-Les résultats qui suivent sont des conséquences des 4 axiomes définissant une probabilité.
-
-- #strong[Théorème 1.1 :] $"P"\(diameter\)= 0$ \ \[$cal(U)$ et $diameter$ sont mutuellement exclusifs, $cal(U) union diameter = cal(U)$ et $"P"\(cal(U)\)= 1$ \...\]
-
-- #strong[Théorème 1.2 :] $"P"\(overline(A)\)= 1 - "P"\(A\)$ \ \[$A$ et $overline(A)$ sont mutuellement exclusifs et $cal(U) = A union overline(A)$ \...\]
-
-- #strong[Théorème 1.3 :] $"P"\(A union B\)= "P"\(A\)+ "P"\(B\)- "P"\(A inter B\)$
-]
-]
-#course-page([Résultats découlant des axiomes])[
-Les résultats qui suivent sont des conséquences des 4 axiomes définissant une probabilité.
-
-- #strong[Théorème 1.1 :] $"P"\(diameter\)= 0$ \ \[$cal(U)$ et $diameter$ sont mutuellement exclusifs, $cal(U) union diameter = cal(U)$ et $"P"\(cal(U)\)= 1$ \...\]
-
-- #strong[Théorème 1.2 :] $"P"\(overline(A)\)= 1 - "P"\(A\)$ \ \[$A$ et $overline(A)$ sont mutuellement exclusifs et $cal(U) = A union overline(A)$ \...\]
-
-- #strong[Théorème 1.3 :] $"P"\(A union B\)= "P"\(A\)+ "P"\(B\)- "P"\(A inter B\)$
-
-- #strong[Théorème 1.4 :] $ "P"\(A union B union C\)= & "P"\(A\)+ "P"\(B\)+ "P"\(C\)\
-   & - "P"\(A inter B\)- "P"\(A inter C\)- "P"\(B inter C\)\
-   & + "P"\(A inter B inter C\) $
-]
-#if notes [
-#teacher-note([Résultats découlant des axiomes])[
-#strong[PDF d'origine, p.~22 à 25]
-
-Le diagramme du théorème 1.3 indique que $A inter B$ est compté deux fois. Si $A\,B$ sont mutuellement exclusifs : $"P"\(A union B\)= "P"\(A\)+ "P"\(B\)- "P"\(diameter\)= "P"\(A\)+ "P"\(B\)$ (axiome 3). Dans 1.4, $A inter B inter C$ est ajouté trois fois et enlevé trois fois : on le rajoute.
-]
-]
-
-// PDF d’origine, p. 26–27
-#if not notes [
-#course-page([Résultats découlant des axiomes (suite)])[
-- #strong[Théorème 1.5 :] Généralisation de 1.4 à $k$ événements :
-
-  $ "P" #h(-1em) (union.big_(i = 1)^k A_i) = sum_(i = 1)^k "P"\(A_i\)- sum_(i = 1)^k sum_(j = i + 1)^k "P"\(A_i inter A_j\)+ dots.h.c +\(- 1\)^(k - 1)"P" #h(-1em) (inter.big_(i = 1)^k A_i) $
-]
-]
-#course-page([Résultats découlant des axiomes (suite)])[
-- #strong[Théorème 1.5 :] Généralisation de 1.4 à $k$ événements :
-
-  $ "P" #h(-1em) (union.big_(i = 1)^k A_i) = sum_(i = 1)^k "P"\(A_i\)- sum_(i = 1)^k sum_(j = i + 1)^k "P"\(A_i inter A_j\)+ dots.h.c +\(- 1\)^(k - 1)"P" #h(-1em) (inter.big_(i = 1)^k A_i) $
-
-- #strong[Théorème 1.6 :] Si $A subset B$, alors $"P"\(A\)lt.eq "P"\(B\)$. \ \[$B =\(overline(A) inter B\)union A$, et $\(overline(A) inter B\)$ et $A$ sont mutuellement exclusifs \...\]
-]
-#if notes [
-#teacher-note([Résultats découlant des axiomes (suite)])[
-#strong[PDF d'origine, p.~26 et 27]
-
-$A$ est dessiné à l'intérieur de $B$. $"P"\(B\)= "P"\(overline(A) inter B\)+ "P"\(A\)gt.eq "P"\(A\)$ car $"P"\(overline(A) inter B\)gt.eq 0$.
-]
-]
-
-// PDF d’origine, p. 28
-#course-page([])[
-#strong[QUIZ!]
-
-Vous achetez un nouveau téléphone. \ Définissons les événements suivants : \ $A$ : La carte SIM est défectueuse. \ $B$ : La batterie a une autonomie insuffisante.
-
-Chez ce fournisseur, $"P"\(A\)= 0\,05$, $"P"\(B\)= 0\,20$ et $"P"\(A union B\)= 0\,23$.
-
-+ Quelle est la probabilité que votre batterie dure suffisamment longtemps?
-
-+ Quelle est la probabilité que les deux problèmes soient présents sur le téléphone que vous avez acheté?
-]
-#if notes [
-#teacher-note([Page 28])[
-#strong[PDF d'origine, p.~28]
-
-a) $"P"\(overline(B)\)= 1 - "P"\(B\)= 1 - 0\,2 = 0\,8 = 80 %$. b) $"P"\(A inter B\)= "P"\(A\)+ "P"\(B\)- "P"\(A union B\)= 0\,05 + 0\,2 - 0\,23 = 0\,02$ (théorème 1.3).
-]
-]
-
-// PDF d’origine, p. 29
-#course-page([Exemple 2 suite])[
-Dans l'exemple précédent, quelle est la probabilité qu'aucun des deux problèmes n'affecte votre téléphone?
-
-\(Indice : Tracez le diagramme de Venn de ces ensembles en inscrivant les probabilités dans les régions représentées.)
-
-Rappel : $"P"\(A\)= 0\,05$, $"P"\(B\)= 0\,20$ et $"P"\(A union B\)= 0\,23$.
-]
-#if notes [
-#teacher-note([Exemple 2 suite])[
-#strong[PDF d'origine, p.~29]
-
-Aucun des deux : $overline(A) inter overline(B) = overline(A union B)$ (De Morgan). $"P"\(overline(A union B)\)= 1 - "P"\(A union B\)= 1 - 0\,23 = 0\,77$. Régions du diagramme : $A$ seul $0\,03$\; $A inter B$ $0\,02$\; $B$ seul $0\,18$\; extérieur $0\,77$.
-]
-]
-
-// PDF d’origine, p. 30
-#course-page([Exemple 3])[
-À l'Université ABC,
-
-- 55% des étudiants portent des lunettes,
-
-- 70% des étudiants possèdent un portable,
-
-- 75% des étudiants sont satisfaits de leurs études.
-
-Si on choisit un étudiant au hasard dans cette université, pouvez-vous déterminer la probabilité qu'il s'agisse...
-
-+ d'un étudiant qui ne porte pas de lunettes?
-
-+ d'un étudiant avec lunettes, satisfait de ses études?
-]
-#if notes [
-#teacher-note([Exemple 3])[
-#strong[PDF d'origine, p.~30]
-
-$L$ : lunettes; $O$ : portable; $S$ : satisfait. $"P"\(L\)= 0\,55$, $"P"\(O\)= 0\,70$, $"P"\(S\)= 0\,75$. (i) $"P"\(overline(L)\)= 1 - "P"\(L\)= 0\,45$. (ii) Manque d'information : on ne connaît pas $"P"\(L inter S\)$.
-]
-]
-
-// PDF d’origine, p. 31
-#course-page([Exemple 3 (suite)])[
-On vous informe également qu'à l'Université ABC,
-
-- 35% des étudiants portent des lunettes et possèdent un portable,
-
-- 30% portent des lunettes, sont satisfaits de leurs études et possèdent un portable,
-
-- 5% portent des lunettes, sont insatisfaits de leurs études et n'ont pas de portable,
-
-Pouvez-vous maintenant déterminer la probabilité qu'un étudiant choisi au hasard soit...
-
-#block[
-#set enum(numbering: "1.", start: 3)
-+ un étudiant avec lunettes, satisfait de ses études?
-
-+ sans lunettes et satisfait de ses études?
-
-+ sans lunettes et satisfait de ses études et possédant un portable?
-
-+ une personne satisfaite ou ayant des lunettes?
-]
-]
-#if notes [
-#teacher-note([Exemple 3 (suite)])[
-#strong[PDF d'origine, p.~31]
-
-$"P"\(L inter O\)= 0\,35$, $"P"\(L inter O inter S\)= 0\,30$, $"P"\(L inter overline(O) inter overline(S)\)= 0\,05$. (iii) $"P"\(L inter S\)= 0\,30 + 0\,15 = 0\,45$. (iv) $"P"\(overline(L) inter S\)= 0\,75 - 0\,45 = 0\,30$. (v) Manque d'information. (vi) $"P"\(L union S\)= 0\,55 + 0\,75 - 0\,45 = 0\,85$. Voir le diagramme à la diapositive suivante.
-]
-]
-
-// PDF d’origine, p. 32
-#course-page([Exemple 3 : piste de solution])[
-Remplir toutes les zones mutuellement exclusives d'un diagramme de Venn.
-
-$L =$«l'étudiant porte des lunettes», $O =$«l'étudiant possède un portable» et $S =$«l'étudiant est satisfait de ses études».
-
-Rappel des données : $"P"\(L\)= 0\,55$\; $"P"\(O\)= 0\,70$\; $"P"\(S\)= 0\,75$\; $"P"\(L inter O\)= 0\,35$\; $"P"\(L inter O inter S\)= 0\,30$\; $"P"\(L inter overline(O) inter overline(S)\)= 0\,05$.
-
-#align(center)[#illustration(image("figures/figure-02.svg"), w: 83%, h: 175pt)]
-]
-#if notes [
-#teacher-note([Exemple 3 : piste de solution])[
-#strong[PDF d'origine, p.~32]
-
-Régions : $L inter O inter overline(S) : 0\,05$\; $L inter overline(O) inter S : 0\,15$\; $L inter overline(O) inter overline(S) : 0\,05$\; $L inter O inter S : 0\,30$\; $overline(L) inter O inter S : x$\; $overline(L) inter O inter overline(S) : 0\,35 - x$\; $overline(L) inter overline(O) inter S : 0\,30 - x$\; extérieur : $x - 0\,20$. On sait seulement que $0\,20 lt.eq x lt.eq 0\,30$\; (v) manque d'information. Calculs manuscrits : $0\,35 - 0\,30 = 0\,05$ et $0\,55 - 0\,35 - 0\,05 = 0\,15$.
-]
-]
-
-// PDF d’origine, p. 33
-#course-page([Exemple 3 : des infos partielles])[
-#block[
-#set enum(numbering: "1.", start: 7)
-+ Si on vous disait que l'étudiant pigé est satisfait de ses études, pourriez-vous déterminer la probabilité qu'il porte des lunettes?
-
-+ Sauriez-vous déduire de vos informations la probabilité qu'un étudiant avec lunettes choisi au hasard possède un portable?
-]
-
-Pour faire ces calculs, vous devez utiliser une information partielle, qui réduit l'espace échantillonnal. Vous calculerez des #emph[probabilités conditionnelles]\...
-]
-#if notes [
-#teacher-note([Exemple 3 : des infos partielles])[
-#strong[PDF d'origine, p.~33]
-
-\(vii) Oui : $"P"\(L divides S\)= "P"\(L inter S\)\/"P"\(S\)= 0\,45\/0\,75 = 0\,6$. (viii) Oui : $"P"\(O divides L\)= "P"\(O inter L\)\/"P"\(L\)= 0\,35\/0\,55 tilde.eq 0\,636$.
-]
-]
-
-// PDF d’origine, p. 34
-#divider[Probabilités conditionnelles]
-
-// PDF d’origine, p. 35
-#course-page([])[
-#strong[Probabilité conditionnelle]
-
-Soient $A$ et $B$ deux événements dans $cal(U)$ avec $"P"\(B\)> 0$. Alors la probabilité conditionnelle de $A$ sachant que $B$ s'est réalisé est $ "P"\(A divides B\)= frac("P"\(A inter B\), "P"\(B\)) . $
-]
-#if notes [
-#teacher-note([Page 35])[
-#strong[PDF d'origine, p.~35]
-
-Diagramme manuscrit : $A$ seul $0\,1$\; $A inter B$ $0\,2$\; $B$ seul $0\,3$\; extérieur $0\,4$. Donc $"P"\(A\)= 0\,3$, $"P"\(B\)= 0\,5$, $"P"\(A inter B\)= 0\,2$ et $"P"\(A divides B\)= 0\,2\/0\,5 = 0\,4 eq.not "P"\(A\)= 0\,3$. On réduit l'univers $cal(U)$ à $B$.
-]
-]
-
-// PDF d’origine, p. 36
-#course-page([Propriétés])[
-Une probabilité conditionnelle a toutes les propriétés d'une probabilité :
-
-+ $0 lt.eq "P"\(A divides B\)lt.eq 1$
-
-+ $"P"\(cal(U) divides B\)= "P"\(B divides B\)= 1$
-
-+ Soit $A_1\,dots.h\,A_k$ une suite d'événements mutuellement exclusifs. Alors $ "P" #h(-1em) (union.big_(i = 1)^k A_i thin mid(bar.v) thin B) = sum_(i = 1)^k "P"\(A_i divides B\). $
-
-+ La propriété 3 demeure vraie quand $k arrow.r oo$.
-]
-#if notes [
-#teacher-note([Propriétés])[
-#strong[PDF d'origine, p.~36]
-
-$B$ devient le nouvel univers. « mutuellement exclusifs » est surligné.
-]
-]
-
-// PDF d’origine, p. 37
-#course-page([Règle de multiplication])[
-On peut utiliser la définition de probabilité conditionnelle pour déduire la valeur de $"P"\(A inter B\)$ : $ "P"\(A divides B\)= frac("P"\(A inter B\), "P"\(B\)) quad arrow.l.r.double quad "P"\(A inter B\)= "P"\(A divides B\)"P"\(B\). $ On appelle parfois cette formule «règle de multiplication».
-]
-#if notes [
-#teacher-note([Règle de multiplication])[
-#strong[PDF d'origine, p.~37]
-
-En échangeant $A$ et $B$ : $"P"\(B divides A\)= "P"\(B inter A\)\/"P"\(A\)= "P"\(A inter B\)\/"P"\(A\)$. Donc $"P"\(A inter B\)= "P"\(B divides A\)"P"\(A\)$ et $"P"\(A divides B\)"P"\(B\)= "P"\(B divides A\)"P"\(A\)$.
-]
-]
-
-// PDF d’origine, p. 38
-#course-page([Exemple 4])[
-- 70% des pièces électroniques que vous utilisez viennent de l'usine A et les autres pièces viennent de l'usine B.
-
-- 25% de toutes les pièces sont défectueuses.
-
-- 10% de toutes les pièces viennent de l'usine A et sont défectueuses.
-
-+ On vous donne une pièce qui vient de l'usine A. Quelle est la probabilité qu'elle soit défectueuse?
-
-+ On vous donne une pièce défectueuse. Quelle est la probabilité qu'elle provienne de l'usine B?
-]
-#if notes [
-#teacher-note([Exemple 4])[
-#strong[PDF d'origine, p.~38]
-
-$"P"\(A\)= 0\,7$, $"P"\(B\)= 1 - 0\,7 = 0\,3$, $D$ : défectueuse. $"P"\(D\)= 0\,25$, $"P"\(A inter D\)= 0\,1$. a) $"P"\(D divides A\)= 0\,1\/0\,7 = 1\/7 tilde.eq 0\,143$. b) $"P"\(B divides D\)= 0\,15\/0\,25 = 0\,6$ (Venn : page suivante).
-]
-]
-
-// PDF d’origine, p. 39
-#course-page([Exemple 4 b) : diagramme de Venn])[
-#columns((0.48fr, 0.50fr,), [#illustration(image("figures/figure-03.svg"), w: 83%, h: 175pt)], [$ "P"\(B inter D\) & = "P"\(D\)- "P"\(A inter D\)\
- & = 0\,25 - 0\,1 = 0\,15 $ $ "P"\(B divides D\) & = frac("P"\(B inter D\), "P"\(D\))\
- & = frac(0\,15, 0\,25) = 3 / 5 = 0\,6 $])
-
-Vérif. : $"P"\(A\)= 0\,6 + 0\,1 = 0\,7$ et $"P"\(B\)= 0\,15 + 0\,15 = 0\,3$.
-]
-#if notes [
-#teacher-note([Exemple 4 b) : diagramme de Venn])[
-#strong[PDF d'origine, p.~39]
-
-Page manuscrite transcrite en texte, mathématiques et TikZ.
-]
-]
-
-// PDF d’origine, p. 40
-#course-page([])[
-#strong[QUIZ!]
-
-Supposons $"P"\(B\)> 0$.
-
-- Que vaut $"P"\(A divides B\)$ si $B subset A$?
-
-- Que vaut $"P"\(A divides B\)$ si $A subset B$?
-
-- Que vaut $"P"\(A divides B\)$ si $A$ et $B$ sont mutuellement exclusifs?
-]
-#if notes [
-#teacher-note([Page 40])[
-#strong[PDF d'origine, p.~40]
-
-Si $B subset A$, $"P"\(A divides B\)= "P"\(B\)\/"P"\(B\)= 1$. Si $A subset B$, $"P"\(A divides B\)= "P"\(A\)\/"P"\(B\)med\(gt.eq "P"\(A\)\)$. Si $A\,B$ sont mutuellement exclusifs, $"P"\(A divides B\)= "P"\(diameter\)\/"P"\(B\)= 0$. Trois dessins illustrent ces cas.
-]
-]
-
+#import "../theme.typ": divider
+#import "diapositives.typ": page, question, schema, prob
+
+#let contenu(corriges: false) = [
+  #divider[Axiomes et calcul des probabilités]
+
+  #page([Définition · Axiomes d'une probabilité])[
+    Une *probabilité* $prob$ associe un nombre $prob(A)$ à chaque événement $A$
+    de l'espace échantillonnal $cal(U)$. Elle satisfait les trois axiomes suivants.
+
+    + *Bornes.* Pour tout événement $A$, $0 <= prob(A) <= 1$.
+    + *Normalisation.* $prob(cal(U)) = 1$.
+    + *Additivité dénombrable.* Pour toute suite $A_1, A_2, dots.h$
+      d'événements mutuellement exclusifs,
+      $ prob(union.big_(i=1)^oo A_i) = sum_(i=1)^oo prob(A_i). $
+  ]
+
+  #page([Propriétés · Conséquences des axiomes])[
+    Soit $prob$ une probabilité sur $cal(U)$.
+
+    - L'événement impossible vérifie $prob(emptyset) = 0$.
+    - Si $A_1, dots.h, A_k$ sont mutuellement exclusifs,
+      $ prob(union.big_(i=1)^k A_i) = sum_(i=1)^k prob(A_i). $
+    - Pour tout événement $A$, $prob(A^c) = 1 - prob(A)$.
+    - Si $A subset.eq B$, alors $prob(A) <= prob(B)$.
+  ]
+
+  #question(corriges, [Justifier le complément et la monotonie], type: [Preuve])[
+    + Décomposez $cal(U)$ en deux événements disjoints pour obtenir
+      $prob(A^c)$ à partir de $prob(A)$.
+    + Si $A subset.eq B$, décomposez $B$ en deux événements disjoints
+      pour comparer $prob(A)$ et $prob(B)$.
+  ][
+    + $cal(U) = A union A^c$ et $A inter A^c = emptyset$. Donc
+      $prob(A) + prob(A^c) = 1$ par additivité.
+    + Si $A subset.eq B$, alors $B = A union (B inter A^c)$. Les deux
+      morceaux sont disjoints et $prob(B) = prob(A) + prob(B inter A^c)
+      >= prob(A)$.
+  ]
+
+  #page([Propriété · Calcul avec des issues équiprobables])[
+    Si $cal(U)$ est fini et que toutes ses issues sont équiprobables,
+    chacune a une probabilité $1 / abs(cal(U))$.
+
+    Pour tout événement $A$, l'additivité finie donne
+    $ prob(A) = frac(abs(A), abs(cal(U))). $
+
+    La notation $abs(A)$ désigne le nombre d'issues appartenant à $A$.
+  ]
+
+  #question(corriges, [Obtenir un nombre pair])[
+    Quelle est la probabilité d'obtenir un nombre pair en lançant un dé
+    équilibré à six faces ?
+  ][
+    Les trois issues favorables sont 2, 4 et 6. Les six issues du dé étant
+    équiprobables, $prob("nombre pair") = 3/6 = 1/2$.
+  ]
+
+  #page([Théorème · Principe d'inclusion-exclusion])[
+    Pour $k >= 1$ et des événements $A_1, dots.h, A_k$ d'un même espace
+    échantillonnal,
+    $
+      prob(union.big_(i=1)^k A_i) =
+      sum_(m=1)^k (-1)^(m-1)
+      sum_(1 <= i_1 < dots.h.c < i_m <= k)
+      prob(A_(i_1) inter dots.h.c inter A_(i_m)).
+    $
+
+    On additionne les probabilités des événements pris seuls, on retranche
+    celles des intersections deux à deux, puis on alterne les signes.
+  ]
+
+  #page([Inclusion-exclusion · Deux et trois événements])[
+    $
+      prob(A union B) &= prob(A) + prob(B) - prob(A inter B), \
+      prob(A union B union C) &= prob(A) + prob(B) + prob(C) \
+        &quad - prob(A inter B) - prob(A inter C) - prob(B inter C) \
+        &quad + prob(A inter B inter C).
+    $
+
+    #schema("inclusion-exclusion",
+      "Les régions sont comptées une fois seule, 2 moins 1 dans deux événements, et 3 moins 3 plus 1 dans trois événements.",
+      largeur: 78%,
+    )
+  ]
+
+  #question(corriges, [Défauts d'un téléphone])[
+    Notons $A$ l'événement « la caméra est défectueuse » et $B$ l'événement
+    « la batterie a une autonomie insuffisante ». On connaît $prob(A) = 0.05$,
+    $prob(B) = 0.20$ et $prob(A union B) = 0.23$.
+
+    + Quelle est la probabilité que la batterie ait une autonomie suffisante ?
+    + Quelle est la probabilité que les deux problèmes surviennent ?
+    + Quelle est la probabilité qu'aucun des deux ne survienne ?
+  ][
+    + L'autonomie est suffisante avec une probabilité $prob(B^c) = 1 - 0.20 = 0.80$.
+    + Les deux problèmes surviennent avec une probabilité $prob(A inter B) = 0.05 + 0.20 - 0.23 = 0.02$.
+    + L'absence des deux problèmes correspond à $A^c inter B^c = (A union B)^c$, donc
+      $prob((A union B)^c) = 1 - 0.23 = 0.77$.
+  ]
+
+  #question(corriges, [Lunettes, portable et satisfaction])[
+    Pour une personne étudiante choisie au hasard, $L$ désigne le port de
+    lunettes, $O$ la possession d'un portable et $S$ la satisfaction à l'égard des études.
+
+    On sait que $prob(L)=0.55$, $prob(O)=0.70$ et $prob(S)=0.75$.
+
+    + Quelle est la probabilité qu'elle ne porte pas de lunettes ?
+    + Peut-on déterminer la probabilité qu'elle porte des lunettes et soit satisfaite ?
+  ][
+    + $prob(L^c) = 1 - 0.55 = 0.45$.
+    + Les proportions marginales laissent $prob(L inter S)$ indéterminée.
+      Il faut de l'information sur leur recoupement.
+  ]
+
+  #question(corriges, [Lunettes, portable et satisfaction], espace: 145pt)[
+    #grid(
+      columns: (1.55fr, 1fr),
+      column-gutter: 18pt,
+      align: horizon,
+      [
+        En plus des proportions précédentes, on sait que
+        $prob(L inter O)=0.35$, $prob(L inter O inter S)=0.30$
+        et $prob(L inter O^c inter S^c)=0.05$.
+
+        Calculez $prob(L inter S)$, $prob(L^c inter S)$ et $prob(L union S)$.
+      ],
+      schema("lunettes-portable-satisfaction",
+        "Les 5 % sont dans L seul. L'intersection triple vaut 30 %. La zone bleue L et O comprend cette intersection.",
+        largeur: 175pt,
+      ),
+    )
+  ][
+    Les personnes qui portent des lunettes, sont satisfaites et n'ont
+    pas d'ordinateur portable représentent
+    $
+      prob(L inter O^c inter S)
+        = prob(L) - prob(L inter O) - prob(L inter O^c inter S^c)
+        = 0.55 - 0.35 - 0.05 = 0.15.
+    $
+    $
+      prob(L inter S) &= 0.30 + 0.15 = 0.45, \
+      prob(L^c inter S) &= 0.75 - 0.45 = 0.30, \
+      prob(L union S) &= 0.55 + 0.75 - 0.45 = 0.85.
+    $
+  ]
+
+  #question(corriges, [Lunettes, portable et satisfaction])[
+    Avec les mêmes données, peut-on déterminer la probabilité qu'une
+    personne soit satisfaite, sans lunettes et possède un portable ?
+
+    Posez $x = prob(L^c inter O inter S)$ et cherchez les valeurs possibles
+    en complétant les régions du diagramme.
+  ][
+    Les quatre régions dans $L$ totalisent $0.55$. On complète le diagramme
+    en calculant les probabilités des régions hors de $L$.
+    $
+      prob(L^c inter O inter S) &= x, \
+      prob(L^c inter O inter S^c) &= prob(O) - prob(L inter O) - x = 0.35 - x, \
+      prob(L^c inter O^c inter S) &= prob(S) - prob(L inter S) - x = 0.30 - x, \
+      prob(L^c inter O^c inter S^c) &= x - 0.20.
+    $
+    Leur non-négativité est équivalente à $0.20 <= x <= 0.30$.
+    Les données permettent toutes les valeurs de cet intervalle.
+  ]
 ]

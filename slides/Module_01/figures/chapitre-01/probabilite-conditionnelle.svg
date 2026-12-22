@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 126">
+  <defs>
+    <clipPath id="condition-b">
+      <circle cx="145" cy="65" r="42"/>
+    </clipPath>
+  </defs>
+  <rect x="4" y="4" width="232" height="118" rx="2" fill="#fff" stroke="#657a85" stroke-width="1.5"/>
+  <circle cx="95" cy="65" r="42" fill="none" stroke="#657a85" stroke-width="2" stroke-dasharray="4 3"/>
+  <circle cx="145" cy="65" r="42" fill="#dcecf5"/>
+  <circle cx="95" cy="65" r="42" fill="#9cbfd7" stroke="#2d4c5e" stroke-width="2" clip-path="url(#condition-b)"/>
+  <circle cx="145" cy="65" r="42" fill="none" stroke="#2d4c5e" stroke-width="2"/>
+  <text x="14" y="25" fill="#24313a" font-family="STIX Two Math" font-size="18">𝒰</text>
+  <g text-anchor="middle" fill="#24313a" font-family="Palatino" font-style="italic" font-size="20">
+    <text x="78" y="71">A</text>
+    <text x="162" y="71">B</text>
+  </g>
+</svg>
