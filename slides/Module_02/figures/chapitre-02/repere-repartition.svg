@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 410 200">
+  <path d="M43 37H384 M43 95H384" stroke="#aabdc7" stroke-width="1" stroke-dasharray="4 5"/>
+  <path d="M43 17V153H390 M43 17l-4 8m4-8 4 8 M390 153l-8-4m8 4-8 4"
+        fill="none" stroke="#2d4c5e" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M38 37h5 M38 95h5" stroke="#2d4c5e" stroke-width="1.4"/>
+  <g fill="#24313a" font-family="Libertinus Serif, serif" font-size="17">
+    <text x="30" y="42" text-anchor="end">1</text>
+    <text x="30" y="100" text-anchor="end">1/2</text>
+    <text x="30" y="159" text-anchor="end">0</text>
+    <text x="55" y="20" font-style="italic">F</text>
+    <text x="390" y="173" text-anchor="end">seuil</text>
+  </g>
+</svg>

@@ -1,0 +1,91 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 271">
+  <g fill="#fff" stroke="#dce3e7">
+    <rect x="1" y="1" width="638" height="122" rx="4"/>
+    <rect x="1" y="132" width="638" height="138" rx="4"/>
+  </g>
+
+  <!-- Même plage de valeurs et même bande [3, 4] pour les deux lois -->
+  <g fill="#e1f0f2">
+    <rect x="280" y="43" width="100" height="64"/>
+    <rect x="280" y="165" width="100" height="73"/>
+  </g>
+  <path d="M65 50H615 M65 173H615 M65 205.5H615"
+    fill="none" stroke="#d3dde3" stroke-width="1.2"/>
+  <path d="M330 43V107 M330 165V238"
+    fill="none" stroke="#728893" stroke-dasharray="4 4" stroke-width="1.4"/>
+
+  <!-- Loi uniforme du premier dé -->
+  <path d="M80 107V50 M180 107V50 M480 107V50 M580 107V50"
+    fill="none" stroke="#678695" stroke-width="2.4"/>
+  <path d="M280 107V50 M380 107V50" fill="none" stroke="#165b72" stroke-width="2.8"/>
+  <g fill="#678695">
+    <circle cx="80" cy="50" r="3.5"/>
+    <circle cx="180" cy="50" r="3.5"/>
+    <circle cx="480" cy="50" r="3.5"/>
+    <circle cx="580" cy="50" r="3.5"/>
+  </g>
+  <g fill="#165b72">
+    <circle cx="280" cy="50" r="3.7"/>
+    <circle cx="380" cy="50" r="3.7"/>
+  </g>
+
+  <!-- Pour chaque somme s, compter les suites de somme s puis diviser par 6^30. -->
+  <path d="M80 238V238 M83.33 238V238 M86.67 238V238 M90 238V238 M93.33 238V238 M96.67 238V238 M100 238V238
+             M103.33 238V238 M106.67 238V238 M110 238V238 M113.33 238V238 M116.67 238V238 M120 238V238 M123.33 238V238
+             M126.67 238V238 M130 238V238 M133.33 238V238 M136.67 238V238 M140 238V238 M143.33 238V238 M146.67 238V238
+             M150 238V238 M153.33 238V238 M156.67 238V238 M160 238V238 M163.33 238V238 M166.67 238V238 M170 238V238
+             M173.33 238V238 M176.67 238V238 M180 238V238 M183.33 238V238 M186.67 238V238 M190 238V238 M193.33 238V238
+             M196.67 238V238 M200 238V237.99 M203.33 238V237.99 M206.67 238V237.98 M210 238V237.97 M213.33 238V237.95 M216.67 238V237.92
+             M220 238V237.88 M223.33 238V237.83 M226.67 238V237.74 M230 238V237.63 M233.33 238V237.47 M236.67 238V237.26 M240 238V236.97
+             M243.33 238V236.59 M246.67 238V236.09 M250 238V235.45 M253.33 238V234.65 M256.67 238V233.64 M260 238V232.41 M263.33 238V230.91
+             M266.67 238V229.12 M270 238V227.01 M273.33 238V224.57 M276.67 238V221.78
+             M383.33 238V221.78 M386.67 238V224.57 M390 238V227.01 M393.33 238V229.12 M396.67 238V230.91 M400 238V232.41 M403.33 238V233.64
+             M406.67 238V234.65 M410 238V235.45 M413.33 238V236.09 M416.67 238V236.59 M420 238V236.97 M423.33 238V237.26 M426.67 238V237.47
+             M430 238V237.63 M433.33 238V237.74 M436.67 238V237.83 M440 238V237.88 M443.33 238V237.92 M446.67 238V237.95 M450 238V237.97
+             M453.33 238V237.98 M456.67 238V237.99 M460 238V237.99 M463.33 238V238 M466.67 238V238 M470 238V238 M473.33 238V238
+             M476.67 238V238 M480 238V238 M483.33 238V238 M486.67 238V238 M490 238V238 M493.33 238V238 M496.67 238V238
+             M500 238V238 M503.33 238V238 M506.67 238V238 M510 238V238 M513.33 238V238 M516.67 238V238 M520 238V238
+             M523.33 238V238 M526.67 238V238 M530 238V238 M533.33 238V238 M536.67 238V238 M540 238V238 M543.33 238V238
+             M546.67 238V238 M550 238V238 M553.33 238V238 M556.67 238V238 M560 238V238 M563.33 238V238 M566.67 238V238
+             M570 238V238 M573.33 238V238 M576.67 238V238 M580 238V238"
+    fill="none" stroke="#678695" stroke-width="1.65"/>
+  <path d="M280 238V218.64 M283.33 238V215.17 M286.67 238V211.39 M290 238V207.34 M293.33 238V203.08 M296.67 238V198.69 M300 238V194.24
+             M303.33 238V189.85 M306.67 238V185.62 M310 238V181.65 M313.33 238V178.07 M316.67 238V174.97 M320 238V172.45 M323.33 238V170.59
+             M326.67 238V169.45 M330 238V169.06 M333.33 238V169.45 M336.67 238V170.59 M340 238V172.45 M343.33 238V174.97 M346.67 238V178.07
+             M350 238V181.65 M353.33 238V185.62 M356.67 238V189.85 M360 238V194.24 M363.33 238V198.69 M366.67 238V203.08 M370 238V207.34
+             M373.33 238V211.39 M376.67 238V215.17 M380 238V218.64"
+    fill="none" stroke="#165b72" stroke-width="1.8"/>
+
+  <g fill="none" stroke="#465760" stroke-width="1.3">
+    <path d="M65 43V107H615 M59 50H65 M59 107H65 M80 107v5 M180 107v5 M280 107v5 M380 107v5 M480 107v5 M580 107v5"/>
+    <path d="M65 165V238H615 M59 173H65 M59 205.5H65 M59 238H65
+             M80 238v5 M180 238v5 M280 238v5 M380 238v5 M480 238v5 M580 238v5 M330 238v5"/>
+  </g>
+  <g fill="#24313a" font-family="Helvetica, Arial, sans-serif">
+    <text x="64" y="26" font-size="18" font-weight="bold">Résultat du premier dé X₁</text>
+    <text x="64" y="157" font-size="18" font-weight="bold">Moyenne des 30 dés X₂</text>
+    <g text-anchor="end" font-size="16" fill="#165b72">
+      <text x="615" y="26">1/3 de probabilité entre 3 et 4</text>
+      <text x="615" y="157">Environ 90 % de probabilité entre 3 et 4</text>
+    </g>
+    <g text-anchor="end" font-size="15">
+      <text x="54" y="55">1/6</text>
+      <text x="54" y="112">0</text>
+      <text x="54" y="178">0.04</text>
+      <text x="54" y="210.5">0.02</text>
+      <text x="54" y="243">0</text>
+    </g>
+    <g text-anchor="middle" font-size="15">
+      <text x="80" y="258">1</text>
+      <text x="180" y="258">2</text>
+      <text x="280" y="258">3</text>
+      <text x="380" y="258">4</text>
+      <text x="480" y="258">5</text>
+      <text x="580" y="258">6</text>
+      <text x="330" y="258" fill="#165b72">3.5</text>
+    </g>
+    <text x="620" y="258" font-size="16" font-style="italic">x</text>
+    <text transform="translate(17 75) rotate(-90)" text-anchor="middle" font-size="13">Probabilité</text>
+    <text transform="translate(17 202) rotate(-90)" text-anchor="middle" font-size="13">Probabilité</text>
+  </g>
+</svg>
