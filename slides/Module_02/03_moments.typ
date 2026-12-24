@@ -98,21 +98,20 @@
 
   #page([Définitions · Variance et écart-type])[
     Soit $X$ telle que $expect(X^2) < oo$ et posons $mu = expect(X)$.
-    La *variance* est la moyenne théorique des écarts au carré.
+    La *variance* est la moyenne théorique des écarts au carré :
     $ Var(X) = expect((X-mu)^2). $
 
     #grid(
       columns: (1fr, 1fr),
       column-gutter: 22pt,
-      [
-        *Cas discret*
-        $ Var(X) = sum_(x in D) (x-mu)^2 p_X\(x\). $
-      ],
-      [
-        *Cas à densité*
-        $ Var(X) = integral_(-oo)^oo (x-mu)^2 f_X\(x\) thin dif x. $
-      ],
+      [*Cas discret*],
+      [*Cas à densité*],
     )
+    $
+      Var(X) = sum_(x in D) (x-mu)^2 p_X\(x\).
+      quad quad quad
+      Var(X) = integral_(-oo)^oo (x-mu)^2 f_X\(x\) thin dif x.
+    $
 
     L'*écart-type* $sigma = sqrt(Var(X))$ est exprimé dans la même
     unité que $X$. L'unité de la variance est élevée au carré.

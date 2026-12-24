@@ -55,7 +55,7 @@
 
   #page([Définition · Fonction de répartition])[
     Pour toute variable aléatoire $X$, la *fonction de répartition*
-    $F_X : bb(R) arrow.r [0, 1]$ donne la probabilité cumulée au seuil $x$.
+    $F_X : bb(R) arrow.r [0, 1]$ donne la probabilité cumulée au seuil $x$ :
     $ F_X\(x\) = prob(X <= x), quad x in bb(R). $
 
     La valeur au seuil est incluse dans l'événement.
@@ -64,8 +64,7 @@
   #question(corriges, [Fonction de répartition du résultat au dé])[
     Soit $X$ le numéro obtenu au lancer d'un dé équilibré à six faces.
 
-    Calculez $F_X\(3\)$. Identifiez les issues qui appartiennent à
-    l'événement ${X <= 3}$.
+    Identifiez les issues qui appartiennent à l'événement ${X <= 3}$. Calculez $F_X\(3\)$. 
   ][
     Les issues sont 1, 2 et 3. Elles sont disjointes et chacune a une
     probabilité de $1/6$.
@@ -147,9 +146,9 @@
     )
   ]
 
-  #page([Théorème · Caractérisation d'une fonction de répartition])[
+  #page([Propriété · Caractérisation d'une fonction de répartition])[
     Une fonction $F : bb(R) arrow.r bb(R)$ est la fonction de répartition
-    d'une variable aléatoire si et seulement si elle satisfait les conditions suivantes.
+    d'une variable aléatoire si et seulement si elle satisfait les conditions suivantes :
 
     + $0 <= F(x) <= 1$ pour tout réel $x$.
     + $F$ est non décroissante.

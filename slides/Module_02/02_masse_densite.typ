@@ -8,14 +8,14 @@
     Une variable aléatoire $X$ est *discrète* s'il existe un ensemble
     $D subset.eq bb(R)$ fini ou dénombrable tel que $prob(X in D) = 1$.
 
-    Sa *fonction de masse* donne la probabilité de chaque valeur.
+    Sa *fonction de masse* donne la probabilité de chaque valeur :
     $
       p_X : bb(R) arrow.r [0, 1], quad p_X\(x\) = prob(X = x),
       quad sum_(d in D) p_X\(d\) = 1.
     $
 
     La masse est nulle en dehors de $D$. Pour obtenir la fonction de
-    répartition, on cumule les masses jusqu'au seuil.
+    répartition, on cumule les masses jusqu'au seuil :
     $ F_X\(x\) = sum_(d in D, d <= x) p_X\(d\). $
   ]
 
@@ -53,7 +53,7 @@
     On lance un dé équilibré. Le score $W$ vaut 10 pour une face paire,
     20 pour la face 3 ou 5 et 30 pour la face 1.
 
-    Déterminez $p_W$. Regroupez les faces qui donnent le même score.
+    Déterminez $p_W$.
   ][
     #tableau(
       columns: 3,
@@ -101,10 +101,10 @@
   #page([Définition · Variable aléatoire à densité])[
     Soit $X$ de fonction de répartition $F_X$. On dit que $X$ est
     *à densité* s'il existe une fonction $f_X$, intégrable et non
-    négative sur $bb(R)$, vérifiant pour tout réel $x$
+    négative sur $bb(R)$, vérifiant pour tout réel $x$,
     $ F_X\(x\) = integral_(-oo)^x f_X\(t\) thin dif t. $
 
-    La fonction $f_X$ est la densité de $X$. Son aire totale vaut 1 et
+    La fonction $f_X$ est la *densité* de $X$. Son aire totale vaut 1 et
     $F_X$ est continue.
 
     En tout point où $f_X$ est continue, $F_X$ est dérivable et
