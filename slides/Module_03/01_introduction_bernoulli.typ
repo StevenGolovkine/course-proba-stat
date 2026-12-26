@@ -1,92 +1,127 @@
-#import "../theme.typ": *
-#let contenu(notes: false) = [
-// PDF d’origine, p. 1
-#title-slide()
+#import "../theme.typ": divider
+#import "diapositives.typ": page, prob, expect, Var, question
 
-// PDF d’origine, p. 2
-#divider[Introduction]
+#let contenu(corriges: false) = [
+  #page([Que compte-t-on ?])[
+    On lance une pièce. On appelle *succès* l'issue qui nous intéresse,
+    ici pile, et *échec* l'autre issue. Comparons deux expériences.
 
-// PDF d’origine, p. 3
-#course-page([Contexte])[
-Il existe plusieurs lois discrètes bien connues, ayant même des noms pour les identifier, et pour lesquelles on connaît bien le comportement et les caractéristiques.
+    #grid(
+      columns: (1fr, 1fr),
+      column-gutter: 28pt,
+      [
+        *Dix lancers*
 
-Plusieurs de ces lois sont reliées au résultats d'expériences aléatoires simples, par exemple une expérience qui peut résulter en un succès ou un échec. \ Ex. On lance une pièce de monnaie. On déclare un succès si pile et échec si face.
+        Combien de piles obtient-on ? Le nombre de lancers est fixé.
+      ],
+      [
+        *Jusqu'au premier succès*
 
-On verra cinq de ces lois dans le cours.
-]
-#if notes [
-#teacher-note([Contexte])[
-#strong[PDF d'origine, p.~3]
+        Combien de lancers faut-il pour obtenir pile ? Le nombre de
+        succès à atteindre est fixé.
+      ],
+    )
 
-Bernoulli, binomiale, géométrique, binomiale négative (Pascal), Poisson. Le passage « succès ou un échec » est surligné.
-]
-]
+    La variable aléatoire choisie détermine la question à laquelle
+    répond la loi. Sa fonction de masse donne la probabilité de chaque valeur.
+  ]
 
-// PDF d’origine, p. 4
-#course-page([Quelques résultats utiles pour les preuves])[
-- #strong[Théorème du binôme (rappel) :] $ sum_(i = 0)^n binom(n, i) x^i y^(n - i) =\(x + y\)^n $
+  #page([Rappels · Trois identités utiles])[
+    #set par(spacing: 0.5em)
+    Pour tout entier $n >= 0$ et tous réels $x$ et $y$, le théorème du binôme donne
+    $ (x+y)^n = sum_(k=0)^n binom(n,k) x^k y^(n-k). $
+    #v(1em)
+    Pour $r$ réel, les sommes géométriques vérifient les identités suivantes.
+    $
+      sum_(k=0)^n r^k = frac(1-r^(n+1),1-r) quad "si" r != 1,
+      quad sum_(k=0)^oo r^k = frac(1,1-r) quad "si" abs(r) < 1.
+    $
+    Si $r=1$, la somme finie vaut $n+1$.
+    #v(1em)
+    Pour tout réel $x$, on a aussi
+    $ e^x = sum_(k=0)^oo frac(x^k,k!). $
+  ]
 
-- #strong[Séries géométriques :] $ sum_(i = 0)^n p^i = frac(1 - p^(n + 1), 1 - p) #h(2em) sum_(i = 0)^oo p^i = 1 + p + p^2 + dots.h.c = frac(1, 1 - p) quad upright("si ")\|p\|< 1 $
+  #page([Indépendance de deux variables discrètes])[
+    Deux variables discrètes $X$ et $Y$ sont *indépendantes* si
+    l'observation de $X$ ne change pas la loi de $Y$.
 
-- #strong[Expansion de $e^x$ :] $ e^x = 1 + x + frac(x^2, 2 !) + frac(3^3, 3 !) + dots.h.c = sum_(i = 0)^oo frac(x^i, i !) $
-]
-#if notes [
-#teacher-note([Quelques résultats utiles pour les preuves])[
-#strong[PDF d'origine, p.~4]
+    Pour tout $x$ tel que $prob(X=x)>0$ et pour tout $y$,
+    $ prob(Y=y divides X=x) = prob(Y=y). $
 
-Le numérateur imprimé $3^3$ est entouré. Une flèche rouge porte l'indication « $x^3$ ! ».
-]
-]
+    On note $X perp Y$. On peut aussi vérifier cette propriété en
+    échangeant les rôles de $X$ et de $Y$.
+  ]
 
-// PDF d’origine, p. 5
-#course-page([Un concept important - v.a. indépendantes])[
-Dans ce module et le suivant, on parlera à quelques reprises de #strong[variables aléatoires indépendantes]. Ce concept sera formellement défini plus tard.
+  #question(corriges, [Indépendance d'un dé et d'une pièce])[
+    On lance un dé équilibré à six faces et une pièce équilibrée.
+    Les douze couples de résultats sont équiprobables.
 
-Pour l'instant, on se limite à cette définition : #strong[deux variables aléatoires sont indépendantes si connaître la valeur de l'une des variables aléatoires ne nous renseigne en rien sur la valeur de la deuxième variable aléatoire.] \ Si $X$ et $Y$ sont indépendants, nous notons $X perp Y$. \ Une propriété utile qui découle de l'indépendance de $X$ et $Y$ est $"V"\(X + Y\)= "V"\(X\)+ "V"\(Y\)$.
+    Soit $X$ le numéro du dé et $Y$ l'indicateur de l'obtention de face.
+    La loi de $Y$ dépend-elle du numéro obtenu au dé ?
+  ][
+    Pour chaque numéro $x$, deux couples donnent $X=x$. Un seul donne
+    face et l'autre donne pile. Pour $y=0$ ou $y=1$,
+    $ prob(Y=y divides X=x) = frac(1/12,2/12) = 1/2 = prob(Y=y). $
 
-#strong[Exemple]
+    La loi de $Y$ est la même pour les six valeurs de $X$. Les deux
+    variables sont donc indépendantes.
+  ]
 
-Je lance un dé et une pièce de monnaie. Soit $X$ qui est le résultat du dé et $Y$ qui prend la valeur 0 si la pièce de monnaie tombe sur «pile» ou 1 si la pièce de monnaie tombe sur «face». Alors, $X$ et $Y$ sont des variables aléatoires indépendantes, car le résultat du dé n'a aucune influence sur le résultat de la pièce de monnaie, et vice-versa.
-]
-#if notes [
-#teacher-note([Un concept important - v.a. indépendantes])[
-#strong[PDF d'origine, p.~5]
+  #page([Propriétés · Espérance et variance d'une somme])[
+    Soit $S = X_1 + dots.h.c + X_n$.
 
-À la suite de la formule sur les variances : $"V"\[X_1 + dots.h.c + X_n\]= sum_i "V"\[X_i\]$.
+    Si les espérances sont finies, la linéarité donne
+    $ expect(S) = sum_(i=1)^n expect(X_i). $
+    Cette égalité vaut aussi pour des variables dépendantes.
 
-Encadré : $"E"\[X_1 + dots.h.c + X_n\]= sum_i "E"\[X_i\]$. « Toujours ! »
-]
-]
+    Si les variances sont finies et que les variables sont indépendantes
+    deux à deux, alors
+    $ Var(S) = sum_(i=1)^n Var(X_i). $
+  ]
 
-// PDF d’origine, p. 6
-#divider[Loi de Bernoulli]
+  #divider[Loi de Bernoulli]
 
-// PDF d’origine, p. 7
-#course-page([Loi de Bernoulli])[
-Soit $X$ une variable aléatoire, telle que $X = 1$ si l'expérience est un succès et $X = 0$ si l'expérience est un échec. Nous associons une probabilité $p$ au succès et $1 - p$ à l'échec.
+  #page([Définition · Loi de Bernoulli])[
+    Un seul essai donne un succès avec probabilité $p in [0,1]$ et un
+    échec avec probabilité $q = 1-p$.
 
-On dit que $X$ suit une loi de Bernoulli avec probabilité $p$, ce qu'on dénote $ X tilde.op "Bernoulli"\(p\). $ La fonction de probabilité (aussi appelée fonction de masse, ou fonction de masse de probabilité) de la loi de Bernoulli$\(p\)$ est $ p\(x\)= cases(delim: "{", p\, & x = 1, 1 - p\, & x = 0, 0\, & upright("sinon.")) $
-]
-#if notes [
-#teacher-note([Loi de Bernoulli])[
-#strong[PDF d'origine, p.~7]
+    L'indicateur $X$ vaut 1 en cas de succès et 0 en cas d'échec.
+    Il suit la *loi de Bernoulli* de paramètre $p$.
+    $ X tilde.op "Bernoulli"\(p\). $
 
-$1 - p$ : « souvent noté $q$ ». $"P"\(X = x\)= p\(x\)$ et $bb(R)_X = { 0\,1 }$.
-]
-]
+    Sa fonction de masse est
+    $
+      p_X\(x\) = prob(X=x) = cases(
+        1-p & "si " x=0,
+        p & "si " x=1,
+        0 & "sinon",
+      ).
+    $
+  ]
 
-// PDF d’origine, p. 8
-#course-page([Loi de Bernoulli])[
-#strong[Espérance :]
+  #page([Propriété · Moments de la loi de Bernoulli])[
+    Si $X tilde.op "Bernoulli"\(p\)$, avec $0 <= p <= 1$, alors
+    $ expect(X) = p, quad Var(X) = p(1-p). $
 
-#strong[Variance :]
-]
-#if notes [
-#teacher-note([Loi de Bernoulli])[
-#strong[PDF d'origine, p.~8]
+    L'espérance est la moyenne pondérée des deux valeurs.
+    $ expect(X) = 0 times (1-p) + 1 times p = p. $
 
-$ "E"\[X\]= sum_(x in bb(R)_X) x thin p\(x\)= 0 dot.op\(1 - p\)+ 1 dot.op p = p . $ $ "V"\[X\]= sum_(x in bb(R)_X)\(x - mu\)^2p\(x\)= "E"\[X^2\]- "E"\[X\]^2. $ $ "E"\[X^2\]= sum_(x in bb(R)_X) x^2 p\(x\)= 0^2\(1 - p\)+ 1^2 p = p . $ $"V"\[X\]= p - p^2 = p\(1 - p\)$ (souvent $p q$).
-]
-]
+    Comme $0^2 = 0$ et $1^2 = 1$, on a $X^2 = X$. Ainsi,
+    $ Var(X) = expect(X^2) - [expect(X)]^2 = p - p^2 = p(1-p). $
+  ]
 
+  #question(corriges, [Obtenir un 6 lors d'un lancer de dé])[
+    On lance un dé équilibré à six faces. On pose $X=1$ si on obtient
+    6 et $X=0$ sinon.
+
+    + Quelle est la loi de $X$ ?
+    + Que valent son espérance et sa variance ?
+  ][
+    Une face sur six donne un succès. On a donc
+    $ X tilde.op "Bernoulli"\(1/6\), quad prob(X=0) = 5/6. $
+
+    Les moments de la loi de Bernoulli donnent
+    $ expect(X) = 1/6, quad Var(X) = 1/6 times 5/6 = 5/36. $
+  ]
 ]

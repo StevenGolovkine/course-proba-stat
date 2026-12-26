@@ -1,110 +1,103 @@
-#import "../theme.typ": *
-#let contenu(notes: false) = [
-// PDF d’origine, p. 9
-#divider[Loi binomiale]
+#import "../theme.typ": divider
+#import "diapositives.typ": page, prob, expect, Var, question, schema
 
-// PDF d’origine, p. 10
-#course-page([Loi binomiale])[
-On suppose $Y_1\,dots.h\,Y_n$ des variables aléatoires indépendantes de même loi Bernoulli, i.e. $Y_i tilde.op "Bernoulli"\(p\)$, pour tout $i = 1\,dots.h\,n$.
+#let contenu(corriges: false) = [
+  #divider[Loi binomiale]
 
-On définit la variable aléatoire $X$ comme étant le nombre total de succès parmi $Y_1\,dots.h\,Y_n$. On peut écrire $ X = sum_(i = 1)^n Y_i $ On dit que $X$ suit une loi binomiale avec paramètres $n$ et $p$, ce qu'on dénote $ X tilde.op "Binomiale"\(n\,p\). $
-]
-#if notes [
-#teacher-note([Loi binomiale])[
-#strong[PDF d'origine, p.~10]
+  #page([Définition · Loi binomiale])[
+    On fixe un entier $n >= 1$. On réalise $n$ essais indépendants ayant
+    tous la même probabilité de succès $p in [0,1]$.
 
-$Y_1\,dots.h\,Y_n arrow.r 0\,0\,1\,0\,1\,1\,dots.h$. Exemple : $\(0\,0\,1\,0\,1\,1\)arrow.r X = 3$. Notation : $X tilde.op upright(B I N)\(n\,p\)$.
-]
-]
+    Pour chaque essai $i$, l'indicateur $Y_i$ du succès suit une loi de
+    Bernoulli de paramètre $p$. Le *nombre de succès* $X$ suit une *loi binomiale*.
+    $ X = sum_(i=1)^n Y_i, quad X tilde.op "Binomiale"\(n,p\). $
 
-// PDF d’origine, p. 11
-#course-page([Loi binomiale])[
-On veut $p\(x\)= "P"\(X = x\)= "P"\(upright("observer ") x upright(" succès")\)$.
+    Par exemple, la suite $(0,0,1,0,1,1)$ donne trois succès en six essais.
+  ]
 
-Nous cherchons la probabilité d'avoir $x$ succès, et donc $n - x$ échecs. Puisque les essais sont indépendants, la probabilité de chacun des résultats avec $x$ succès et $n - x$ échec est $ p^x\(1 - p\)^(n - x) $ Il faut prendre en compte le nombre de façons d'avoir $x$ succès parmi $n$ essais. $ binom(n, x) $ Donc, si $X tilde.op "Binomiale"\(n\,p\)$, alors $ p\(x\)= cases(delim: "{", binom(n, x) p^x\(1 - p\)^(n - x)\, & x = 0\,1\,dots.h\,n\,, 0\, & upright("sinon.")) $
-]
-#if notes [
-#teacher-note([Loi binomiale])[
-#strong[PDF d'origine, p.~11]
+  #page([Propriété · Fonction de masse binomiale])[
+    Soit $X tilde.op "Binomiale"\(n,p\)$, avec $0 < p < 1$ et $q = 1-p$.
+    Pour $k = 0,1,dots.h,n$,
+    $ prob(X=k) = binom(n,k) p^k q^(n-k). $
 
-$bb(R)_X = { 0\,1\,2\,dots.h\,n }$. Les deux suites $\(0\,0\,1\,0\,1\)$ et $\(1\,1\,0\,0\,0\)$ donnent toutes deux $X = 2$. \ Ex. : $"P"\(0\,0\,1\,0\,1\)=\(1 - p\)^3p^2$.   $binom(n, x) = frac(n !, x !\(n - x\)!)$.
-]
-]
+    La masse est nulle ailleurs. Si $p=0$, on a $X=0$ avec probabilité 1.
+    Si $p=1$, on a $X=n$ avec probabilité 1.
 
-// PDF d’origine, p. 12
-#course-page([Loi binomiale])[
-Vérifiez que $p\(x\)$ donnée plus haut est bien une fonction de probabilité.
-]
-#if notes [
-#teacher-note([Loi binomiale])[
-#strong[PDF d'origine, p.~12]
+    Le coefficient $binom(n,k)$ compte les choix des $k$ positions des succès.
+    Chaque suite a la même probabilité $p^k q^(n-k)$.
 
-On veut $p\(x\)gt.eq 0$ pour tout $x$ et $sum_(x in bb(R)_X) p\(x\)= 1$. \ $p\(x\)gt.eq 0$ car $binom(n, x) > 0$ et $0 lt.eq p lt.eq 1$. $ sum_(x = 0)^n p\(x\) & = sum_(x = 0)^n binom(n, x) p^x\(1 - p\)^(n - x)\
- & =\(p +\(1 - p\)\)^n= 1^n = 1 . $ Par le théorème du binôme avec $x = p$ et $y = 1 - p$.
-]
-]
+    Le théorème du binôme donne $sum_(k=0)^n prob(X=k)=(p+q)^n=1$.
+  ]
 
-// PDF d’origine, p. 13
-#course-page([Loi binomiale])[
-#illustration(image("figures/figure-01.svg"), w: 95%, h: 235pt) Dans tous les cas :
+  #question(corriges, [Deux succès en cinq lancers])[
+    On lance cinq fois un dé équilibré à six faces, de façon indépendante.
+    On code l'obtention d'un 6 par 1 et les autres résultats par 0.
 
-- Les valeurs possibles sont $0\,1\,2\,dots.h\,n$.
+    + Quelle est la probabilité de la suite $(0,0,1,0,1)$ ?
+    + Quelle est la probabilité d'obtenir exactement deux succès ?
+  ][
+    + Seuls les lancers 3 et 5 doivent donner un 6. L'indépendance donne
+      $ (5/6)^2 times 1/6 times 5/6 times 1/6 = (1/6)^2 (5/6)^3. $
+    + Pour $X tilde.op "Binomiale"\(5,1/6\)$, il y a $binom(5,2)=10$
+      suites équiprobables, dont $(1,1,0,0,0)$ et $(0,0,1,0,1)$.
+      $ prob(X=2) = 10 (1/6)^2 (5/6)^3 approx 0.161. $
+  ]
 
-- La valeur de $x$ avec la plus grande probabilité est $n p$ (arrondi à l'entier le plus près).
+  #page([Propriété · Modes de la loi binomiale])[
+    Un *mode* est une valeur où la fonction de masse atteint son maximum.
+    Soit $X tilde.op "Binomiale"\(n,p\)$ avec $0<p<1$.
 
-- La fonction de probabilité croit jusqu'à $x = n p$ puis décroit par la suite.
-]
-#if notes [
-#teacher-note([Loi binomiale])[
-#strong[PDF d'origine, p.~13]
+    - Si $(n+1)p$ n'est pas entier, le seul mode est $floor((n+1)p)$.
+    - Si $(n+1)p$ est un entier $m$, les deux modes sont $m-1$ et $m$.
 
-Premier graphique : « Mode : $n p = 5$ », « symétrique si $p = 0\,5$ ». Second graphique : « $n p = 8$ ». Les flèches pointent les bâtons de hauteur maximale.
-]
-]
+    Pour $k=0,dots.h,n-1$, le rapport des masses successives vaut
+    $ frac(p_X\(k+1\),p_X\(k\)) = frac(n-k,k+1) frac(p,1-p). $
+    Il dépasse 1 si $k+1 < (n+1)p$, vaut 1 en cas d'égalité et est
+    inférieur à 1 si $k+1 > (n+1)p$.
+  ]
 
-// PDF d’origine, p. 14
-#course-page([Loi binomiale])[
-Si $X tilde.op "Binomiale"\(n\,p\)$, alors $ "E"\(X\) & = sum_x x p\(x\)= sum_(x = 0)^n x binom(n, x) p^x\(1 - p\)^(n - x)\
- & = sum_(x = 1)^n x frac(n !, x !\(n - x\)!) p^x\(1 - p\)^(n - x)\
- & = n p sum_(x = 1)^n frac(\(n - 1\)!, \(x - 1\)!\(n - x\)!) p^(x - 1)\(1 - p\)^(n - x)\
- & = n p sum_(y = 0)^(n - 1) frac(\(n - 1\)!, y !\(n - 1 - y\)!) p^y\(1 - p\)^(n - y - 1)quad upright("en posant ") y = x - 1\
- & = n p $
-]
-#if notes [
-#teacher-note([Loi binomiale])[
-#strong[PDF d'origine, p.~14]
+  #page([Lire les modes sur deux lois binomiales])[
+    #schema("modes-loi-binomiale",
+      "Sur les mêmes échelles, le bâton le plus haut est en 5 pour p = 0.5 et en 8 pour p = 0.8.",
+    )
+    Pour $n=10$, la loi est symétrique autour de 5 si $p=0.5$.
+    Si $p=0.8$, le mode est 8.
+  ]
 
-« $x = 0$ : terme nul. » Autre méthode : $X = Y_1 + dots.h.c + Y_n$. Par linéarité de $"E"$, $"E"\[X\]= "E"\[Y_1\]+ dots.h.c + "E"\[Y_n\]= p + dots.h.c + p = n p$. \ Dernière égalité de la preuve imprimée : « Pourquoi ? (Prochaine diapo) ».
-]
-]
+  #question(corriges, [Deux modes voisins], type: [À développer])[
+    Pour dix essais, choisissez $p$ de façon à obtenir deux modes.
+    Justifiez votre choix en comparant les deux masses maximales.
+  ][
+    Il faut que $11p$ soit un entier entre 1 et 10. Par exemple,
+    $p=5/11$ donne $11p=5$ et les modes 4 et 5.
+    $ frac(p_X\(5\),p_X\(4\)) = frac(10-4,5) frac(5/11,6/11) = 1. $
+    Les masses augmentent avant 4 et diminuent après 5.
+  ]
 
-// PDF d’origine, p. 15
-#course-page([Loi binomiale])[
-D'où vient la simplification qui nous permet de passer de l'avant-dernière ligne à la dernière?
-]
-#if notes [
-#teacher-note([Loi binomiale])[
-#strong[PDF d'origine, p.~15]
+  #page([Propriété · Moments de la loi binomiale])[
+    Si $X tilde.op "Binomiale"\(n,p\)$, alors
+    $ expect(X) = n p, quad Var(X) = n p(1-p). $
 
-$frac(\(n - 1\)!, y !\(n - 1 - y\)!) = binom(n - 1, y)$. Même forme que la binomiale, avec $n - 1$. $ sum_(y = 0)^(n - 1) binom(n - 1, y) p^y\(1 - p\)^(n - 1 - y)=\(p +\(1 - p\)\)^(n - 1)= 1^(n - 1) = 1 . $ Par le théorème du binôme (avec $n - 1$ au lieu de $n$). Ou : c'est la somme de tous les $p\(y\)$ d'une $upright(B I N)\(n - 1\,p\)$, qui vaut 1. Donc $"E"\(X\)= n p dot.op 1 = n p$.
-]
-]
+    Chaque indicateur $Y_i$ de succès a pour espérance $p$ et pour
+    variance $p(1-p)$. Par linéarité,
+    $ expect(X) = sum_(i=1)^n expect(Y_i) = n p. $
 
-// PDF d’origine, p. 16
-#course-page([Variance])[
-On peut calculer $"V"\(X\)$ de façon similaire à $"E"\(X\)$.
+    L'indépendance des essais permet d'additionner les variances.
+    $ Var(X) = sum_(i=1)^n Var(Y_i) = n p(1-p). $
+  ]
 
-Plus simplement : #strong[Si $X tilde.op "Binomiale"\(n\,p\)$ alors on peut écrire] $ X = Y_1\,+ dots.h + Y_n $ #strong[où les $Y_i$ sont des variables aléatoires de loi Bernoulli(p) indépendantes.] $ "V"\(X\) & = "V" (sum_(i = 1)^n Y_i)\
- & = sum_(i = 1)^n "V"\(Y_i\)quad upright("car ") Y_i perp Y_j\,med i eq.not j\
- & = sum_(i = 1)^n p\(1 - p\)quad upright("car ") Y_i tilde.op "Bernoulli"\(p\)med forall p\
- & = n p\(1 - p\) $
-]
-#if notes [
-#teacher-note([Variance])[
-#strong[PDF d'origine, p.~16]
+  #question(corriges, [Nombre de 6 en cinq lancers])[
+    On lance un dé équilibré cinq fois, de façon indépendante.
+    Soit $X$ le nombre de 6 obtenus.
 
-La virgule après $Y_1$ est barrée. Le $forall p$ est entouré et porte l'annotation rouge « $forall i$ ». À côté du calcul : « car $"V"\(Y_i\)= p\(1 - p\)$ (voir Bernoulli) ». Le résultat $n p\(1 - p\)$ est surligné.
-]
-]
+    + Quelle est la loi de $X$ ?
+    + Calculez son espérance et sa variance. Interprétez l'espérance.
+  ][
+    Chaque lancer donne un 6 avec probabilité $1/6$. On compte les succès
+    en cinq essais indépendants, donc $X tilde.op "Binomiale"\(5,1/6\)$.
+    $ expect(X) = 5 times 1/6 = 5/6, quad Var(X) = 5 times 1/6 times 5/6 = 25/36. $
 
+    Si on répète les séries de cinq lancers, le nombre moyen de 6 par
+    série se rapproche de $5/6$.
+  ]
 ]

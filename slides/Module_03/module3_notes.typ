@@ -1,2 +1,2 @@
 #import "cours.typ": cours
-#cours(notes: true)
+#cours(corriges: true)

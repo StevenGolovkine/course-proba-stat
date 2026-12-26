@@ -1,173 +1,213 @@
-#import "../theme.typ": *
-#let contenu(notes: false) = [
-// PDF d’origine, p. 17
-#divider[Loi géométrique]
+#import "../theme.typ": divider
+#import "diapositives.typ": page, prob, expect, Var, question, schema
 
-// PDF d’origine, p. 18
-#course-page([Loi géométrique])[
-On suppose
+#let contenu(corriges: false) = [
+  #divider[Loi géométrique]
 
-- une suite d'essais #strong[indépendants]\;
+  #page([Définition · Loi géométrique])[
+    On répète des essais indépendants, chacun avec la même probabilité
+    de succès $p in (0,1]$. On s'arrête au premier succès.
 
-- chaque essai résulte en un succès ou un échec;
+    Le nombre $X$ d'essais effectués, *succès inclus*, suit la *loi
+    géométrique* de paramètre $p$.
+    $ X tilde.op "Géométrique"\(p\). $
 
-- la probabilité de succès #strong[à chaque essai] est $p$\;
+    La suite $(0,0,0,1)$ donne $X=4$. Si $p=1$, le premier essai
+    réussit avec certitude et $X=1$.
+  ]
 
-- on arrête l'expérience lorsqu'on obtient #strong[un premier succès].
+  #page([Propriété · Masse et probabilités d'attente])[
+    Soit $X tilde.op "Géométrique"\(p\)$, avec $0<p<1$ et $q=1-p$.
 
-Soit $X$, le #strong[nombre total d'essais nécessaires] pour obtenir ce premier succès.
+    Pour tout entier $k >= 1$, le premier succès au rang $k$ exige
+    $k-1$ échecs suivis d'un succès.
+    $ prob(X=k) = q^(k-1) p. $
+    La masse est nulle ailleurs et $sum_(k=1)^oo q^(k-1)p = p/(1-q) = 1$.
 
-On dit que $X$ suit une loi géométrique avec probabilité de succès $p$, ce qu'on dénote $ X tilde.op upright(G acute(e) o m acute(e) t r i q u e)\(p\). $
-]
-#if notes [
-#teacher-note([Loi géométrique])[
-#strong[PDF d'origine, p.~18]
+    Pour tout entier $k >= 0$, attendre plus de $k$ essais signifie
+    que les $k$ premiers essais ont échoué.
+    $ prob(X>k) = q^k, quad prob(X<=k) = 1-q^k. $
+  ]
 
-$X tilde.op upright(G acute(E) O)\(p\)$. Exemple : $\(0\,0\,0\,1\)arrow.r X = 4$.
-]
-]
+  #page([Loi géométrique · Effet de la probabilité de succès])[
+    #schema("masses-loi-geometrique",
+      "Masses aux rangs 1 à 15 sur les mêmes échelles. La décroissance est plus rapide pour p = 0.5 que pour p = 0.1.",
+    )
+    La première masse vaut $p$. À chaque rang, on multiplie la masse
+    précédente par $1-p$. Pour $p=0.5$, elle est divisée par deux.
+    Pour $p=0.1$, elle conserve 90 % de sa valeur.
+  ]
 
-// PDF d’origine, p. 19
-#course-page([Loi géométrique])[
-Si $X tilde.op upright(G acute(e) o m acute(e) t r i q u e)\(p\)$, $ p\(x\)= "P"\(X = x\)= "P"\(x - 1 upright(" échecs suivis de 1 succès")\) $ Donc, $ p\(x\)= cases(delim: "{", \(1 - p\)^(x - 1)p\, & x = 1\,2\,dots.h, 0\, & upright("sinon.")) $
-]
-#if notes [
-#teacher-note([Loi géométrique])[
-#strong[PDF d'origine, p.~19]
+  #page([Propriété · Moments de la loi géométrique])[
+    Si $X tilde.op "Géométrique"\(p\)$, avec $0<p<=1$, alors
+    $ expect(X) = 1/p, quad Var(X) = frac(1-p,p^2). $
 
-La suite $\(0\,0\,0\,dots.h\,0\,1\)$ contient $x - 1$ échecs suivis d'un succès. Par indépendance, la probabilité est $\(1 - p\)\(1 - p\)dots.h.c\(1 - p\)p$. $bb(R)_X = { 1\,2\,3\,dots.h }$.
-]
-]
+    Pour $p=1$, le nombre d'essais vaut toujours 1. Sinon, en posant
+    $q=1-p$, la dérivation de la série géométrique donne
+    $
+      sum_(k=1)^oo k q^(k-1) = frac(1,(1-q)^2), quad
+      sum_(k=2)^oo k(k-1)q^(k-2) = frac(2,(1-q)^3).
+    $
+    Ces identités permettent de calculer $expect(X)$ et $expect(X(X-1))$.
+  ]
 
-// PDF d’origine, p. 20
-#course-page([Loi géométrique])[
-Vérifiez que $p\(x\)$ donnée plus haut est bien une fonction de probabilité.
-]
-#if notes [
-#teacher-note([Loi géométrique])[
-#strong[PDF d'origine, p.~20]
+  #question(corriges, [Calculer les moments géométriques], type: [À développer])[
+    Pour $0<p<1$, posez $q=1-p$. Utilisez les deux séries précédentes
+    pour calculer $expect(X)$ et $expect(X(X-1))$.
 
-$p\(x\)=\(1 - p\)^(x - 1)p gt.eq 0$ car $0 < p lt.eq 1$. $ sum_(x = 1)^oo p\(x\) & = sum_(x = 1)^oo\(1 - p\)^(x - 1)p = p sum_(k = 0)^oo\(1 - p\)^k quad \(k = x - 1\)\
- & = p dot.op frac(1, 1 -\(1 - p\)) = p / p = 1 . $ Série géométrique avec $\|1 - p\|< 1$.
-]
-]
+    Déduisez-en la variance à l'aide de $X^2 = X(X-1) + X$.
+  ][
+    $
+      expect(X) &= p sum_(k=1)^oo k q^(k-1) = frac(p,(1-q)^2) = 1/p, \
+      expect(X(X-1)) &= p q sum_(k=2)^oo k(k-1) q^(k-2)
+        = frac(2q,p^2).
+    $
+    Comme $expect(X^2) = expect(X(X-1)) + expect(X)$,
+    $ Var(X) = frac(2q,p^2) + 1/p - 1/p^2 = frac(q,p^2). $
+  ]
 
-// PDF d’origine, p. 21
-#course-page([Loi géométrique])[
-#illustration(image("figures/figure-02.svg"), w: 95%, h: 235pt) Dans tous les cas :
+  #page([Théorème · Absence de mémoire])[
+    Soit $X$ une variable aléatoire à valeurs entières strictement positives.
+    Elle suit une loi géométrique si et seulement si, pour tous entiers
+    $s,t >= 0$ tels que $prob(X>s)>0$,
+    $ prob(X>s+t divides X>s) = prob(X>t). $
 
-- Les valeurs possibles sont tous les entier positifs $\(1\,2\,dots.h\,\)$.
+    Après $s$ échecs, le nombre d'essais encore nécessaires a la même
+    loi que le nombre d'essais au départ.
 
-- La fonction de probabilité est décroissante.
+    Si $p=1$, seul $s=0$ donne un conditionnement de probabilité positive.
+  ]
 
-- Plus $p$ est grand, plus elle décroît rapidement.
-]
-#if notes [
-#teacher-note([Loi géométrique])[
-#strong[PDF d'origine, p.~21]
+  #question(corriges, [Démontrer l'absence de mémoire], type: [À développer])[
+    Soit $X tilde.op "Géométrique"\(p\)$ avec $0<p<1$.
+    Pour des entiers $s,t >= 0$, comparez les événements
+    ${X>s+t}$ et ${X>s}$.
 
-Les flèches désignent le premier bâton. À gauche : $p\(1\)= p = 0\,5$. À droite : $p\(1\)= p = 0\,1$.
-]
-]
+    Calculez $prob(X>s+t divides X>s)$ à partir des probabilités d'attente.
+  ][
+    Comme ${X>s+t} subset.eq {X>s}$, l'intersection est ${X>s+t}$.
+    Avec $q=1-p$,
+    $
+      prob(X>s+t divides X>s)
+        = frac(prob(X>s+t),prob(X>s))
+        = frac(q^(s+t),q^s) = q^t = prob(X>t).
+    $
+  ]
 
-// PDF d’origine, p. 22
-#course-page([Loi géométrique])[
-Si $X tilde.op upright(G acute(e) o m acute(e) t r i q u e)\(p\)$, alors $ "E"\(X\)= 1\/p #h(2em) #h(2em) "V"\(X\)=\(1 - p\)\/p^2 $ Preuve pour l'espérance : $ "E"\(X\) & = sum_x^oo x p\(x\)= sum_(x = 1)^oo x\(1 - p\)^(x - 1)p\
- & = [frac(d, d p) sum_(x = 1)^oo \( 1 - p \)^x] p\(- 1\)\
- & = - p thin frac(d, d p) frac(1 - p, p) = - p thin frac(\(- 1\)* p -\(1 - p\)* 1, p^2)\
- & = 1 / p $
-]
-#if notes [
-#teacher-note([Loi géométrique])[
-#strong[PDF d'origine, p.~22]
+  #question(corriges, [Réciproque de l'absence de mémoire], type: [À développer])[
+    Soit $X$ à valeurs entières strictement positives qui vérifie
+    l'absence de mémoire. Posons $q=prob(X>1)$.
 
-$frac(d, d p)\(1 - p\)^x= - x\(1 - p\)^(x - 1)$. Série géométrique : $sum_(x = 1)^oo\(1 - p\)^x=\(1 - p\)\/p$. Le numérateur donne $- p - 1 + p = - 1$. \ Ex. : $p = 0\,1 arrow.r.double "E"\(X\)= 10$ essais en moyenne.
-]
-]
+    Prenez $t=1$ dans l'égalité du théorème. Déterminez $prob(X>k)$
+    puis $prob(X=k)$ et identifiez la loi.
+  ][
+    Si $q=0$, on a $X=1$ avec probabilité 1. Sinon, pour $s>=0$,
+    $ prob(X>s+1) = q prob(X>s). $
+    Cette relation reste vraie si $prob(X>s)=0$, par inclusion.
 
-// PDF d’origine, p. 23
-#course-page([Propriété intéressante])[
-La loi géométrique est #strong[la seule loi discrète sans mémoire], c'est-à-dire que $ "P"\[X > x + s divides X > s\]= "P"\[X > x\] $ pour tous $x\,s = 1\,2\,3\,dots.h$.
+    Comme $prob(X>0)=1$, on obtient $prob(X>k)=q^k$ pour tout entier
+    $k>=0$. Ces probabilités tendent vers 0, donc $q<1$.
 
-En d'autres mots, le nombre d'essais pour obtenir un succès ne dépend pas du nombre d'essais déjà effectués.
-]
-#if notes [
-#teacher-note([Propriété intéressante])[
-#strong[PDF d'origine, p.~23]
+    Pour $k>=1$, la différence $prob(X>k-1)-prob(X>k)$ donne
+    $prob(X=k)=q^(k-1)(1-q)$. Le paramètre est $p=1-q$.
+  ]
 
-$"P"\(X > 12 divides X > 10\)= "P"\(X > 2\)$. \ Preuve : $"P"\(X > x\)=\(1 - p\)^x$ ($x$ échecs de suite). $ "P"\(X > x + s divides X > s\)= frac("P"\(X > x + s\), "P"\(X > s\)) = frac(\(1 - p\)^(x + s), \(1 - p\)^s) =\(1 - p\)^x= "P"\(X > x\). $
-]
-]
+  #question(corriges, [Attendre la première pièce défectueuse], espace: 122pt)[
+    On inspecte des pièces indépendantes. Chacune est défectueuse avec
+    probabilité 0.1. On compte les pièces jusqu'au premier défaut inclus.
 
-// PDF d’origine, p. 24
-#divider[Loi binomiale négative (Pascal)]
+    + Quelle est la probabilité que la première pièce défectueuse soit la quatrième ?
+    + Quels sont l'espérance et la variance du nombre de pièces inspectées ?
+    + Les dix premières sont sans défaut. Quelle est la probabilité que
+      les deux suivantes le soient aussi ?
+  ][
+    Le nombre $X$ de pièces inspectées suit la loi géométrique de paramètre 0.1.
+    + Trois pièces sans défaut, puis une défectueuse donnent
+      $prob(X=4) = 0.9^3 times 0.1 = 0.0729$.
+    + $expect(X)=1/0.1=10$ et $Var(X)=frac(0.9,0.1^2)=90$.
+    + Par absence de mémoire,
+      $ prob(X>12 divides X>10) = prob(X>2) = 0.9^2 = 0.81. $
+  ]
 
-// PDF d’origine, p. 25
-#course-page([Loi binomiale négative (Pascal)])[
-Comme pour la loi géométrique (essais #strong[indépendants], chaque essai résulte en un succès ou un échec, probabilité de succès #strong[à chaque essai] égale à $p$), mais on arrête l'expérience lorsqu'on obtient #strong[un $r$-ème succès] (plutôt qu'un premier succès).
+  #divider[Loi binomiale négative]
 
-Soit $X$, le #strong[nombre total d'essais nécessaires] pour obtenir ces $r$ succès.
+  #page([Définition · Loi binomiale négative ou loi de Pascal])[
+    On répète des essais indépendants de même probabilité de succès
+    $p in (0,1]$. On fixe un entier $r>=1$ et on s'arrête au $r$-ième succès.
 
-On dit que $X$ suit une loi négative binomiale avec paramètres $r$ et $p$, ce qu'on dénote $ X tilde.op "NB"\(r\,p\). $ À noter, le livre utilise le terme «loi de Pascal», ce qui est peu utilisé en pratique.
-]
-#if notes [
-#teacher-note([Loi binomiale négative (Pascal)])[
-#strong[PDF d'origine, p.~25]
+    Le nombre total d'essais $X$, *dernier succès inclus*, suit la *loi
+    binomiale négative* de paramètres $r$ et $p$.
+    $ X tilde.op "NB"\(r,p\). $
 
-$upright(N B)\(r\,p\)= upright(P A S C A L)\(r\,p\)$ dans le livre. $upright(N B)\(1\,p\)= upright(G acute(E) O)\(p\)$ ($r = 1$ : un seul succès). Le titre et l'expression imprimée « négative binomiale » sont surlignés.
-]
-]
+    Pour $r=1$, on retrouve la loi géométrique. Pour $p=1$, on a
+    $X=r$ avec probabilité 1.
+  ]
 
-// PDF d’origine, p. 26
-#course-page([Loi binomiale négative])[
-Si $X tilde.op "NB"\(r\,p\)$, $ p\(x\)= "P"\(X = x\)= "P"\(x upright(" essais avant d’avoir ") r upright(" succès")\) $ Donc,
+  #page([Propriété · Masse de la loi binomiale négative])[
+    Soit $X tilde.op "NB"\(r,p\)$, avec $0<p<1$. Pour tout entier $k>=r$,
+    $ prob(X=k) = binom(k-1,r-1) p^r (1-p)^(k-r). $
+    La masse est nulle ailleurs.
 
-- On doit obtenir $r$ succès et $x - r$ échecs.
+    Le dernier essai doit réussir. On choisit les positions des
+    $r-1$ premiers succès parmi les $k-1$ premiers essais.
+    Chaque suite contient $r$ succès et $k-r$ échecs.
+  ]
 
-- Le dernier essai doit être un succès.
+  #page([Propriété · Décomposer l'attente en blocs])[
+    Soit $X tilde.op "NB"\(r,p\)$. On coupe la suite des essais après
+    chaque succès. Soit $Y_i$ le nombre d'essais du bloc qui se termine
+    au $i$-ième succès.
 
-- Les autres $r - 1$ succès peuvent être positionnés de n'importe quelle façon dans les premiers $x - 1$ essais.
+    Les $Y_i$ sont indépendantes et suivent toutes la loi géométrique
+    de paramètre $p$. Ainsi,
+    $ X = Y_1 + dots.h.c + Y_r. $
 
-Donc, $ p\(x\)= cases(delim: "{", binom(x - 1, r - 1) p^r\(1 - p\)^(x - r)\, & x = r\,r + 1\,dots.h, 0\, & upright("sinon.")) $
-]
-#if notes [
-#teacher-note([Loi binomiale négative])[
-#strong[PDF d'origine, p.~26]
+    Par linéarité de l'espérance et indépendance des blocs,
+    $ expect(X) = r/p, quad Var(X) = frac(r(1-p),p^2). $
+  ]
 
-Schéma : $\(underbrace(0\,0\,0\,1\,0\,1\,dots.h\,0, x - 1 upright(" essais : ") r - 1 upright(" succès"))\,1\)$, soit $x$ essais au total. \ « Le $r$-ème succès arrive exactement à l'essai $x$. » \ Ex. : $"NB"\(5\;0\,5\)$, $bb(R)_X = { 5\,6\,7\,dots.h }$.
-]
-]
+  #question(corriges, [Pourquoi les temps d'attente sont-ils indépendants ?],
+      type: [À développer])[
+    Dans une suite d'essais indépendants de probabilité de succès $0<p<1$,
+    le bloc $i$ se termine au $i$-ième succès et dure $Y_i$ essais.
 
-// PDF d’origine, p. 27
-#course-page([Loi binomiale négative])[
-#illustration(image("figures/figure-03.svg"), w: 95%, h: 235pt) Dans tous les cas :
+    Pour des entiers $k_1,dots.h,k_r>=1$, décrivez la suite d'essais qui
+    donne ces durées. Calculez $prob(Y_1=k_1,dots.h,Y_r=k_r)$.
+  ][
+    Le bloc $i$ contient $k_i-1$ échecs suivis d'un succès. Les durées
+    fixent donc une seule suite d'essais. Par indépendance des essais,
+    $
+      prob(Y_1=k_1,dots.h,Y_r=k_r)
+        = product_(i=1)^r [(1-p)^(k_i-1) p].
+    $
+    Chaque facteur vaut $prob(Y_i=k_i)$ pour une loi géométrique de
+    paramètre $p$. La probabilité conjointe se factorise pour tout
+    choix des durées, donc les $Y_i$ sont indépendantes.
+  ]
 
-- Les valeurs possibles sont tous les entiers positifs plus grands que $r$ $\(r\,r + 1\,dots.h\)$.
+  #page([Loi binomiale négative · Attendre six succès])[
+    #schema("masses-loi-binomiale-negative",
+      "Pour six succès, les pointillés indiquent les moyennes de 8.6 essais pour p = 0.7 et de 20 essais pour p = 0.3.",
+    )
+    Pour $r=6$, les pointillés indiquent l'espérance $r/p$.
+    Quand $p$ passe de 0.7 à 0.3, l'attente moyenne passe d'environ
+    8.6 à 20 essais.
+  ]
 
-- Plus $p$ est petit, plus les valeurs probables sont grandes.
+  #question(corriges, [Quatre succès en lançant une pièce], espace: 120pt)[
+    On lance une pièce équilibrée jusqu'à obtenir quatre fois pile.
+    Les lancers sont indépendants. On code pile par 1 et face par 0.
 
-- Plus $r$ est grand, plus les valeurs probables sont grandes.
-]
-#if notes [
-#teacher-note([Loi binomiale négative])[
-#strong[PDF d'origine, p.~27]
-
-À gauche, $"E"\(X\)= 6\/0\,7 approx 8\,6$. À droite, $"E"\(X\)= 6\/0\,3 = 20$. L'expression « plus grands que » est soulignée \; l'annotation ajoute « ou égaux à ».
-]
-]
-
-// PDF d’origine, p. 28
-#course-page([Espérance et variance])[
-#strong[Si $X tilde.op "NB"\(r\,p\)$, alors on peut écrire] $ X = Y_1 + dots.h + Y_r $ #strong[où les $Y_i$ sont indépendantes et $Y_i tilde.op upright(G acute(e) o m acute(e) t r i q u e)\(p\)$ pour tout $i$.]
-
-Donc, $ "E"\(X\)= r / p $ et $ "V"\(X\)= r frac(\(1 - p\), p^2) $
-]
-#if notes [
-#teacher-note([Espérance et variance])[
-#strong[PDF d'origine, p.~28]
-
-Exemple $"NB"\(4\;0\,5\)$ : $\(underbrace(0\,1, Y_1 = 2)\,thin underbrace(0\,0\,1, Y_2 = 3)\,thin underbrace(0\,1, Y_3 = 2)\,thin underbrace(1, Y_4 = 1)\)arrow.r X = 8$. $ "E"\[X\]= "E"\[Y_1\]+ dots.h.c + "E"\[Y_r\]= 1 / p + dots.h.c + 1 / p = r / p . $ $"V"\[X\]= "V"\[Y_1\]+ dots.h.c + "V"\[Y_r\]$ (car les $Y_i$ sont indépendantes) $= r\(1 - p\)\/p^2$.
-]
-]
-
+    + Pour $(0,1,0,0,1,0,1,1)$, donnez les quatre temps d'attente
+      $Y_i$ et le nombre total de lancers $X$.
+    + Quelle est la probabilité que le quatrième succès arrive au huitième lancer ?
+    + Calculez l'espérance et la variance de $X$.
+  ][
+    + On découpe la suite après chaque pile.
+      $ (0,1) quad (0,0,1) quad (0,1) quad (1) $
+      Ainsi $(Y_1,Y_2,Y_3,Y_4)=(2,3,2,1)$ et $X=8$.
+    + Il faut trois piles en sept lancers, puis obtenir pile au huitième.
+      $ prob(X=8) = binom(7,3) (1/2)^4 (1/2)^4 = 35/256 approx 0.1367. $
+    + Pour $X tilde.op "NB"\(4,0.5\)$, on a $expect(X)=8$ et $Var(X)=8$.
+  ]
 ]

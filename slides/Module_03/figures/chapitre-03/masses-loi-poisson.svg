@@ -1,0 +1,137 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 660 230">
+  <!-- Masses exp(-μ) μ^k / k! pour k de 0 à 25. -->
+  <g transform="translate(0 0)">
+    <rect x="1" y="1" width="318" height="228" rx="4" fill="#fff" stroke="#dce3e7"/>
+    <path d="M58 149.00H303 M58 121.00H303 M58 93.00H303 M58 65.00H303"
+      fill="none" stroke="#dae2e6" stroke-width="1.2"/>
+    <path d="M58 54V177H303 M53 177.00H58 M53 149.00H58 M53 121.00H58 M53 93.00H58 M53 65.00H58
+             M70.00 177v5 M114.20 177v5 M158.40 177v5 M202.60 177v5 M246.80 177v5 M291.00 177v5"
+      fill="none" stroke="#465760" stroke-width="1.4"/>
+    <path d="M114.20 54V177" fill="none" stroke="#165b72"
+      stroke-width="1.8" stroke-dasharray="4 4"/>
+    <path d="M70.00 177V173.23 M78.84 177V158.13 M87.68 177V129.83 M96.52 177V98.39 M105.36 177V78.74
+             M114.20 177V78.74 M123.04 177V95.12 M131.88 177V118.51 M140.72 177V140.44 M149.56 177V156.69
+             M158.40 177V166.85 M167.24 177V172.38 M176.08 177V175.08 M184.92 177V176.26 M193.76 177V176.74
+             M202.60 177V176.91 M211.44 177V176.97 M220.28 177V176.99 M229.12 177V177.00 M237.96 177V177.00
+             M246.80 177V177.00 M255.64 177V177.00 M264.48 177V177.00 M273.32 177V177.00 M282.16 177V177.00
+             M291.00 177V177.00"
+      fill="none" stroke="#6c8795" stroke-width="1.8"/>
+    <g fill="#6c8795">
+      <circle cx="70.00" cy="173.23" r="2.5"/>
+      <circle cx="78.84" cy="158.13" r="2.5"/>
+      <circle cx="87.68" cy="129.83" r="2.5"/>
+      <circle cx="96.52" cy="98.39" r="2.5"/>
+      <circle cx="105.36" cy="78.74" r="2.5"/>
+      <circle cx="114.20" cy="78.74" r="2.5"/>
+      <circle cx="123.04" cy="95.12" r="2.5"/>
+      <circle cx="131.88" cy="118.51" r="2.5"/>
+      <circle cx="140.72" cy="140.44" r="2.5"/>
+      <circle cx="149.56" cy="156.69" r="2.5"/>
+      <circle cx="158.40" cy="166.85" r="2.5"/>
+      <circle cx="167.24" cy="172.38" r="2.5"/>
+      <circle cx="176.08" cy="175.08" r="2.5"/>
+      <circle cx="184.92" cy="176.26" r="2.5"/>
+      <circle cx="193.76" cy="176.74" r="2.5"/>
+      <circle cx="202.60" cy="176.91" r="2.5"/>
+      <circle cx="211.44" cy="176.97" r="2.5"/>
+      <circle cx="220.28" cy="176.99" r="2.5"/>
+      <circle cx="229.12" cy="177.00" r="2.5"/>
+      <circle cx="237.96" cy="177.00" r="2.5"/>
+      <circle cx="246.80" cy="177.00" r="2.5"/>
+      <circle cx="255.64" cy="177.00" r="2.5"/>
+      <circle cx="264.48" cy="177.00" r="2.5"/>
+      <circle cx="273.32" cy="177.00" r="2.5"/>
+      <circle cx="282.16" cy="177.00" r="2.5"/>
+      <circle cx="291.00" cy="177.00" r="2.5"/>
+    </g>
+    <g fill="#24313a" font-family="Helvetica, Arial, sans-serif">
+      <text x="22" y="28" font-size="18" font-weight="bold">Loi de Poisson, <tspan font-style="italic">μ</tspan> = 5</text>
+      <text x="58" y="48" font-size="16" font-style="italic">p<tspan dy="3" font-size="11">X</tspan><tspan dy="-3">(k)</tspan></text>
+      <text x="128.20" y="64" fill="#165b72"
+        font-size="16" font-weight="bold">Moyenne = 5</text>
+      <g text-anchor="end" font-size="15">
+        <text x="47" y="182.00">0</text>
+        <text x="47" y="154.00">0.05</text>
+        <text x="47" y="126.00">0.1</text>
+        <text x="47" y="98.00">0.15</text>
+        <text x="47" y="70.00">0.2</text>
+      </g>
+      <g text-anchor="middle" font-size="15">
+        <text x="70.00" y="200">0</text>
+        <text x="114.20" y="200">5</text>
+        <text x="158.40" y="200">10</text>
+        <text x="202.60" y="200">15</text>
+        <text x="246.80" y="200">20</text>
+        <text x="291.00" y="200">25</text>
+        <text x="180" y="220">Nombre d’événements <tspan font-style="italic">k</tspan></text>
+      </g>
+    </g>
+  </g>
+  <g transform="translate(340 0)">
+    <rect x="1" y="1" width="318" height="228" rx="4" fill="#fff" stroke="#dce3e7"/>
+    <path d="M58 149.00H303 M58 121.00H303 M58 93.00H303 M58 65.00H303"
+      fill="none" stroke="#dae2e6" stroke-width="1.2"/>
+    <path d="M58 54V177H303 M53 177.00H58 M53 149.00H58 M53 121.00H58 M53 93.00H58 M53 65.00H58
+             M70.00 177v5 M114.20 177v5 M158.40 177v5 M202.60 177v5 M246.80 177v5 M291.00 177v5"
+      fill="none" stroke="#465760" stroke-width="1.4"/>
+    <path d="M158.40 54V177" fill="none" stroke="#165b72"
+      stroke-width="1.8" stroke-dasharray="4 4"/>
+    <path d="M70.00 177V176.97 M78.84 177V176.75 M87.68 177V175.73 M96.52 177V172.76 M105.36 177V166.41
+             M114.20 177V155.81 M123.04 177V141.69 M131.88 177V126.56 M140.72 177V113.94 M149.56 177V106.94
+             M158.40 177V106.94 M167.24 177V113.31 M176.08 177V123.92 M184.92 177V136.17 M193.76 177V147.84
+             M202.60 177V157.56 M211.44 177V164.85 M220.28 177V169.85 M229.12 177V173.03 M237.96 177V174.91
+             M246.80 177V175.95 M255.64 177V176.50 M264.48 177V176.77 M273.32 177V176.90 M282.16 177V176.96
+             M291.00 177V176.98"
+      fill="none" stroke="#6c8795" stroke-width="1.8"/>
+    <g fill="#6c8795">
+      <circle cx="70.00" cy="176.97" r="2.5"/>
+      <circle cx="78.84" cy="176.75" r="2.5"/>
+      <circle cx="87.68" cy="175.73" r="2.5"/>
+      <circle cx="96.52" cy="172.76" r="2.5"/>
+      <circle cx="105.36" cy="166.41" r="2.5"/>
+      <circle cx="114.20" cy="155.81" r="2.5"/>
+      <circle cx="123.04" cy="141.69" r="2.5"/>
+      <circle cx="131.88" cy="126.56" r="2.5"/>
+      <circle cx="140.72" cy="113.94" r="2.5"/>
+      <circle cx="149.56" cy="106.94" r="2.5"/>
+      <circle cx="158.40" cy="106.94" r="2.5"/>
+      <circle cx="167.24" cy="113.31" r="2.5"/>
+      <circle cx="176.08" cy="123.92" r="2.5"/>
+      <circle cx="184.92" cy="136.17" r="2.5"/>
+      <circle cx="193.76" cy="147.84" r="2.5"/>
+      <circle cx="202.60" cy="157.56" r="2.5"/>
+      <circle cx="211.44" cy="164.85" r="2.5"/>
+      <circle cx="220.28" cy="169.85" r="2.5"/>
+      <circle cx="229.12" cy="173.03" r="2.5"/>
+      <circle cx="237.96" cy="174.91" r="2.5"/>
+      <circle cx="246.80" cy="175.95" r="2.5"/>
+      <circle cx="255.64" cy="176.50" r="2.5"/>
+      <circle cx="264.48" cy="176.77" r="2.5"/>
+      <circle cx="273.32" cy="176.90" r="2.5"/>
+      <circle cx="282.16" cy="176.96" r="2.5"/>
+      <circle cx="291.00" cy="176.98" r="2.5"/>
+    </g>
+    <g fill="#24313a" font-family="Helvetica, Arial, sans-serif">
+      <text x="22" y="28" font-size="18" font-weight="bold">Loi de Poisson, <tspan font-style="italic">μ</tspan> = 10</text>
+      <text x="58" y="48" font-size="16" font-style="italic">p<tspan dy="3" font-size="11">X</tspan><tspan dy="-3">(k)</tspan></text>
+      <text x="172.40" y="64" fill="#165b72"
+        font-size="16" font-weight="bold">Moyenne = 10</text>
+      <g text-anchor="end" font-size="15">
+        <text x="47" y="182.00">0</text>
+        <text x="47" y="154.00">0.05</text>
+        <text x="47" y="126.00">0.1</text>
+        <text x="47" y="98.00">0.15</text>
+        <text x="47" y="70.00">0.2</text>
+      </g>
+      <g text-anchor="middle" font-size="15">
+        <text x="70.00" y="200">0</text>
+        <text x="114.20" y="200">5</text>
+        <text x="158.40" y="200">10</text>
+        <text x="202.60" y="200">15</text>
+        <text x="246.80" y="200">20</text>
+        <text x="291.00" y="200">25</text>
+        <text x="180" y="220">Nombre d’événements <tspan font-style="italic">k</tspan></text>
+      </g>
+    </g>
+  </g>
+</svg>
