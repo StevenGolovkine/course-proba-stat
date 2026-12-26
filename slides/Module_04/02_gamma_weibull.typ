@@ -1,148 +1,226 @@
-#import "../theme.typ": *
-#let contenu(notes: false) = [
-// PDF d’origine, p. 17
-#divider[Loi Gamma]
+#import "../theme.typ": divider
+#import "diapositives.typ": page, question, schema, prob, expect, Var
 
-// PDF d’origine, p. 18
-#course-page([Loi Gamma])[
-Considérons $Y_1\,dots.h\,Y_n$ des variables aléatoires indépendantes et identiquement distribuées (i.i.d.), telles que $Y_i tilde.op exp\(lambda\)$, $forall i = 1\,dots.h\,n$. Alors, $ X = sum_(i = 1)^n Y_i tilde.op upright(G a m m a)\(n\,lambda\). $ #strong[Fonction de densité :] Si $X tilde.op upright(G a m m a)\(n\,lambda\)$, où $n > 0$ et $lambda > 0$, $ f_X\(x\)= cases(delim: "{", frac(lambda, Gamma\(n\))\(lambda x\)^(\(n - 1\))e^(- lambda x)\, & x > 0, 0\, & upright("sinon.")) $ $Gamma\(r\)$ est une fonction un peu complexe en général, mais pour un entier $n$ on a $Gamma\(n\)=\(n - 1\)!$
+#let contenu(corriges: false) = [
+  #divider[Loi gamma]
 
-#strong[Fonction de répartition :] N'a pas de forme explicite.
-]
-#if notes [
-#teacher-note([Loi Gamma])[
-#strong[PDF d'origine, p.~18]
+  #page([Définition et propriétés · Fonction gamma])[
+    Pour tout réel $s>0$, la fonction gamma est définie par
+    $ Gamma\(s\) = integral_0^oo u^(s-1) e^(-u) dif u. $
 
-$X$ représente le temps avant le $n$-ième événement. Un trait violet traverse le passage sur la densité et la fonction Gamma.
-]
-]
+    Une intégration par parties donne la relation de récurrence
+    $ Gamma\(s+1\) = s Gamma\(s\). $
 
-// PDF d’origine, p. 19
-#course-page([Loi Gamma])[
-#align(center)[#illustration(image("figures/gamma_densite.svg"), w: 70%, h: 205pt)]
+    Comme $Gamma\(1\)=1$, on obtient, pour tout entier $n>=1$,
+    $ Gamma\(n\)=(n-1)!. $
+    Par exemple, $Gamma\(4\)= 3! = 6$.
+  ]
 
-\*notez que le $r$ sur le graphique représente le $n$ dans la fonction de densité présentée plus haut
-]
+  #page([Définition · Loi gamma])[
+    Soient $alpha>0$ la *forme* et $lambda>0$ le *taux*. La variable
+    $X$ suit la *loi gamma* de paramètres $alpha$ et $lambda$, notée
+    $X tilde.op "Gamma"\(alpha,lambda\)$, si sa densité est
+    $
+      f_X\(x\) = cases(
+        frac(lambda^alpha,Gamma\(alpha\)) x^(alpha-1) e^(-lambda x) & "si " x>0,
+        0 & "sinon",
+      ).
+    $
 
-// PDF d’origine, p. 20
-#course-page([Loi Gamma])[
-#strong[Espérance :] $ upright(E)\(X\)= upright(E)\(Y_1 + dots.h.c + Y_n\)= sum_(i = 1)^n upright(E)\(Y_i\)= sum_(i = 1)^n 1\/lambda = n\/lambda $ #strong[Variance :] $ upright(V)\(X\) & = upright(V)\(Y_1 + dots.h.c + Y_n\)\
- & = sum_(i = 1)^n upright(V)\(Y_i\)+ 2 sum #h(-1em) sum_(i < j) upright(C o v)\(Y_i\,Y_j\)\
- & = sum_(i = 1)^n 1\/lambda^2 + 2 sum #h(-1em) sum_(i < j) 0 = n / lambda^2 $
-]
-#if notes [
-#teacher-note([Loi Gamma])[
-#strong[PDF d'origine, p.~20]
+    Avec $u=lambda x$, l'intégrale de la densité devient
+    $ frac(1,Gamma\(alpha\)) integral_0^oo u^(alpha-1) e^(-u) dif u = 1. $
 
-Les covariances sont nulles car les $Y_i$ sont indépendantes.
-]
-]
+    Pour $alpha=1$, on retrouve la loi exponentielle de taux $lambda$.
+  ]
 
-// PDF d’origine, p. 21
-#course-page([Lien avec les processus de Poisson])[
-Si les événements surviennent selon un processus de Poisson de taux $lambda$, alors on a que
+  #page([Loi gamma · Effet du paramètre de forme])[
+    #schema("densite-repartition-loi-gamma",
+      "Les courbes comparent les formes 1, 2 et 3 à taux 1. Le seuil d'une même probabilité cumulée augmente avec la forme.",
+    )
+    À taux fixé, une forme plus grande décale la répartition vers la droite.
+    Pour $lambda=1$, les attentes moyennes sont 1, 2 et 3.
+  ]
 
-- le nombre d'événements dans tout intervalle de longueur $t$ est une v.a. suivant une loi de Poisson de moyenne $lambda t$\;
+  #page([Propriété · Moments de la loi gamma])[
+    Si $X tilde.op "Gamma"\(alpha,lambda\)$ avec $alpha,lambda>0$, alors
+    $ expect(X)=alpha/lambda, quad Var(X)=alpha/lambda^2. $
 
-- le temps qui s'écoule entre deux événements (ou avant un premier événement) est une v.a. de loi exponentielle de paramètre $lambda$ et donc de moyenne $1\/lambda$\;
+    Pour $j=1,2$, on pose $u=lambda x$ dans l'intégrale de $x^j f_X\(x\)$.
+    $ expect(X^j) = frac(Gamma\(alpha+j\),lambda^j Gamma\(alpha\)). $
 
-- le temps qui s'écoule entre $n + 1$ événements (ou avant un $n$-ème événement) est une v.a. qui suit une loi $upright(G a m m a)\(n\,lambda\)$.
-]
-#if notes [
-#teacher-note([Lien avec les processus de Poisson])[
-#strong[PDF d'origine, p.~21]
+    La récurrence donne $expect(X^2)=frac(alpha(alpha+1),lambda^2)$.
+    En retranchant $(alpha/lambda)^2$, on obtient la variance.
+  ]
 
-$lambda$ est un taux pour une unité de temps et $lambda t = mu$. Dans le deuxième point, « premier » est barré et remplacé par « prochain ». Au troisième point, « entre $n + 1$ événements » est barré.
-]
-]
+  #page([Théorème · Somme de temps d'attente exponentiels])[
+    Soit $n>=1$ un entier. Si $Y_1,dots.h,Y_n$ sont indépendantes et
+    suivent toutes la loi exponentielle de même taux $lambda>0$, alors
+    $ T_n = Y_1 + dots.h.c + Y_n tilde.op "Gamma"\(n,lambda\). $
 
-// PDF d’origine, p. 22
-#course-page([En image])[
-Événements qui se produisent selon un processus de Poisson de taux $lambda$ par unité de temps.
+    Pour $n=1$, la somme est exponentielle. Pour passer de $n$ à
+    $n+1$, on additionne une nouvelle durée indépendante.
 
-#align(center)[#illustration(image("figures/figure-01.svg"), w: 95%, h: 260pt)]
-]
-#if notes [
-#teacher-note([En image])[
-#strong[PDF d'origine, p.~22]
+    L'attente moyenne jusqu'au $n$-ième événement est $n/lambda$.
+  ]
 
-Les croix rouges représentent les événements. L'accolade supérieure compte les événements sur cinq unités de temps. Les deux intervalles inférieurs représentent respectivement l'attente du prochain événement et celle du cinquième événement à partir du repère choisi.
-]
-]
+  #question(corriges, [Ajouter une durée exponentielle], type: [À développer], espace: 125pt)[
+    Supposons $T_n tilde.op "Gamma"\(n,lambda\)$ et
+    $Y_(n+1) tilde.op "Exp"\(lambda\)$ indépendante de $T_n$.
 
-// PDF d’origine, p. 23
-#course-page([Exemple])[
-Les temps que prend un hacker pour craquer des mots de passe peuvent être vus comme des v.a. indépendantes de loi exponentielle de moyenne 15 minutes. Quelles sont la distribution (loi), la moyenne et la variance du temps qu'il prendra pour craquer les trois mots de passe qui protègent un certain site?
-]
-#if notes [
-#teacher-note([Exemple])[
-#strong[PDF d'origine, p.~23]
+    Pour $x>0$, la densité de $T_n+Y_(n+1)$ est donnée par
+    $ integral_0^x f_(T_n)\(t\) f_(Y_(n+1))\(x-t\) dif t. $
+    Calculez cette intégrale et identifiez la loi.
+  ][
+    Pour $x>0$, les deux facteurs exponentiels donnent $e^(-lambda x)$.
+    $
+      f_(T_(n+1))\(x\)
+        &= integral_0^x frac(lambda^n t^(n-1) e^(-lambda t),(n-1)!)
+          lambda e^(-lambda(x-t)) dif t \
+        &= frac(lambda^(n+1) e^(-lambda x),(n-1)!) frac(x^n,n) \
+        &= frac(lambda^(n+1) x^n e^(-lambda x),n!).
+    $
+    La densité est nulle pour $x<=0$. On reconnaît la loi
+    $"Gamma"\(n+1,lambda\)$.
+  ]
 
-$Y$ est le temps pour un mot de passe, $Y tilde.op upright(E x p)\(1\/15\)$. $X$ est le temps total, en minutes. $ X = Y_1 + Y_2 + Y_3 tilde.op upright(G a m m a)\(3\,1\/15\). $ $ upright(E)\[X\]= frac(3, 1\/15) = 45 med upright(m i n)\,#h(2em) upright(V)\[X\]= frac(3, \(1\/15\)^2) = 675 med upright(m i n)^2 . $ Les variances s'additionnent par indépendance.
-]
-]
+  #page([Propriété · Attente du $n$-ième événement])[
+    Dans un processus de Poisson homogène de taux $lambda>0$,
+    $N(t)$ compte les événements jusqu'à $t$ et $T_n$ désigne
+    l'instant du $n$-ième événement, pour $n>=1$ entier.
 
-// PDF d’origine, p. 24
-#course-page([Exemple (suite)])[
-Si ce hacker a 20 minutes à sa disposition, quelle est la probabilité qu'il craquera 2 mots de passe?
-]
-#if notes [
-#teacher-note([Exemple (suite)])[
-#strong[PDF d'origine, p.~24]
+    Pour tout $t>=0$, le $n$-ième événement survient après $t$ si
+    et seulement si le comptage est inférieur à $n$.
+    $ prob(T_n>t) = prob(N(t)<n) = e^(-lambda t) sum_(k=0)^(n-1) frac((lambda t)^k,k!). $
 
-$W$ compte les mots de passe craqués en 20 minutes. $W tilde.op upright(P o i s s o n)\(mu\)$ avec $mu = lambda t =\(1\/15\)times 20 = 4\/3$. L'annotation insiste sur le fait qu'on compte des événements. $ upright(P)\(W = 2\)= frac(\(4\/3\)^2e^(- 4\/3), 2 !) = 8 / 9 e^(- 4\/3) tilde.eq 0\,2343 . $
-]
-]
+    On a $T_n tilde.op "Gamma"\(n,lambda\)$. Pour $0<=u<v$,
+    $ prob(u<T_n<v) = prob(T_n>u)-prob(T_n>v). $
+  ]
 
-// PDF d’origine, p. 25
-#divider[Loi de Weibull]
-#if notes [
-#teacher-note([Loi de Weibull])[
-#strong[PDF d'origine, p.~25]
+  #page([Lire un processus de Poisson sur une chronologie])[
+    #schema("chronologie-processus-poisson",
+      "Quatre événements précèdent l'instant 5. Le cinquième se produit après cet instant.",
+      largeur: 675pt,
+    )
+    Sur cette réalisation, $N(5)=4$ et $T_5>5$. Les deux événements
+    ${N(5)<5}$ et ${T_5>5}$ coïncident.
+  ]
 
-Un grand trait violet traverse cette diapositive ainsi que les sept suivantes.
-]
-]
+  #question(corriges, [Temps de traitement et nombre de demandes], espace: 120pt)[
+    Un service traite les demandes une à une, sans interruption.
+    Les durées sont indépendantes et suivent une loi exponentielle
+    de moyenne 15 minutes.
 
-// PDF d’origine, p. 26
-#course-page([Loi de Weibull])[
-La loi de Weibull permet de modéliser une situation où la probabilité d'événement n'est pas constante dans le temps comme dans le cas de la loi exponentielle. Par exemple, la probabilité de tomber en panne dans un instant donné ne reste pas constante dans le temps, mais augmente avec l'âge.
+    + Donnez la loi, l'espérance et la variance du temps $T_3$ nécessaire
+      pour traiter trois demandes.
+    + Quelle est la probabilité de terminer exactement deux demandes
+      dans les vingt premières minutes ?
+  ][
+    Le taux est $lambda=1/15$ par minute.
+    + La somme des trois durées suit la loi $"Gamma"\(3,1/15\)$.
+      $ expect(T_3)=45 thin "min", quad Var(T_3)=3 times 15^2=675 thin "min"^2. $
+    + Les fins de traitement forment un processus de Poisson homogène.
+      Le nombre $N(20)$ suit la loi $"Poisson"\(20/15\)$.
+      $ prob(N(20)=2)=frac((4/3)^2 e^(-4/3),2!)=8/9 e^(-4/3) approx 0.2343. $
+  ]
 
-Le taux de cette augmentation peut être contrôlé par un des paramètres de la loi (paramètre de forme).
-]
+  #divider[Loi de Weibull]
 
-// PDF d’origine, p. 27
-#course-page([Loi de Weibull])[
-Si $X$ suit une loi de $upright(W e i b u l l)\(delta\,beta\,gamma\)$ alors $ f\(x\)= cases(delim: "{", beta / delta (frac(x - gamma, delta))^(beta - 1) exp #h(-1em) {- (frac(x - gamma, delta))^beta}\, & x > gamma, 0\, & upright("sinon.")) $ On appelle $beta$ « paramètre de forme » et $delta$ « paramètre d'échelle ».
+  #page([Définition · Loi de Weibull])[
+    La *loi de Weibull* permet de modéliser une durée de vie lorsque
+    le risque de panne évolue avec l'âge. Elle dépend de trois paramètres.
 
-Si $gamma = 0$ et $beta = 1$, on retrouve la loi exponentielle de moyenne $delta$!
-]
+    - L'*échelle* $delta>0$ s'exprime dans l'unité de $X$.
+    - La *forme* $beta>0$ est sans unité.
+    - Le *seuil* $gamma in bb(R)$ est la borne inférieure du support.
 
-// PDF d’origine, p. 28
-#course-page([Fonction de répartition])[
-En posant $u = {\(s - gamma\)\/delta }^beta$ dans $integral_(- oo)^x f\(s\)thin d s$, on trouve $ F\(x\)= cases(delim: "{", 0\, & x < gamma, 1 - exp #h(-1em) {- (frac(x - gamma, delta))^beta}\, & x gt.eq gamma .) $ L'espérance et la variance de la loi de Weibull ont des formes un peu compliquées et ne sont pas à l'étude.
-]
+    Si $X tilde.op "Weibull"\(delta,beta,gamma\)$, alors
+    $
+      f_X\(x\) = cases(
+        frac(beta,delta) (frac(x-gamma,delta))^(beta-1)
+          e^(-(frac(x-gamma,delta))^beta) & "si " x>gamma,
+        0 & "sinon",
+      ).
+    $
+  ]
 
-// PDF d’origine, p. 29
-#course-page([Exemple 1])[
-Les panneaux de verre installés sur un édifice ont des durées de vie (en années) indépendantes et toutes de loi de $upright(W e i b u l l)\(20\,2\,0\)$. Ces panneaux sont vendus avec une garantie de 5 ans. Quelle est la probabilité qu'un panneau ne dure pas jusqu'à la fin de sa garantie?
-]
+  #page([Propriété · Répartition et survie de Weibull])[
+    Soit $X tilde.op "Weibull"\(delta,beta,gamma\)$ avec $delta,beta>0$.
+    Pour $x<gamma$, $F_X\(x\)=0$ et $S_X\(x\)=1$.
 
-// PDF d’origine, p. 30
-#course-page([Exemple 1 (suite)])[
-S'il en coûte 1000\$ pour remplacer un panneau qui ne survit pas jusqu'à la fin de la garantie et que l'on vend 500 tels panneaux, quel est le coût total espéré de la garantie?
-]
+    Pour $x>=gamma$, on pose $z=((x-gamma)/delta)^beta$.
+    $ F_X\(x\)=1-e^(-z), quad S_X\(x\)=prob(X>x)=e^(-z). $
 
-// PDF d’origine, p. 31
-#course-page([Exemple 2])[
-On vous dit que la durée de vie de votre iPod (en années) suit une loi de Weibull avec $beta = 3$, $delta = 4$ et $gamma = 0$.
+    En effet, le changement de variable donne
+    $ F_X\(x\)=integral_0^z e^(-u) dif u. $
 
-Quelle est la probabilité que votre iPod survive au moins 3 autres années (i) s'il est neuf? (ii) s'il est âgé de 2 ans?
-]
+    Pour tous $u<v$, $prob(u<X<v)=S_X\(u\)-S_X\(v\)$.
+  ]
 
-// PDF d’origine, p. 32
-#course-page([Exemple 2 (suite)])[
-Quelle est la durée de vie médiane de tels iPod (c-à-d le 50ème percentile de la distribution, c-à-d le moment tel que 50% des iPod durent moins longtemps et 50% des iPod durent plus longtemps)?
-]
+  #page([Loi de Weibull · Effet de la forme])[
+    #schema("densite-repartition-loi-weibull",
+      "Les courbes comparent les formes 0.7, 1 et 2, à échelle 1 et seuil 0.",
+      largeur: 615pt,
+    )
+    Ici $gamma=0$ et $delta=1$. Pour $beta=0.7$, la densité tend vers
+    l'infini à droite de 0. Pour $beta=1$, la loi est exponentielle.
+  ]
 
+  #page([Propriété · Moments de la loi de Weibull])[
+    Si $X tilde.op "Weibull"\(delta,beta,gamma\)$ avec $delta,beta>0$
+    et $gamma in bb(R)$, alors
+    $
+      expect(X) &= gamma + delta Gamma\(1+1/beta\), \
+      Var(X) &= delta^2 [Gamma\(1+2/beta\) - (Gamma\(1+1/beta\))^2].
+    $
+
+    Pour $r=1,2$, le changement de variable $z=((x-gamma)/delta)^beta$
+    permet de calculer les moments de $X-gamma$.
+    $ expect((X-gamma)^r)=delta^r integral_0^oo z^(r/beta) e^(-z) dif z
+      =delta^r Gamma\(1+r/beta\). $
+  ]
+
+  #question(corriges, [Durée de vie et coût de garantie des panneaux], espace: 128pt)[
+    La durée de vie $X$ d'un panneau, en années, suit une loi de Weibull
+    avec $delta=20$, $beta=2$ et $gamma=0$. La garantie dure cinq ans.
+
+    + Quelle est la probabilité d'une panne pendant la garantie ?
+    + Pour 500 panneaux vendus, quel est le coût moyen de la garantie
+      si chaque remplacement coûte 1 000 dollars ?
+  ][
+    + La probabilité de panne avant la fin de la garantie vaut
+      $ prob(X<=5)=1-e^(-(5/20)^2) approx 0.0606. $
+    + Par linéarité de l'espérance, le nombre moyen de remplacements
+      est $500 F_X\(5\)$. On garde la valeur exacte pour le calcul du coût.
+      $ 500 times 1 thin 000 times (1-e^(-(5/20)^2)) approx 30 thin 293 thin "dollars". $
+  ]
+
+  #question(corriges, [Durée de vie d'un iPod · Survie conditionnelle], espace: 130pt)[
+    La durée de vie $X$ d'un iPod suit une loi de Weibull avec
+    $delta=4$ ans, $beta=3$ et $gamma=0$.
+
+    + Quelle est la probabilité qu'un appareil neuf dure au moins trois ans ?
+    + Sachant qu'il fonctionne toujours après deux ans, quelle est la
+      probabilité qu'il dure au moins trois ans de plus ?
+  ][
+    + Pour un appareil neuf, $prob(X>=3)=e^(-(3/4)^3) approx 0.6558$.
+    + Il faut atteindre cinq ans sachant que l'appareil a atteint deux ans.
+      $
+        prob(X>=5 divides X>2) &= frac(prob(X>=5),prob(X>2)) \
+          &= frac(e^(-(5/4)^3),e^(-(2/4)^3)) approx 0.1607.
+      $
+    Le temps restant dépend de l'âge de l'appareil.
+  ]
+
+  #question(corriges, [Durée de vie d'un iPod · Médiane])[
+    Reprenons la loi de Weibull de paramètres $delta=4$ ans, $beta=3$
+    et $gamma=0$.
+
+    Quelle est la durée de vie médiane ? Interprétez-la en termes de survie.
+  ][
+    La médiane $m$ vérifie $S_X\(m\)=1/2$. Ainsi,
+    $ e^(-(m/4)^3)=1/2, quad (m/4)^3=ln(2). $
+    On obtient $m=4 (ln(2))^(1/3) approx 3.54$ ans.
+
+    La moitié des appareils fonctionnent encore à cet âge.
+  ]
 ]
