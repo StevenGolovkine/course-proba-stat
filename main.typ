@@ -20,11 +20,11 @@ ChatGPT a été utilisé comme assistant pour la rédaction et la révision. Le 
 #include "lectures/03-lois-discretes.typ"
 #include "lectures/04-lois-continues.typ"
 #include "lectures/05-lois-conjointes.typ"
-// #include "lectures/06-descriptive-statistics.typ"
-// #include "lectures/07-estimation-ponctuelle.typ"
-// #include "lectures/08-intervalles-confiance.typ"
-// #include "lectures/09-tests-hypotheses.typ"
-// #include "lectures/10-regression-lineaire.typ"
+#include "lectures/06-descriptive-statistics.typ"
+#include "lectures/07-estimation-ponctuelle.typ"
+#include "lectures/08-intervalles-confiance.typ"
+#include "lectures/09-tests-hypotheses.typ"
+#include "lectures/10-regression-lineaire.typ"
 
 #{
   pagebreak(weak: true)
