@@ -1,168 +1,262 @@
-#import "../theme.typ": *
-#let contenu(notes: false) = [
-// PDF d’origine, p. 25
-#divider[La covariance et la corrélation]
+#import "../theme.typ": divider
+#import "diapositives.typ": page, question, prob, expect, Var, Cov, Corr, schema, tableau, reseaux
 
-// PDF d’origine, p. 26
-#course-page([Covariance])[
-Si $X$ et $Y$ ne sont pas indépendantes, on peut mesurer leur association linéaire.
+#let contenu(corriges: false) = [
+  #divider[Covariance et corrélation]
 
-#strong[Définition.] La covariance entre deux v.a. $X$ et $Y$, dénotée $sigma_(X\,Y)$ ou $"Cov"\(X\,Y\)$, est donnée par $ sigma_(X Y) = "Cov"\(X\,Y\)= upright(E)\[\(X - upright(E)\(X\)\)\(Y - upright(E)\(Y\)\)\]. $
+  #page([Définition · Covariance])[
+    Soient $X$ et $Y$ de variances finies, de moyennes $mu_X$ et $mu_Y$.
+    La *covariance* est l'espérance du produit de leurs écarts à la moyenne :
+    $ Cov(X,Y)=expect((X-mu_X)(Y-mu_Y)). $
 
-On peut également écrire la covariance sous la forme suivante : $ "Cov"\(X\,Y\)= upright(E)\[X Y\]- upright(E)\[X\]upright(E)\[Y\]. $ La preuve est similaire à celle de $upright(V)\(X\)= upright(E)\(X^2\)- upright(E)\(X\)^2$.
-]
-#if notes [
-#teacher-note([Covariance])[
-#strong[PDF d'origine, p.~26]
+    Dans le cas discret, chaque couple contribue selon sa probabilité.
+    $ Cov(X,Y)=sum_x sum_y (x-mu_X)(y-mu_Y) p(x,y). $
 
-Rappel : $upright(V)\(X\)= upright(E)\[\(X - upright(E)\(X\)\)^2\]= upright(E)\[X X\]- upright(E)\[X\]upright(E)\[X\]$.
-]
-]
+    Les formules de covariance, de corrélation et de combinaison
+    linéaire s'appliquent aussi aux variables continues qui possèdent
+    les moments nécessaires.
+  ]
 
-// PDF d’origine, p. 27
-#course-page([Interprétation de la valeur de la covariance])[
-- #strong[Association positive :] Une valeur $sigma_(X Y) > 0$ signifie que les deux v.a. ont tendance à prendre des valeurs supérieures (ou inférieures) à leur moyenne respective en même temps.
+  #page([Quel signe pour le produit des écarts ?])[
+    #grid(
+      columns: (1fr, 410pt),
+      column-gutter: 20pt,
+      align: horizon,
+      [
+        Le produit $(x-mu_X)(y-mu_Y)$ est positif si les deux valeurs
+        sont du même côté de leur moyenne.
 
-- #strong[Association négative :] Une valeur $sigma_(X Y) < 0$ signifie que $X$ a tendance à prendre des valeurs supérieures à sa moyenne quand $Y$ prend des valeurs inférieures à sa moyenne et vice-versa.
+        Il est négatif pour des écarts de sens opposés et nul si
+        l'une des valeurs égale sa moyenne.
+      ],
+      schema("signe-produit-ecarts",
+        "Le produit est positif en haut à droite et en bas à gauche, négatif dans les deux autres quadrants.", 410pt),
+    )
 
-#strong[Unités :] l'unité de mesure de $"Cov"\(X\,Y\)$ est l'unité de mesure de $X$ multipliée par l'unité de mesure de $Y$. C'est donc assez difficile à interpréter…
-]
-#if notes [
-#teacher-note([Interprétation de la valeur de la covariance])[
-#strong[PDF d'origine, p.~27]
+    Une covariance positive indique que les contributions positives
+    dominent. Le poids de chaque couple dépend de l'ampleur des deux
+    écarts et de la probabilité du couple.
+  ]
 
-Les deux croquis placent en pointillés les droites $x = mu_X$ et $y = mu_Y$ pour illustrer les tendances positive et négative. Exemple d'unité : degrés Celsius multipliés par des secondes.
-]
-]
+  #page([Propriété · Formule de calcul de la covariance])[
+    Si $X$ et $Y$ ont des variances finies, alors
+    $ Cov(X,Y)=expect(X Y)-expect(X)expect(Y). $
 
-// PDF d’origine, p. 28
-#course-page([Propriétés de la covariance])[
-- $"Cov"\(X\,X\)= "Var"\(X\)$
+    Le produit $X Y$ est intégrable puisque $2 abs(X Y)<=X^2+Y^2$.
+    Les lois marginales donnent les deux moyennes. Pour la moyenne du
+    produit, on utilise la loi conjointe.
 
-- $"Cov"\(a X\,b Y\)= a b "Cov"\(X\,Y\)$
+    Dans le cas discret,
+    $ expect(X Y)=sum_x sum_y x y p(x,y). $
+  ]
 
-- $"Cov"\(X + c\,Y + d\)= "Cov"\(X\,Y\)$
+  #question(corriges, [Développer le produit des écarts], type: [À développer])[
+    Soient $X$ et $Y$ de variances finies, de moyennes $mu_X$ et $mu_Y$.
 
-- $upright(V)\(X + Y\)= upright(V)\(X\)+ upright(V)\(Y\)+ 2 "Cov"\(X\,Y\)$
+    En développant $(X-mu_X)(Y-mu_Y)$, retrouvez la formule de calcul
+    de la covariance. Où intervient la linéarité de l'espérance ?
+  ][
+    On développe le produit, puis on prend l'espérance terme à terme.
+    $
+      Cov(X,Y) &= expect((X-mu_X)(Y-mu_Y)) \
+        &= expect(X Y)-mu_Y expect(X)-mu_X expect(Y)+mu_X mu_Y \
+        &= expect(X Y)-mu_X mu_Y \
+        &= expect(X Y)-expect(X)expect(Y).
+    $
 
-- $upright(V)\(X - Y\)= upright(V)\(X\)+ upright(V)\(Y\)- 2 "Cov"\(X\,Y\)$
+    Les moyennes sont des constantes et sortent de l'espérance.
+  ]
 
-- $upright(V)\(a_0 + a_1 X + dots.h.c + a_k X_k\)= a_1^2 sigma_1^2 + dots.h.c + a_k^2 sigma_k^2 + 2 sum_(i < i') sum a_i a_(i') "Cov"\(X_i\,X_(i')\)$
-]
-#if notes [
-#teacher-note([Propriétés de la covariance])[
-#strong[PDF d'origine, p.~28]
+  #page([Propriétés · Covariance et changements d'échelle])[
+    Pour $X$ et $Y$ de variances finies et $a,b,c,d$ réels,
+    $
+      Cov(a X+c,b Y+d) &= a b Cov(X,Y), \
+      Cov(X,Y) &= Cov(Y,X), \
+      Cov(X,X) &= Var(X).
+    $
 
-Un trait bleu traverse les propriétés.
-]
-]
+    Les deux nouveaux écarts sont $a(X-mu_X)$ et $b(Y-mu_Y)$.
+    Le produit est donc multiplié par $a b$.
 
-// PDF d’origine, p. 29
-#course-page([])[
-#strong[QUIZ!]
+    La symétrie découle de la commutativité du produit.
+    Pour une même variable, le produit est le carré de l'écart.
+  ]
 
-- Que peut-on dire de $"Cov"\(5\,X\)$?
+  #question(corriges, [Changer l'unité de temps], type: [À développer])[
+    On mesure une température $X$ en degrés Celsius et un temps $Y$
+    en secondes. Les deux variances sont finies.
 
-- Vrai ou Faux : $"Cov"\(X\,3 Y\)= "Cov"\(Y\,3 X\)$?
+    Quelle est l'unité de $Cov(X,Y)$ ? Comment la covariance change-t-elle
+    si on exprime le temps en minutes ?
+  ][
+    L'unité de la covariance est le produit des unités de $X$ et de $Y$.
+    Ici, il s'agit de degrés Celsius multipliés par des secondes.
 
-- Si $X$ est mesurée en $""^compose upright(C)$ et $Y$ en secondes, quelles sont les unités de la covariance?
-]
-#if notes [
-#teacher-note([Page 29])[
-#strong[PDF d'origine, p.~29]
+    En minutes, le temps est $Y/60$. La propriété de changement
+    d'échelle donne
+    $ Cov(X,Y/60)=frac(1,60) Cov(X,Y). $
 
-Un trait bleu traverse le quiz. Les réponses sont données p.~46.
-]
-]
+    La covariance est divisée par 60. Son unité devient le degré Celsius
+    multiplié par la minute.
+  ]
 
-// PDF d’origine, p. 30
-#course-page([Coefficient de corrélation])[
-Mesure standardisée de la covariance :
+  #page([Propriété · Covariance de variables indépendantes])[
+    Si $X$ et $Y$ sont indépendantes et de variances finies, alors
+    $ Cov(X,Y)=0. $
 
-#strong[Définition.] Le coefficient de corrélation entre deux variables aléatoires $X$ et $Y$ est donné par $ rho = frac("Cov"\(X\,Y\), sqrt(upright(V)\[X\]upright(V)\[Y\])) = frac(sigma_(X Y), sigma_X sigma_Y) . $
+    Par indépendance, $expect(X Y)=expect(X)expect(Y)$.
+    Dans le cas discret, on peut séparer les deux sommes.
+    $
+      expect(X Y) &= sum_x sum_y x y p_X\(x\)p_Y\(y\) \
+        &= (sum_x x p_X\(x\))(sum_y y p_Y\(y\)) \
+        &= expect(X)expect(Y).
+    $
 
-#strong[Propriétés :]
+    La formule de calcul de la covariance donne alors zéro.
+  ]
 
-- $- 1 lt.eq rho lt.eq 1$
+  #page([Définition · Coefficient de corrélation])[
+    Soient $X$ et $Y$ de variances finies et strictement positives,
+    d'écarts-types $sigma_X$ et $sigma_Y$. Leur *coefficient de
+    corrélation* est
+    $ rho=Corr(X,Y)=frac(Cov(X,Y),sigma_X sigma_Y), quad -1<=rho<=1. $
 
-- Si $X perp Y$, alors $"Cov"\(X\,Y\)= 0$ et donc $rho = 0$. \ (théorème 3.2, p.~97)
-]
-#if notes [
-#teacher-note([Coefficient de corrélation])[
-#strong[PDF d'origine, p.~30]
+    Le coefficient est sans unité et a le même signe que la covariance.
+    Il mesure l'association *linéaire* entre les deux variables.
 
-Le coefficient n'a pas d'unité. Les deux croquis montrent une droite de pente négative lorsque $rho = - 1$ et positive lorsque $rho = 1$.
-]
-]
+    Avec $U=frac(X-mu_X,sigma_X)$ et $V=frac(Y-mu_Y,sigma_Y)$, on obtient
+    $ expect(U)=expect(V)=0, quad expect(U^2)=expect(V^2)=1, quad expect(U V)=rho. $
+  ]
 
-// PDF d’origine, p. 31
-#course-page([])[
-#align(center)[#illustration(image("figures/figure-01.svg"), w: 100%, h: 361pt)]
-]
+  #question(corriges, [Pourquoi la corrélation est-elle bornée ?], type: [À développer])[
+    Soient $U$ et $V$ les versions standardisées de $X$ et $Y$.
+    On sait que $expect(U^2)=expect(V^2)=1$ et $expect(U V)=rho$.
 
-// PDF d’origine, p. 32
-#course-page([Retour à l'exemple])[
-Calculer la covariance et la corrélation entre le nombre de maisons sans électricité dans le réseau $cal(X)$ et le nombre de maisons sans électricité dans le réseau $cal(Y)$.
-]
-#if notes [
-#teacher-note([Retour à l'exemple])[
-#strong[PDF d'origine, p.~32]
+    Développez les carrés de $U+V$ et de $U-V$. Utilisez leurs
+    espérances pour montrer que $-1<=rho<=1$.
+  ][
+    Les deux carrés sont positifs ou nuls. Par linéarité,
+    $
+      0<=expect((U+V)^2) &= expect(U^2)+2 expect(U V)+expect(V^2)=2+2 rho, \
+      0<=expect((U-V)^2) &= expect(U^2)-2 expect(U V)+expect(V^2)=2-2 rho.
+    $
 
-$"Cov"\(X\,Y\)= upright(E)\[X Y\]- upright(E)\[X\]upright(E)\[Y\]$. On a $upright(E)\[X\]= 0\,85$ et $upright(E)\[Y\]= 0\(0\,4\)+ 1\(0\,3\)+ 2\(0\,15\)+ 3\(0\,15\)= 1\,05$. La loi de $W = X Y$ s'obtient en regroupant les paires selon leur produit.
+    La première inégalité donne $rho>=-1$. La seconde donne $rho<=1$.
+    $ -1<=rho<=1. $
+  ]
 
-#figure(
-  align(center)[#table(
-    columns: 7,
-    align: (right,right,right,right,right,right,right,),
-    table.header([$w$], [0], [1], [2], [3], [4], [6],),
-    table.hline(),
-    [$upright(P)\(W = w\)$], [0,6], [0,1], [0,1], [0,1], [0,05], [0,05],
-  )]
-  , kind: table
-  )
+  #page([Propriété · Corrélation parfaite])[
+    Soient $X$ et $Y$ de variances finies et strictement positives,
+    de corrélation $rho$. Si $abs(rho)=1$, alors, avec probabilité 1,
+    $ Y=mu_Y+rho frac(sigma_Y,sigma_X)(X-mu_X). $
 
-Par exemple : $upright(P)\(W = 0\)= p_X\(0\)+ p\(1\,0\)+ p\(2\,0\)$ et $upright(P)\(W = 2\)= p\(1\,2\)+ p\(2\,1\)$.
-]
-]
+    En effet, une variable positive ou nulle d'espérance nulle vaut
+    zéro avec probabilité 1.
 
-// PDF d’origine, p. 33
-#course-page([Retour à l'exemple (suite)])[
-$ upright(E)\[X Y\] & = upright(E)\[W\]= sum_(w in R_W) w p_W\(w\)\
- & = 0\(0\,6\)+ 1\(0\,1\)+ 2\(0\,1\)+ 3\(0\,1\)+ 4\(0\,05\)+ 6\(0\,05\)= 1\,1\,\
-"Cov"\(X\,Y\) & = 1\,1 - 0\,85 dot.op 1\,05 = #box(stroke: black, inset: 3pt, [$ 0\,2075 $])\,\
-upright(E)\[X^2\] & = 0^2\(0\,4\)+ 1^2\(0\,35\)+ 2^2\(0\,25\)= 1\,35\,\
-upright(V)\(X\) & = 1\,35 - 0\,85^2 = 0\,6275\,\
-upright(E)\[Y^2\] & = 0^2\(0\,4\)+ 1^2\(0\,3\)+ 2^2\(0\,15\)+ 3^2\(0\,15\)= 2\,25\,\
-upright(V)\(Y\) & = 2\,25 - 1\,05^2 = 1\,1475 . $ $rho_(X\,Y) = frac("Cov"\(X\,Y\), sqrt(upright(V)\(X\)upright(V)\(Y\))) = frac(0\,2075, sqrt(0\,6275 dot.op 1\,1475)) approx 0\,2445$  Faible association positive.
-]
+    - Pour $rho=1$, on a $expect((U-V)^2)=0$, donc $V=U$.
+    - Pour $rho=-1$, on a $expect((U+V)^2)=0$, donc $V=-U$.
 
-// PDF d’origine, p. 34
-#course-page([Attention!])[
-Deux pièges à éviter au sujet de la corrélation :
+    Les couples sont sur une droite passant par $(mu_X,mu_Y)$.
+    Le signe de $rho$ donne le signe de sa pente.
+  ]
 
-- $rho\(X\,Y\)= 0 med arrow.r.double.not X perp Y$
+  #page([Lire quatre nuages de points])[
+    #grid(
+      columns: (1fr, 455pt),
+      column-gutter: 18pt,
+      align: horizon,
+      [
+        Les axes ont la même échelle. Dans chaque panneau,
+        les couples sont équiprobables.
 
-- $rho\(X\,Y\)$ mesure la corrélation linéaire. Deux variables peuvent être reliées sans que $rho\(X\,Y\)$ ne puisse le détecter.
-]
-#if notes [
-#teacher-note([Attention!])[
-#strong[PDF d'origine, p.~34]
+        En haut, les tendances linéaires sont de sens opposés.
 
-#figure(
-  align(center)[#table(
-    columns: 4,
-    align: (center,center,center,center,),
-    table.header([$p\(x\,y\)$], [$0$], [$1$], [$2$],),
-    table.hline(),
-    [0], [0], [1/4], [0],
-    [1], [1/4], [0], [1/4],
-    [2], [0], [1/4], [0],
-  )]
-  , kind: table
-  )
+        En bas, la grille et la courbe en U ont toutes deux
+        une corrélation nulle. Que peut-on dire de l'indépendance ?
+      ],
+      schema("nuages-correlation",
+        "En haut, deux tendances de corrélations -0.8 et 0.8. En bas, une grille et une courbe en U de corrélation nulle.", 455pt),
+    )
+  ]
 
-$upright(E)\[X\]= upright(E)\[Y\]= 1$, $upright(E)\[X Y\]= 2\(1\/4\)+ 2\(1\/4\)= 1$, donc $"Cov"\(X\,Y\)= 0$ et $rho = 0$. Or $p\(0\,0\)= 0 eq.not p_X\(0\)p_Y\(0\)= 1\/16$. Les variables sont dépendantes. Le second croquis illustre un nuage en U avec $rho approx 0$.
-]
-]
+  #question(corriges, [Grille et courbe en U], type: [À développer])[
+    Dans la grille, toutes les combinaisons des valeurs de $X$ et de $Y$
+    sont équiprobables. Sur la courbe en U, les valeurs opposées de $X$
+    sont équiprobables et donnent la même valeur de $Y$.
 
+    Expliquez pourquoi les deux corrélations sont nulles.
+    Dans quel cas $X$ détermine-t-il $Y$ ?
+  ][
+    *Grille.* Avec $m$ valeurs de $X$ et $n$ valeurs de $Y$, chaque
+    couple a une masse $1/(m n)=(1/m)(1/n)$. Les variables sont
+    indépendantes, donc la covariance et la corrélation sont nulles.
+
+    *Courbe en U.* La symétrie donne $mu_X=0$. Les couples $(x,y)$ et
+    $(-x,y)$ apportent des contributions opposées à la covariance.
+    $ x(y-mu_Y)p(x,y)+(-x)(y-mu_Y)p(-x,y)=0. $
+
+    La corrélation est nulle alors que $X$ détermine entièrement $Y$.
+  ]
+
+  #question(corriges, [Pannes · Loi du produit $W=X Y$], espace: 120pt)[
+    #reseaux([
+      Pour chaque case, calculez le produit $x y$.
+
+      Regroupez les cases qui donnent le même produit et trouvez la
+      loi de $W=X Y$.
+    ])
+  ][
+    Pour $W=0$, on retient la ligne $x=0$ et les deux autres cases de
+    la colonne $y=0$. Pour $W=2$, deux cases contribuent.
+    $
+      prob(W=0) &= prob(X=0)+p(1,0)+p(2,0)=0.40+0.10+0.10=0.60, \
+      prob(W=2) &= p(1,2)+p(2,1)=0.05+0.05=0.10.
+    $
+
+    #tableau((1.6fr, 1fr, 1fr, 1fr, 1fr, 1fr, 1fr),
+      table.header([$w$], [$0$], [$1$], [$2$], [$3$], [$4$], [$6$]),
+      [$prob(W=w)$], [$0.60$], [$0.10$], [$0.10$], [$0.10$], [$0.05$], [$0.05$],
+    )
+    Les six masses s'additionnent à 1.
+  ]
+
+  #question(corriges, [Pannes · Covariance des deux comptes], espace: 120pt)[
+    #reseaux([
+      Calculez les deux moyennes et l'espérance du produit $X Y$.
+      Vous pouvez utiliser la loi de $W$.
+
+      Que vaut $Cov(X,Y)$ ?
+    ])
+  ][
+    Les marges donnent
+    $
+      expect(X) &= 1 times 0.35+2 times 0.25=0.85, \
+      expect(Y) &= 1 times 0.30+2 times 0.15+3 times 0.15=1.05.
+    $
+
+    En pondérant chaque produit par sa masse, on obtient
+    $ expect(X Y)=1 times 0.10+2 times 0.10+3 times 0.10+4 times 0.05+6 times 0.05=1.10. $
+
+    $ Cov(X,Y)=1.10-0.85 times 1.05=0.2075. $
+  ]
+
+  #question(corriges, [Pannes · Corrélation des deux comptes], espace: 120pt)[
+    #reseaux([
+      On a $Cov(X,Y)=0.2075$.
+
+      Calculez les deux variances, puis la corrélation. Interprétez
+      son signe.
+    ])
+  ][
+    Les deux variances se calculent à partir des marges.
+    $
+      Var(X) &= 1^2 times 0.35+2^2 times 0.25-0.85^2=0.6275, \
+      Var(Y) &= 1^2 times 0.30+2^2 times 0.15+3^2 times 0.15-1.05^2=1.1475.
+    $
+
+    $ Corr(X,Y)=frac(Cov(X,Y),sqrt(Var(X) Var(Y)))
+      =frac(0.2075,sqrt(0.6275 times 1.1475)) approx 0.2445. $
+
+    Les deux comptes tendent à s'écarter de leurs moyennes dans le même sens.
+  ]
 ]

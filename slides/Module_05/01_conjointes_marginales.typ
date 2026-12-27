@@ -1,144 +1,158 @@
-#import "../theme.typ": *
-#let contenu(notes: false) = [
-// PDF d’origine, p. 1
-#title-slide()
-#if notes [
-#teacher-note([Page 1])[
-#strong[PDF d'origine, p.~1]
+#import "../theme.typ": divider
+#import "diapositives.typ": page, question, prob, expect, reseaux
 
-Le mot « discrètes » est surligné.
-]
-]
+#let contenu(corriges: false) = [
+  #page([Deux réseaux, une seule observation])[
+    Le réseau $cal(X)$ alimente deux maisons et le réseau $cal(Y)$ en
+    alimente trois. À un instant donné, on compte les maisons sans courant.
 
-// PDF d’origine, p. 2
-#divider[Vecteurs aléatoires]
+    - $X$ désigne le nombre de maisons touchées dans $cal(X)$.
+    - $Y$ désigne le nombre de maisons touchées dans $cal(Y)$.
 
-// PDF d’origine, p. 3
-#course-page([Vecteurs aléatoires])[
-Dans bien des situations, on peut s'intéresser au comportement aléatoire de plusieurs variables #strong[simultanément].
+    Les couples $(0,2)$ et $(2,0)$ donnent le même total $X+Y=2$.
+    Dans le premier cas, les deux maisons touchées sont dans $cal(Y)$.
+    Dans le second, elles sont dans $cal(X)$.
 
-- Le réservoir d'un barrage reçoit l'eau de 4 rivières. On sera intéressé par le comportement #strong[conjoint] de $upright(bold(X)) =\(X_1\,X_2\,X_3\,X_4\)$, où $X_i$ est le débit de la $i$-ème rivière.
+    *Que peut-on apprendre en conservant les deux comptes ?*
+  ]
 
-- Un système en parallèle fonctionne tant qu'au moins un de ses 3 composants fonctionne. Soit $Y_i$, la variable qui indique si le $i$-ème composant fonctionne. On sera intéressé par le comportement #strong[conjoint] de $upright(bold(Y)) =\(Y_1\,Y_2\,Y_3\)$.
+  #page([Définition · Vecteur aléatoire discret])[
+    Un *vecteur aléatoire* $(X_1,dots.h,X_n)$ est une liste ordonnée
+    de variables aléatoires définies sur le même espace échantillonnal
+    $cal(U)$. Chaque $X_i$ est une composante du vecteur.
 
-#strong[Pour notre cours : uniquement le cas de 2 variables aléatoires discrètes.]
-]
+    À chaque résultat $e in cal(U)$ correspond une réalisation
+    $ (X_1\(e\),dots.h,X_n\(e\)). $
 
-// PDF d’origine, p. 4
-#divider[Loi conjointe de 2 variables aléatoires]
+    Le vecteur est *discret* si l'ensemble de ses réalisations possibles
+    est fini ou dénombrable. C'est le cas lorsque toutes ses composantes
+    sont discrètes.
 
-// PDF d’origine, p. 5
-#course-page([Fonction de probabilité conjointe])[
-#strong[Définition.] La #strong[fonction de probabilité conjointe] de deux v.a. discrètes $X$ et $Y$ est la fonction $p\(x\,y\)$ qui associe à toute valeur possible $\(x\,y\)$ de $\(X\,Y\)$ la probabilité $upright(P)\(X = x upright(" et ") Y = y\)$ : $ p\(x\,y\)= upright(P)\(X = x upright(" et ") Y = Y\). $
+    Par exemple, les débits de quatre rivières mesurés au même instant
+    forment un vecteur de quatre composantes.
+  ]
 
-Puisque c'est une fonction de probabilité, on a :
+  #question(corriges, [Quelles valeurs peuvent se produire ensemble ?], type: [À développer])[
+    Pour les deux réseaux, $X in \{0,1,2\}$ et $Y in \{0,1,2,3\}$.
+    On relève maintenant $X$ et le total $T=X+Y$.
 
-- $0 lt.eq p\(x\,y\)lt.eq 1$ pour tout $\(x\,y\)$
+    + Le couple $(X,T)=(2,1)$ est-il possible ?
+    + Pour chaque valeur de $X$, donnez les valeurs possibles de $T$.
+  ][
+    Comme $0<=Y<=3$, les deux comptes vérifient $X<=T<=X+3$.
+    Le couple $(2,1)$ est impossible puisque $T$ serait inférieur à $X$.
 
-- $sum_x sum_y p\(x\,y\)= 1$
-]
-#if notes [
-#teacher-note([Fonction de probabilité conjointe])[
-#strong[PDF d'origine, p.~5]
+    $
+      X=0 &quad arrow.r quad T in \{0,1,2,3\}, \
+      X=1 &quad arrow.r quad T in \{1,2,3,4\}, \
+      X=2 &quad arrow.r quad T in \{2,3,4,5\}.
+    $
 
-Rappel : $p_X\(x\)= upright(P)\(X = x\)$. Dans la formule encadrée, le dernier $Y$ est entouré en rouge et un $y$ minuscule est écrit au-dessus. La somme de toutes les cases du tableau vaut 1.
-]
-]
+    Pour chaque valeur de $X$, on ajoute successivement 0, 1, 2 et 3.
+  ]
 
-// PDF d’origine, p. 6
-#course-page([Exemple])[
-On considère un réseau d'alimentation électrique divisé en deux parties : le réseau $cal(X)$ alimente 2 maisons et le réseau $cal(Y)$ alimente 3 maisons. Parfois, il y a des problèmes avec le réseau et le courant ne se rend pas à toutes les maisons.
+  #divider[Lois conjointes et marginales]
 
-On définit les variables suivantes : \ $X =$ nombre de maisons du réseau $cal(X)$ sans électricité \ $Y =$ nombre de maisons du réseau $cal(Y)$ sans électricité
+  #page([Définition · Fonction de masse conjointe])[
+    La *loi conjointe* de deux variables discrètes $X$ et $Y$ est la
+    loi du couple $(X,Y)$. Sa fonction de masse $p$ vérifie
+    $ p(x,y)=prob((X,Y)=(x,y))=prob(X=x,Y=y). $
 
-Une fonction de probabilité conjointe possible pour ces variables aléatoires est :
+    La virgule indique que les deux conditions sont réunies. On a
+    $ p(x,y)>=0, quad sum_x sum_y p(x,y)=1. $
 
-#figure(
-  align(center)[#table(
-    columns: 7,
-    align: (center,center,center,center,center,center,center,),
-    [$p\(x\,y\)$], [], table.cell(align: center, colspan: 5)[$y$],
-    [], [], [0], [1], [2], [3], [Total],
-    [], [0], [0,2], [0,15], [0,05], [0], [0,4],
-    [$x$], [1], [0,1], [0,1], [0,05], [0,1], [0,35],
-    [], [2], [0,1], [0,05], [0,05], [0,05], [0,25],
-    [], [Total], [0,4], [0,3], [0,15], [0,15], [1],
-  )]
-  , kind: table
-  )
-]
-#if notes [
-#teacher-note([Exemple])[
-#strong[PDF d'origine, p.~6]
+    Les couples distincts sont incompatibles. Pour tout ensemble $A$
+    de couples, on additionne leurs masses.
+    $ prob((X,Y) in A)=sum_((x,y) in A) p(x,y). $
+  ]
 
-La case entourée correspond à $p\(0\,2\)= upright(P)\(X = 0\,Y = 2\)= 0\,05$. La dernière colonne donne $p_X\(x\)$, la dernière ligne donne $p_Y\(y\)$ et la dernière case donne le total, 1.
-]
-]
+  #question(corriges, [Pannes dans deux réseaux · Lire une case], espace: 120pt)[
+    #reseaux([
+      La ligne $x$ et la colonne $y$ donnent la masse $p(x,y)$.
 
-// PDF d’origine, p. 7
-#divider[Lois marginales]
+      Vérifiez que la somme vaut 1. Interprétez $p(0,2)$ et $p(0,3)$.
+    ], totaux: false)
+  ][
+    #reseaux([
+      Les trois totaux de lignes donnent
+      $ 0.40+0.35+0.25=1. $
 
-// PDF d’origine, p. 8
-#course-page([Lois marginales])[
-#strong[Définition.] Soit $p\(x\,y\)$, la fonction de probabilité conjointe de $X$ et $Y$. Alors les #strong[fonctions de probabilité marginales] de $X$ et $Y$ sont respectivement données par $ p_X\(x\)= upright(P)\(X = x\) & = sum_y p\(x\,y\)\
-p_Y\(y\)= upright(P)\(Y = y\) & = sum_x p\(x\,y\). $
-]
-#if notes [
-#teacher-note([Lois marginales])[
-#strong[PDF d'origine, p.~8]
+      Les masses sont toutes positives ou nulles.
+    ], selection: ((0,2),(0,3)))
 
-Pour $p_X\(x\)$, on additionne la ligne $x$ du tableau. Pour $p_Y\(y\)$, on additionne la colonne $y$.
-]
-]
+    La probabilité que seules deux maisons de $cal(Y)$ soient touchées
+    vaut $p(0,2)=0.05$. Dans ce modèle, $p(0,3)=0$.
+  ]
 
-// PDF d’origine, p. 9
-#course-page([Retour à l'exemple])[
-On peut calculer les deux fonctions de probabilité marginales :
-]
-#if notes [
-#teacher-note([Retour à l'exemple])[
-#strong[PDF d'origine, p.~9]
+  #question(corriges, [Pannes dans deux réseaux · Regrouper les cases], espace: 120pt)[
+    #reseaux([
+      Repérez les couples qui réalisent chaque événement, puis calculez
+      les probabilités.
 
-#figure(
-  align(center)[#table(
-    columns: 4,
-    align: (center,center,center,center,),
-    table.header([$x$], [0], [1], [2],),
-    table.hline(),
-    [$p_X\(x\)$], [0,4], [0,35], [0,25],
-  )]
-  , kind: table
-  )
+      + $X+Y=1$
+      + $X<=1$ et $Y>=2$
+    ], totaux: false)
+  ][
+    #reseaux([
+      Pour $X+Y=1$, les deux couples sont $(0,1)$ et $(1,0)$.
+      $ prob(X+Y=1)=0.15+0.10=0.25. $
+    ], selection: ((0,1),(1,0)))
 
- 
+    Pour $X<=1$ et $Y>=2$, on retient les lignes 0 et 1 et les colonnes 2 et 3.
+    $
+      prob(X<=1,Y>=2) &= p(0,2)+p(0,3)+p(1,2)+p(1,3) \
+        &= 0.05+0+0.05+0.10=0.20.
+    $
+  ]
 
-#figure(
-  align(center)[#table(
-    columns: 5,
-    align: (center,center,center,center,center,),
-    table.header([$y$], [0], [1], [2], [3],),
-    table.hline(),
-    [$p_Y\(y\)$], [0,4], [0,3], [0,15], [0,15],
-  )]
-  , kind: table
-  )
+  #page([Définition · Lois marginales])[
+    Les *lois marginales* sont les lois de $X$ et de $Y$ prises
+    séparément. À partir de la masse conjointe $p$, on obtient
+    $
+      p_X\(x\) &= prob(X=x)=sum_y p(x,y), \
+      p_Y\(y\) &= prob(Y=y)=sum_x p(x,y).
+    $
 
-La note écrit aussi $p_X\(x\)$ par cas : $0\,4$ si $x = 0$, $0\,35$ si $x = 1$, $0\,25$ si $x = 2$ et 0 sinon. $ upright(P)\(X = 0\) & = sum_y p\(0\,y\)= p\(0\,0\)+ p\(0\,1\)+ p\(0\,2\)+ p\(0\,3\)\
- & = 0\,2 + 0\,15 + 0\,05 + 0 = 0\,4\,\
-upright(P)\(Y = 0\) & = sum_x p\(x\,0\)= 0\,2 + 0\,1 + 0\,1 = 0\,4 . $
-]
-]
+    On fixe $x$ et on additionne les cases de la *ligne* $x$ pour
+    obtenir $p_X\(x\)$. Pour $p_Y\(y\)$, on additionne les cases
+    de la *colonne* $y$.
 
-// PDF d’origine, p. 10
-#course-page([Retour à l'exemple])[
-Quelle est la probabilité qu'il n'y ait aucune maison sans électricité dans le réseau $cal(X)$?
-]
-#if notes [
-#teacher-note([Retour à l'exemple])[
-#strong[PDF d'origine, p.~10]
+    Chaque case est comptée une fois dans chaque loi marginale.
+    $ sum_x p_X\(x\)=sum_y p_Y\(y\)=1. $
+  ]
 
-$ upright(P)\(X = 0\)= p_X\(0\)= 0\,4 . $ Pour le calcul ultérieur de la covariance, $ upright(E)\[X\]= sum_(x in R_X) x p_X\(x\)= 0 dot.op 0\,4 + 1 dot.op 0\,35 + 2 dot.op 0\,25 = 0\,85 med upright("maison") . $
-]
-]
+  #question(corriges, [Probabilités marginales des pannes], espace: 120pt)[
+    #reseaux([
+      Complétez les marges du tableau.
 
+      Quelle est la probabilité que toutes les maisons de $cal(X)$
+      aient du courant ? Et dans $cal(Y)$ ?
+    ], totaux: false)
+  ][
+    #reseaux([
+      La dernière colonne donne la loi de $X$ et la dernière ligne,
+      celle de $Y$.
+    ], selection: ((0,4),(3,0)))
+
+    $
+      p_X\(0\) &= 0.20+0.15+0.05+0=0.40, \
+      p_Y\(0\) &= 0.20+0.10+0.10=0.40.
+    $
+    Chaque réseau a une probabilité de 0.40 d'alimenter toutes ses maisons.
+  ]
+
+  #question(corriges, [Pannes · Probabilité et moyenne à partir des marges], espace: 120pt)[
+    #reseaux([
+      + Quelle est la probabilité qu'au moins deux maisons de $cal(Y)$
+        soient touchées ?
+      + Combien de maisons sont touchées en moyenne dans $cal(X)$ ?
+    ])
+  ][
+    + On additionne les masses de 2 et de 3 dans la loi de $Y$.
+      $ prob(Y>=2)=p_Y\(2\)+p_Y\(3\)=0.15+0.15=0.30. $
+    + On pondère chaque valeur de $X$ par sa masse marginale.
+      $ expect(X)=sum_x x p_X\(x\)=0 times 0.40+1 times 0.35+2 times 0.25=0.85. $
+
+    Le nombre moyen de maisons touchées dans $cal(X)$ vaut 0.85.
+  ]
 ]

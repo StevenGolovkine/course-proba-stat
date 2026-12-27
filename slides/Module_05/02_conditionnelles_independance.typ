@@ -1,188 +1,257 @@
-#import "../theme.typ": *
-#let contenu(notes: false) = [
-// PDF d’origine, p. 11
-#divider[Lois conditionnelles]
+#import "../theme.typ": divider
+#import "diapositives.typ": page, question, prob, expect, Var, tableau, reseaux
 
-// PDF d’origine, p. 12
-#course-page([Lois conditionnelles])[
-#strong[Définition.] Soit $p\(x\,y\)$, la fonction de probabilité conjointe de $X$ et $Y$. Alors les #strong[fonctions de probabilité conditionnelles] de $X$ sachant $Y$ et de $Y$ sachant $X$ sont respectivement données par $ p_(X\|y)\(x\)= upright(P)\(X = x divides Y = y\)= frac(upright(P)\(X = x upright(" et ") Y = y\), upright(P)\(Y = y\)) = frac(p\(x\,y\), p_Y\(y\)) $
+#let contenu(corriges: false) = [
+  #divider[Lois conditionnelles]
 
-\(fonction de $x$ pour une valeur de $y$ fixe)
+  #page([Définition · Lois conditionnelles])[
+    Pour deux variables discrètes $X$ et $Y$, on fixe la valeur connue
+    et on calcule les masses de l'autre variable.
 
-$ p_(Y\|x)\(y\)= upright(P)\(Y = y divides X = x\)= frac(upright(P)\(X = x upright(" et ") Y = y\), upright(P)\(X = x\)) = frac(p\(x\,y\), p_X\(x\)) $
+    Si $p_X\(x\)>0$, la *loi de $Y$ sachant $X=x$* est donnée par
+    $ p_(Y divides x)(y)=prob(Y=y divides X=x)=frac(p(x,y),p_X\(x\)). $
 
-\(fonction de $y$ pour une valeur de $x$ fixe)
-]
-#if notes [
-#teacher-note([Lois conditionnelles])[
-#strong[PDF d'origine, p.~12]
+    Si $p_Y\(y\)>0$, la *loi de $X$ sachant $Y=y$* est donnée par
+    $ p_(X divides y)(x)=prob(X=x divides Y=y)=frac(p(x,y),p_Y\(y\)). $
 
-Rappel : $upright(P)\(A divides B\)= upright(P)\(A inter B\)\/upright(P)\(B\)$. Notation manuscrite : $p_(X\|y)\(x\)= p_(X\|Y = y)\(x\)$.
-]
-]
+    Le dénominateur est la probabilité de l'événement connu.
+    On divise par le total de la ligne $x$ ou de la colonne $y$.
+  ]
 
-// PDF d’origine, p. 13
-#course-page([Retour à l'exemple])[
-On peut calculer les fonctions de probabilité conditionnelles :
-]
-#if notes [
-#teacher-note([Retour à l'exemple])[
-#strong[PDF d'origine, p.~13]
+  #question(corriges, [Pourquoi la somme des masses vaut-elle 1 ?], type: [À développer])[
+    Soit $x$ tel que $p_X\(x\)>0$. On divise chaque masse de la ligne
+    $x$ par le total de cette ligne.
 
-#figure(
-  align(center)[#table(
-    columns: 5,
-    align: (center,center,center,center,center,),
-    table.header([$y$], [0], [1], [2], [3],),
-    table.hline(),
-    [$p_(Y\|2)\(y\)$], [0,4], [0,2], [0,2], [0,2],
-  )]
-  , kind: table
-  )
+    Montrez que les masses obtenues forment une loi de probabilité
+    sur les valeurs de $Y$.
+  ][
+    Chaque masse conditionnelle est positive ou nulle puisque
+    $p(x,y)>=0$ et $p_X\(x\)>0$.
 
-$ p_(Y\|2)\(0\) & = upright(P)\(Y = 0 divides X = 2\)= p\(2\,0\)\/p_X\(2\)= 0\,1\/0\,25 = 0\,4\,\
-p_(Y\|2)\(1\) & = p\(2\,1\)\/p_X\(2\)= 0\,05\/0\,25 = 0\,2\,\
-p_(Y\|2)\(2\) & = p\(2\,2\)\/p_X\(2\)= 0\,05\/0\,25 = 0\,2\,\
-p_(Y\|2)\(3\) & = p\(2\,3\)\/p_X\(2\)= 0\,05\/0\,25 = 0\,2 . $ Vérification : $0\,4 + 0\,2 + 0\,2 + 0\,2 = 1$.
-]
-]
+    La valeur de $x$ est fixée. Le dénominateur est donc le même
+    pour toute la somme.
+    $
+      sum_y p_(Y divides x)(y)
+        &= sum_y frac(p(x,y),p_X\(x\)) \
+        &= frac(sum_y p(x,y),p_X\(x\))=frac(p_X\(x\),p_X\(x\))=1.
+    $
+  ]
 
-// PDF d’origine, p. 14
-#course-page([Retour à l'exemple])[
-Quelle est la probabilité qu'il y ait une maison du réseau $cal(Y)$ sans électricité s'il y a 2 maisons du réseau $cal(X)$ sans électricité?
-]
-#if notes [
-#teacher-note([Retour à l'exemple])[
-#strong[PDF d'origine, p.~14]
+  #question(corriges, [Pannes · La loi de $Y$ sachant $X=2$], espace: 120pt)[
+    #reseaux([
+      Les deux maisons de $cal(X)$ sont sans courant.
 
-$ upright(P)\(Y = 1 divides X = 2\)= p_(Y\|2)\(1\)= frac(p\(2\,1\), p_X\(2\)) = frac(0\,05, 0\,25) = 0\,2 . $ On divise la ligne $x = 2$ du tableau par $p_X\(2\)= 0\,25$.
-]
-]
+      Donnez la loi de $Y$ dans ce cas. Quelle est la probabilité
+      qu'une seule maison de $cal(Y)$ soit touchée ? Au moins deux ?
+    ])
+  ][
+    On divise la ligne $x=2$ par son total, $p_X\(2\)=0.25$.
+    $ prob(Y=1 divides X=2)=frac(p(2,1),p_X\(2\))=frac(0.05,0.25)=0.20. $
 
-// PDF d’origine, p. 15
-#course-page([Espérance conditionnelle])[
-Puisque la fonction de probabilité conditionnelle d'une v.a. est une fonction de probabilité en bonne et due forme, on peut s'en servir pour calculer des espérances, variances, etc.
+    #tableau((1.6fr, 1fr, 1fr, 1fr, 1fr, 1fr),
+      table.header([$y$], [$0$], [$1$], [$2$], [$3$], [Total]),
+      [$p(2,y)$], [$0.10$], [$0.05$], [$0.05$], [$0.05$], [$0.25$],
+      [$p_(Y divides 2)(y)$], [$0.40$], [$0.20$], [$0.20$], [$0.20$], [$1$],
+    )
 
-#strong[Définition.] Les #strong[espérances conditionnelles] de $X$ sachant $Y$ et de $Y$ sachant $X$ sont respectivement données par $ upright(E)\[X\|y\]= sum_x x thin p_(X\|y)\(x\)#h(2em) upright(E)\[Y\|x\]= sum_y y thin p_(Y\|x)\(y\). $
+    $ prob(Y>=2 divides X=2)=0.20+0.20=0.40. $
+  ]
 
-Nous avons donc également
+  #question(corriges, [Pannes · Inverser le conditionnement], espace: 120pt)[
+    #reseaux([
+      Une seule maison de $cal(Y)$ est touchée. Quelle est la
+      probabilité que les deux maisons de $cal(X)$ le soient aussi ?
 
-- $upright(E)\[g\(X\)\|y\]= sum_x g\(x\)p_(X\|y)\(x\)$
+      Comparez avec $prob(Y=1 divides X=2)$.
+    ])
+  ][
+    #reseaux([
+      La case $(2,1)$ reste la même. Le total de la colonne $y=1$
+      vaut $0.30$.
+      $ prob(X=2 divides Y=1)=frac(0.05,0.30)=1/6. $
+    ], selection: ((2,1),(3,1)))
 
-- $upright(E)\[g\(Y\)\|x\]= sum_y g\(y\)p_(Y\|x)\(y\)$
-]
-#if notes [
-#teacher-note([Espérance conditionnelle])[
-#strong[PDF d'origine, p.~15]
+    Dans l'autre sens, le total de la ligne $x=2$ vaut $0.25$.
+    $ prob(Y=1 divides X=2)=frac(0.05,0.25)=1/5. $
+  ]
 
-Rappel : $upright(E)\[X\]= sum_x x p_X\(x\)$. Exemple : $upright(E)\[Y^2\|x\]= sum_y y^2 p_(Y\|x)\(y\)$.
-]
-]
+  #page([Définition · Espérance conditionnelle])[
+    Soit $p_X\(x\)>0$. L'*espérance conditionnelle* de $Y$ sachant
+    $X=x$ est la moyenne calculée avec la loi de $Y$ dans ce cas.
+    Si elle existe,
+    $ expect(Y divides X=x)=sum_y y p_(Y divides x)(y). $
 
-// PDF d’origine, p. 16
-#course-page([Retour à l'exemple])[
-Quelle est l'espérance du nombre de maisons sans électricité dans le réseau $cal(Y)$ s'il y a 2 maisons sans électricité dans le réseau $cal(X)$? Quelle est sa variance?
-]
-#if notes [
-#teacher-note([Retour à l'exemple])[
-#strong[PDF d'origine, p.~16]
+    Plus généralement, pour une fonction $g$ dont l'espérance
+    conditionnelle existe,
+    $ expect(g(Y) divides X=x)=sum_y g(y) p_(Y divides x)(y). $
 
-$ upright(E)\[Y\|X = 2\] & = sum_(y in R_Y) y p_(Y\|2)\(y\)\
- & = 0 dot.op 0\,4 + 1 dot.op 0\,2 + 2 dot.op 0\,2 + 3 dot.op 0\,2\
- & = 1\,2 med upright("maison") = mu . $ Le poids du troisième terme est $p_(Y\|2)\(2\)= upright(P)\(Y = 2 divides X = 2\)$. $ upright(V)\[Y\|X = 2\]= upright(E)\[Y^2\|X = 2\]- upright(E)\[Y\|X = 2\]^2. $ La page manuscrite suivante poursuit le calcul.
-]
-]
+    Pour les moments de $X$ sachant $Y=y$, on utilise les masses
+    $p_(X divides y)(x)$ lorsque $p_Y\(y\)>0$.
+  ]
 
-// PDF d’origine, p. 17
-#course-page([])[
-$ upright(E)\[Y^2\|X = 2\] & = sum_(y in R_Y) y^2 p_(Y\|2)\(y\)\
- & = 0^2 dot.op 0\,4 + 1^2 dot.op 0\,2 + 2^2 dot.op 0\,2 + 3^2 dot.op 0\,2 = 2\,8 .\
-upright(V)\[Y\|X = 2\] & = 2\,8 - 1\,2^2 = #box(stroke: black, inset: 3pt, [$ 1\,36 med upright("maison")^2 $]) . $ Autre façon : $ upright(V)\[Y\|X = 2\] & = sum_y\(y - mu\)^2p_(Y\|2)\(y\)\
- & =\(0 - 1\,2\)^2thin 0\,4 +\(1 - 1\,2\)^2thin 0\,2 +\(2 - 1\,2\)^2thin 0\,2 +\(3 - 1\,2\)^2thin 0\,2\
- & = 0\,576 + 0\,008 + 0\,128 + 0\,648 = 1\,36 . $
-]
+  #page([Définition · Variance conditionnelle])[
+    Si $p_X\(x\)>0$ et que le moment conditionnel d'ordre deux
+    est fini, la *variance conditionnelle* de $Y$ sachant $X=x$
+    mesure sa dispersion autour de sa moyenne conditionnelle.
 
-// PDF d’origine, p. 18
-#divider[Indépendance de variables aléatoires]
+    $ Var(Y divides X=x)=expect(Y^2 divides X=x)-(expect(Y divides X=x))^2. $
 
-// PDF d’origine, p. 19
-#course-page([Événements indépendants])[
-Rappel :
+    On obtient le premier terme en choisissant $g(y)=y^2$.
+    $ expect(Y^2 divides X=x)=sum_y y^2 p_(Y divides x)(y). $
 
-#strong[Définition.] Soient $A$ et $B$ deux événements de $S$. On dit que $A$ et $B$ sont #strong[indépendants], dénoté $A perp B$, si, et seulement si, $ upright(P)\(A inter B\)= upright(P)\(A\)upright(P)\(B\). $
+    Les deux moments utilisent la même loi conditionnelle.
+  ]
 
-Supposons que $upright(P)\(B\)> 0$, de sorte que $upright(P)\(A\|B\)$ est bien définie.
+  #question(corriges, [Moments conditionnels du nombre de pannes])[
+    Les deux maisons de $cal(X)$ sont sans courant. Voici la loi de
+    $Y$ sachant $X=2$.
 
-- Si $A perp B$, alors $upright(P)\(A\|B\)= upright(P)\(A\)$.
+    #tableau((1.5fr, 1fr, 1fr, 1fr, 1fr),
+      table.header([$y$], [$0$], [$1$], [$2$], [$3$]),
+      [$p_(Y divides 2)(y)$], [$0.40$], [$0.20$], [$0.20$], [$0.20$],
+    )
 
-- Si $upright(P)\(A\)> 0$ aussi, alors $upright(P)\(A\|B\)= upright(P)\(A\)arrow.l.r.double A perp B$.
-]
-#if notes [
-#teacher-note([Événements indépendants])[
-#strong[PDF d'origine, p.~19]
+    Combien de maisons de $cal(Y)$ sont touchées en moyenne ?
+    Quelle est la variance de ce nombre ?
+  ][
+    On pondère d'abord les comptes, puis leurs carrés.
+    $
+      expect(Y divides X=2) &= 0 times 0.40+(1+2+3) times 0.20=1.20, \
+      expect(Y^2 divides X=2) &= 0^2 times 0.40+(1^2+2^2+3^2) times 0.20=2.80.
+    $
 
-L'annotation précise que $B$ n'influence pas la probabilité de $A$.
-]
-]
+    On soustrait le carré de la moyenne conditionnelle.
+    $ Var(Y divides X=2)=2.80-1.20^2=1.36. $
+  ]
 
-// PDF d’origine, p. 20
-#course-page([Retour à l'exemple])[
-Est-ce que les événements suivants sont indépendants : \ $E_1 =$ Il y a deux maisons sans électricité dans le réseau $cal(X)$. \ $E_2 =$ Il y a au moins une maison sans électricité dans le réseau $cal(Y)$?
-]
-#if notes [
-#teacher-note([Retour à l'exemple])[
-#strong[PDF d'origine, p.~20]
+  #divider[Indépendance]
 
-On vérifie si $upright(P)\(E_1 inter E_2\)= upright(P)\(E_1\)upright(P)\(E_2\)$. $ upright(P)\(E_1\) & = upright(P)\(X = 2\)= p_X\(2\)= 0\,25\,\
-upright(P)\(E_2\) & = upright(P)\(Y gt.eq 1\)= 1 - upright(P)\(Y = 0\)= 1 - 0\,4 = 0\,6\,\
-upright(P)\(E_1 inter E_2\) & = upright(P)\(X = 2\,Y gt.eq 1\)= p\(2\,1\)+ p\(2\,2\)+ p\(2\,3\)\
- & = 0\,05 + 0\,05 + 0\,05 = 0\,15 . $ Comme $0\,25 dot.op 0\,6 = 0\,15$, $E_1 perp E_2$.
-]
-]
+  #page([Définition · Indépendance de deux événements])[
+    Deux événements $A$ et $B$ sont *indépendants* si et seulement si
+    $ prob(A inter B)=prob(A)prob(B). $
 
-// PDF d’origine, p. 21
-#course-page([Indépendance de variables aléatoires])[
-#strong[Définition.] Deux v.a. $X$ et $Y$ sont #strong[indépendantes] si, et seulement si, $ p\(x\,y\)= p_X\(x\)p_Y\(y\)\,med forall x\,y $
+    Lorsque $prob(B)>0$, on peut diviser les deux membres par $prob(B)$.
+    La condition d'indépendance équivaut alors à
+    $ prob(A divides B)=prob(A). $
 
-- Si on a $p\(x\,y\)$ et que l'on veut savoir si $X perp Y$, on doit obtenir $p_X\(x\)$ et $p_Y\(y\)$ et ensuite on vérifie si $p\(x\,y\)= p_X\(x\)p_Y\(y\)$ pour toutes les paires de valeurs possibles.
+    Apprendre que $B$ s'est produit laisse la probabilité de $A$
+    à la même valeur.
+  ]
 
-- Si on a $p_X\(x\)$ et $p_Y\(y\)$ et que l'on nous demande de calculer $p\(x\,y\)$, il n'est pas possible de le faire … sauf si on nous dit que $X perp Y$, auquel cas $p\(x\,y\)= p_X\(x\)p_Y\(y\)$.
-]
-#if notes [
-#teacher-note([Indépendance de variables aléatoires])[
-#strong[PDF d'origine, p.~21]
+  #question(corriges, [Indépendance de deux événements liés aux pannes], espace: 120pt)[
+    #reseaux([
+      $ E_1=\{X=2\}, quad E_2=\{Y>=1\}. $
 
-S'il existe au moins un couple $\(x\,y\)$ où $p\(x\,y\)eq.not p_X\(x\)p_Y\(y\)$, alors $X ⟂̸ Y$.
-]
-]
+      Ces deux événements sont-ils indépendants ? Justifiez à partir
+      du tableau.
+    ])
+  ][
+    #reseaux([
+      $ prob(E_1)=0.25, $
+      $ prob(E_2)=1-0.40=0.60. $
 
-// PDF d’origine, p. 22
-#course-page([Conséquence de l'indépendance])[
-#strong[Théorème.] Deux v.a. $X$ et $Y$ sont indépendantes si, et seulement si $ p_(Y\|x)\(y\)= p_Y\(y\)quad upright("et") quad p_(X\|y)\(x\)= p_X\(x\) $ pour toutes les valeurs possibles de $x$ et $y$.
-]
+      L'intersection correspond aux trois cases surlignées.
+    ], selection: ((2,1),(2,2),(2,3)))
 
-// PDF d’origine, p. 23
-#course-page([Retour à l'exemple])[
-Le nombre de maisons sans électricité dans le réseau $cal(X)$ est-il indépendant du nombre de maisons sans électricité dans le réseau $cal(Y)$?
-]
-#if notes [
-#teacher-note([Retour à l'exemple])[
-#strong[PDF d'origine, p.~23]
+    $ prob(E_1 inter E_2)=0.05+0.05+0.05=0.15=0.25 times 0.60. $
 
-On doit vérifier $p\(x\,y\)= p_X\(x\)p_Y\(y\)$ pour tout $\(x\,y\)$. Comme $p\(0\,3\)= 0$, $p_X\(0\)eq.not 0$ et $p_Y\(3\)eq.not 0$, $ p\(0\,3\)eq.not p_X\(0\)p_Y\(3\)\,#h(2em) 0 eq.not 0\,4 dot.op 0\,15 = 0\,06 . $ Ainsi $X ⟂̸ Y$. « Un seul couple suffit ! » Autre contre-exemple : $ p\(0\,0\)= 0\,2 eq.not p_X\(0\)p_Y\(0\)= 0\,4 dot.op 0\,4 = 0\,16 . $
-]
-]
+    Les événements sont indépendants. On retrouve aussi
+    $prob(E_2 divides E_1)=0.15/0.25=0.60$.
+  ]
 
-// PDF d’origine, p. 24
-#course-page([Un autre exemple])[
-Soient $X$ et $Y$ deux v.a. ayant comme fonctions de probabilité respectives $p_X\(x\)= 1\/3$ pour $x = 1\,2$ et $p_X\(x\)= 1\/6$ pour $x = 3\,4$, et $p_Y\(y\)= 1\/2$ pour $y = 4\,5$. Quelle est la fonction de probabilité conjointe de $X$ et $Y$?
-]
-#if notes [
-#teacher-note([Un autre exemple])[
-#strong[PDF d'origine, p.~24]
+  #page([Définition · Indépendance de deux variables discrètes])[
+    Deux variables discrètes $X$ et $Y$ sont *indépendantes*,
+    ce qu'on note $X perp Y$, si et seulement si, pour tout couple $(x,y)$,
+    $ p(x,y)=p_X\(x\)p_Y\(y\). $
 
-Un grand trait violet traverse l'énoncé.
-]
-]
+    On compare chaque masse au produit des deux totaux correspondants.
+    Une seule case où l'égalité échoue suffit à établir la dépendance.
 
+    En cas d'indépendance, pour tous ensembles de valeurs $C$ et $D$,
+    $
+      prob(X in C,Y in D) &= sum_(x in C) sum_(y in D) p_X\(x\)p_Y\(y\) \
+        &= prob(X in C)prob(Y in D).
+    $
+  ]
+
+  #page([Théorème · Indépendance et lois conditionnelles])[
+    Soient $X$ et $Y$ deux variables discrètes. Les trois conditions
+    suivantes sont équivalentes :
+
+    + $X$ et $Y$ sont indépendantes.
+    + Pour tout $x$ tel que $p_X\(x\)>0$ et pour tout $y$,
+      $ p_(Y divides x)(y)=p_Y\(y\). $
+    + Pour tout $y$ tel que $p_Y\(y\)>0$ et pour tout $x$,
+      $ p_(X divides y)(x)=p_X\(x\). $
+
+    Il suffit de vérifier l'une des deux conditions sur les lois
+    conditionnelles.
+  ]
+
+  #question(corriges, [Retrouver la règle du produit], type: [À développer])[
+    Supposons que $p_(Y divides x)(y)=p_Y\(y\)$ pour tout $y$ et
+    tout $x$ tel que $p_X\(x\)>0$.
+
+    Montrez que $p(x,y)=p_X\(x\)p_Y\(y\)$ pour tous les couples.
+    Comment traiter une ligne dont le total vaut zéro ?
+  ][
+    Si $p_X\(x\)>0$, on multiplie la masse conditionnelle par le
+    total de la ligne.
+    $ p(x,y)=p_X\(x\)p_(Y divides x)(y)=p_X\(x\)p_Y\(y\). $
+
+    Si $p_X\(x\)=0$, toutes les masses de la ligne sont nulles
+    puisque leur somme vaut 0 et qu'elles sont positives ou nulles.
+    Les deux membres valent donc 0.
+
+    La règle du produit vaut pour tous les couples. Réciproquement,
+    on retrouve la loi conditionnelle en divisant par le total positif.
+  ]
+
+  #question(corriges, [Les nombres de pannes sont-ils indépendants ?], espace: 120pt)[
+    #reseaux([
+      Les événements $X=2$ et $Y>=1$ sont indépendants.
+
+      Les variables $X$ et $Y$ le sont-elles aussi ?
+      Justifiez votre réponse.
+    ])
+  ][
+    #reseaux([
+      La case $(0,3)$ donne $p(0,3)=0$. Le produit des marges vaut
+      $ p_X\(0\)p_Y\(3\)=0.40 times 0.15=0.06. $
+    ], selection: ((0,3),(0,4),(3,3)))
+
+    Cette seule case établit la dépendance. On peut aussi comparer
+    $ prob(Y=3 divides X=0)=frac(0,0.40)=0, quad prob(Y=3)=0.15. $
+  ]
+
+  #question(corriges, [Deux lois conjointes pour les mêmes marges], espace: 125pt)[
+    $X$ prend les valeurs 1, 2, 3 et 4 avec les masses $1/3$, $1/3$,
+    $1/6$ et $1/6$. Les valeurs 4 et 5 de $Y$ sont équiprobables.
+
+    Ces marges déterminent-elles la loi conjointe ? Construisez une loi
+    où $X$ et $Y$ sont indépendantes, puis une autre où $Y$ est
+    déterminée par $X$.
+  ][
+    #set text(size: 21pt)
+    Sous indépendance, on partage chaque ligne en deux. Dans le second
+    modèle, on pose $Y=4$ pour $X$ impair et $Y=5$ pour $X$ pair.
+
+    #tableau((0.7fr, 1fr, 1fr, 1fr, 1fr, 1fr),
+      table.header(
+        table.cell(rowspan: 2)[$x$],
+        table.cell(colspan: 2)[Modèle indépendant],
+        table.cell(colspan: 2)[Modèle dépendant],
+        table.cell(rowspan: 2)[$p_X\(x\)$],
+        [$y=4$], [$y=5$], [$y=4$], [$y=5$],
+      ),
+      [$1$], [$1/6$], [$1/6$], [$1/3$], [$0$], [$1/3$],
+      [$2$], [$1/6$], [$1/6$], [$0$], [$1/3$], [$1/3$],
+      [$3$], [$1/12$], [$1/12$], [$1/6$], [$0$], [$1/6$],
+      [$4$], [$1/12$], [$1/12$], [$0$], [$1/6$], [$1/6$],
+      [$p_Y\(y\)$], [$1/2$], [$1/2$], [$1/2$], [$1/2$], [$1$],
+    )
+
+    Les marges coïncident, mais $p(1,4)$ vaut $1/6$ dans le premier
+    modèle et $1/3$ dans le second.
+  ]
 ]
